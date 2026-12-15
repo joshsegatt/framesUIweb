@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FramesUI — AI images and video on your own computer</title>
+<meta name="description" content="FramesUI makes AI images and video on your own computer. No cloud, no subscription, no server queue: your graphics card does the work. Free and open source, for Windows.">
+<meta name="theme-color" content="#0a0a0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="media/deserto.jpg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="FramesUI">
+    <svg class="mark" viewBox="0 0 176 153" aria-hidden="true"><path fill="#ff6200" d="M44 0h132v44H46v109H0V44A44 44 0 0 1 44 0Z"/><path fill="#ff6200" d="M60 60h108v40H60z"/></svg>
+    <span class="word">Frames<b>UI</b></span>
+  </a>
+  <nav class="nav-links" aria-label="Sections" data-i18n-aria="a_sections">
+    <button class="nav-tr" id="pmBtn" type="button" aria-expanded="false" aria-controls="mega"><span data-i18n="nav_product">Product</span><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></button>
+    <a href="#how" data-i18n="nav_how">How it works</a>
+    <a href="#app" data-i18n="nav_app">The app</a>
+    <a href="#video" data-i18n="nav_video">Video</a>
+    <a href="guide/" data-i18n="nav_docs">Docs</a>
+  </nav>
+  <div class="nav-end">
+    <div class="lang" role="group" aria-label="Language" data-i18n-aria="a_lang">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+    </div>
+    <a class="btn btn-raised btn-sm" href="#download" data-i18n="nav_dl">Download</a>
+    <button class="nav-burger" id="mnBtn" type="button" aria-expanded="false" aria-controls="mega" aria-label="Menu" data-i18n-aria="a_menu"><svg viewBox="0 0 256 256" aria-hidden="true"><path class="i-open" d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/><path class="i-close" d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>
+  </div>
+  <div class="mega" id="mega" inert>
+    <div class="mega-in">
+      <a class="mega-card" id="megaCard" href="guide/first-image">
+        <span class="mega-media"><img class="is-on" src="media/baleia.jpg" alt="" width="1280" height="704" loading="lazy"><img alt="" width="1280" height="704" loading="lazy"></span>
+        <b id="megaT"></b><span class="mega-d" id="megaD"></span>
+        <span class="mega-go"><span id="megaG"></span><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span>
+      </a>
+      <div class="mega-sec" id="megaSec"></div>
+      <div class="mega-cols" id="megaCols"></div>
+      <div class="mega-res" id="megaRes"></div>
+    </div>
+  </div>
+</header>
+<div class="mega-scrim" id="megaScrim" aria-hidden="true"></div>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="stage" id="stage">
+    <canvas class="grid" id="grid" aria-hidden="true"></canvas>
+    <span class="amb" id="amb" aria-hidden="true"><i></i><i></i></span>
+    <div class="vignette" aria-hidden="true"></div>
+    <svg class="wires" id="wires" aria-hidden="true"></svg>
+
+    <div class="hero-copy">
+      <h1><span class="line"><span data-i18n="h1a">AI images and video.</span></span><span class="line"><span data-i18n="h1b">On your own computer.</span></span></h1>
+      <p class="lede" data-i18n="lede">No cloud, no subscription, no server queue: your graphics card does the work. Write a sentence and generate; open the nodes in the Workflow tab when you want to change how it is made.</p>
+      <div class="actions">
+        <a class="btn btn-primary magnetic" href="https://github.com/joshsegatt/FramesUI/releases/latest">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0 4-4m-4 4-4-4M4 16.5h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i18n="cta">Download for Windows</span>
+        </a>
+        <p class="cta-meta"><span data-i18n="cta_meta1">Windows 10 and 11 · NVIDIA and AMD</span><span data-i18n="cta_meta2">Free and open source, GPL-3.0 · Beta</span></p>
+      </div>
+    </div>
+
+    <p class="note note-hero" id="noteHero"><span>pick a scene, press play</span><svg viewBox="0 0 84 80" aria-hidden="true"><path pathLength="1" d="M78 8C58 2 30 10 20 34c-5 12-6 24-8 38"/><path pathLength="1" d="M2 58l10 15 13-12"/></svg></p>
+
+    <article class="node n-prompt" data-node="prompt" style="--fx:.035;--fy:.6">
+      <header class="node-head"><span data-i18n="h_prompt">Prompt text</span></header>
+      <div class="node-io"><ul></ul><ul><li class="io out">conditioning<i class="port out t-cond" data-type="CONDITIONING" data-port="prompt.out"></i></li></ul></div>
+      <div class="node-body">
+        <div class="seg" role="group" aria-label="Subject" data-i18n-aria="a_subject">
+          <button type="button" data-subject="desert" aria-pressed="true" data-i18n="s_desert">Desert</button>
+          <button type="button" data-subject="silk" aria-pressed="false" data-i18n="s_silk">Silk</button>
+          <button type="button" data-subject="whale" aria-pressed="false" data-i18n="s_whale">Whale</button>
+          <button type="button" data-subject="rain" aria-pressed="false" data-i18n="s_rain">Rain</button>
+        </div>
+        <p class="well prompt-text" id="promptText" role="button" tabindex="0" aria-label="Next scene" data-i18n-aria="a_next"></p>
+      </div>
+    </article>
+
+    <article class="node n-model" data-node="model" style="--fx:.25;--fy:.47">
+      <header class="node-head"><span data-i18n="h_model">Load model</span></header>
+      <div class="node-io"><ul></ul><ul><li class="io out">model<i class="port out t-model" data-type="MODEL" data-port="model.out"></i></li></ul></div>
+      <div class="node-body">
+        <div class="seg" role="group" aria-label="Model" data-i18n-aria="a_model">
+          <button type="button" data-model="image" aria-pressed="true">Z-Image</button>
+          <button type="button" data-model="video" aria-pressed="false">LTX 2.3</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="node n-look" data-node="look" style="--fx:.25;--fy:.75">
+      <header class="node-head"><span data-i18n="h_latent">Empty latent</span></header>
+      <div class="node-io"><ul></ul><ul><li class="io out">latent<i class="port out t-latent" data-type="LATENT" data-port="look.out"></i></li></ul></div>
+      <div class="node-body">
+        <div class="f-row"><span data-i18n="f_size">Size</span><span class="well" id="sizeOut">1536 × 864</span></div>
+      </div>
+    </article>
+
+    <article class="node n-sample" data-node="sample" style="--fx:.47;--fy:.5">
+      <header class="node-head"><span data-i18n="h_sample">Sampler</span><span class="status" id="status"></span></header>
+      <div class="node-io">
+        <ul>
+          <li class="io in"><i class="port in t-model" data-type="MODEL" data-port="sample.m"></i>model</li>
+          <li class="io in"><i class="port in t-cond" data-type="CONDITIONING" data-port="sample.a"></i>positive</li>
+          <li class="io in"><i class="port in t-latent" data-type="LATENT" data-port="sample.b"></i>latent</li>
+        </ul>
+        <ul><li class="io out">image<i class="port out t-image" data-type="IMAGE" data-port="sample.out"></i></li></ul>
+      </div>
+      <div class="node-body">
+        <div class="f-row"><span id="row1L" data-i18n="f_steps">Steps</span><span class="well" id="row1V">8</span></div>
+        <div class="f-row"><span data-i18n="f_seed">Seed</span><span class="well" id="seedOut">7</span></div>
+        <button type="button" class="btn-run" id="run">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 4.5v11l9-5.5z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          <span data-i18n="f_run">Run</span>
+        </button>
+        <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+      </div>
+    </article>
+
+    <article class="node n-frame" data-node="frame" data-output style="--fx:.67;--fy:.08">
+      <header class="node-head"><span id="frameTitle" data-i18n="h_frame">Save image</span><span class="tag" data-i18n="made">Made in FramesUI</span></header>
+      <div class="node-io"><ul><li class="io in"><i class="port in t-image" data-type="IMAGE" data-port="frame.in"></i>images</li></ul><ul></ul></div>
+      <div class="node-img"><div class="shot" id="shot">
+        <canvas id="out" width="768" height="432" aria-hidden="true"></canvas>
+        <img id="outImg" src="media/deserto.jpg" alt="Astronaut in the desert, made in FramesUI" width="1280" height="704" decoding="async">
+        <video id="outVid" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <i class="scan" aria-hidden="true"></i>
+      </div></div>
+      <footer class="node-foot" id="meta">1536 × 864</footer>
+    </article>
+  </div>
+</section>
+
+<div class="marquee" id="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="mq-set">
+      <span data-i18n="n_prompt">Prompt</span><svg viewBox="0 0 48 24"><path d="M2 12h42m0 0-9-9m9 9-9 9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="hollow" data-i18n="n_model">Model</span><svg viewBox="0 0 48 24"><path d="M2 12h42m0 0-9-9m9 9-9 9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span data-i18n="n_sample">Sample</span><svg viewBox="0 0 48 24"><path d="M2 12h42m0 0-9-9m9 9-9 9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="hollow sig" data-i18n="n_frame">Frame</span><svg viewBox="0 0 48 24"><path d="M2 12h42m0 0-9-9m9 9-9 9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+  </div>
+</div>
+
+<section class="untangle" id="how">
+  <div class="untangle-pin">
+    <div class="u-head">
+      <div class="u-state u-a">
+        <h2 data-i18n="u_a_h">You know this graph.</h2>
+        <p data-i18n="u_a_p">Twelve boxes, two reroutes and a missing node before the first image.</p>
+      </div>
+      <div class="u-state u-b">
+        <h2 data-i18n="u_b_h">Same idea. Only what matters.</h2>
+        <p data-i18n="u_b_p">FramesUI installs the engine, picks what fits your card and turns any workflow into a simple screen. The nodes stay one click away.</p>
+      </div>
+      <p class="u-count mono" aria-hidden="true"><b id="ucount">12</b> <span data-i18n="u_nodes">nodes</span></p>
+    </div>
+    <div class="u-fit" id="ufit">
+      <div class="u-cv" id="ucv" role="img" aria-label="A tangled twelve-node graph untangles into four nodes as you scroll" data-i18n-aria="a_untangle">
+        <svg class="u-wires" id="uwires" aria-hidden="true"></svg>
+        <div id="unodes" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="app" id="app">
+  <div class="app-pin">
+    <div class="app-copy">
+      <h2 data-i18n="ap_h">A simple screen in front. The graph one click behind.</h2>
+      <ol class="app-steps">
+        <li class="is-on"><button type="button" data-step="0" aria-current="step"><span class="app-n mono">01</span><b data-i18n="ap1_h">Write it. Press Generate.</b><span class="app-d" data-i18n="ap1_p">In the recording: Z-Image Turbo, 8 steps, a 1344 × 768 image in 7 seconds.</span></button></li>
+        <li><button type="button" data-step="1"><span class="app-n mono">02</span><b data-i18n="ap2_h">Video on the same screen.</b><span class="app-d" data-i18n="ap2_p">Open a ready-made workflow such as LTX 2.3 image to video and you get only its fields: image, format, duration, seed.</span></button></li>
+        <li><button type="button" data-step="2"><span class="app-n mono">03</span><b data-i18n="ap3_h">The nodes, when you want them.</b><span class="app-d" data-i18n="ap3_p">The Workflow tab is the full node editor. Drop a ComfyUI workflow in API format and it opens as it is.</span></button></li>
+      </ol>
+      <p class="app-src mono" data-i18n="ap_src">Real screens from FramesUI 0.6, on a Radeon RX 9070 with 16 GB.</p>
+    </div>
+    <figure class="app-win" id="appWin">
+      <span class="app-amb" aria-hidden="true"><i style="background-image:url(media/app/amb-0.png)" class="is-on"></i><i style="background-image:url(media/app/amb-1.png)"></i><i style="background-image:url(media/app/amb-2.png)"></i></span>
+      <div class="app-bar" aria-hidden="true">
+        <svg class="mark" viewBox="0 0 176 153"><path fill="#ff6200" d="M44 0h132v44H46v109H0V44A44 44 0 0 1 44 0Z"/><path fill="#ff6200" d="M60 60h108v40H60z"/></svg>
+        <span>FramesUI</span>
+        <svg class="app-ctl" viewBox="0 0 96 12"><path d="M8 6h10M44 1.5h9v9h-9zM80 1.5l9 9m0-9-9 9" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
+      </div>
+      <div class="app-screen"><div class="app-zoom">
+        <video class="app-shot is-on" data-file="generate" muted playsinline loop preload="none" width="1280" height="800" aria-label="FramesUI generating an image from one sentence" data-i18n-aria="ap_a0"></video>
+        <img class="app-shot" data-file="simple-mode" alt="FramesUI Video tab with the LTX 2.3 image to video workflow open as a simple form" data-i18n-alt="ap_a1" width="1440" height="900" loading="lazy" decoding="async">
+        <img class="app-shot" data-file="editor" alt="FramesUI Workflow tab showing the node editor with a ten-node workflow" data-i18n-alt="ap_a2" width="1440" height="900" loading="lazy" decoding="async">
+        <span class="app-ring" aria-hidden="true"></span>
+      </div></div>
+    </figure>
+  </div>
+</section>
+
+<section class="frames" id="video">
+  <div class="wrap frames-head">
+    <h2 data-i18n="v_h">One frame is an image. The next one is video.</h2>
+    <p data-i18n="v_p">Text to video and image to video sit next to your images, with Wan 2.2 or, with sound, LTX 2.3. Every frame here is real: pictures made with Z-Image and set in motion with LTX 2.3, all inside FramesUI.</p>
+  </div>
+  <div class="arc-wrap">
+    <p class="note note-arc" data-draw><span data-i18n="note_arc">grab it and fling</span><svg viewBox="0 0 68 92" aria-hidden="true"><path pathLength="1" d="M40 4C58 22 54 48 30 60 22 64 16 74 14 86"/><path pathLength="1" d="M4 72l10 15 12-12"/></svg></p>
+    <div class="arc" id="arc" role="group" tabindex="0" aria-label="A curved row of videos made in FramesUI. Drag it, or use the arrow keys." data-i18n-aria="a_arc"></div>
+  </div>
+</section>
+
+<section class="local" id="local">
+  <div class="local-media" aria-hidden="true">
+    <video id="localVid" muted loop playsinline preload="none" poster="media/baleia.jpg" width="1280" height="704"></video>
+  </div>
+  <p class="local-cap mono" id="localCap">Whale above the clouds · Z-Image Turbo + LTX 2.3 · made in FramesUI</p>
+  <div class="wrap">
+    <p class="statement" id="statement" data-i18n="statement">Your GPU. Your files. Your graph. Everything runs on your computer, and your images, videos and texts never leave the PC.</p>
+  </div>
+</section>
+
+<section class="specs" id="specs" aria-labelledby="specsH">
+  <div class="wrap">
+    <div class="specs-head">
+      <h2 id="specsH" data-i18n="sp_h">The details.</h2>
+      <p data-i18n="sp_p">Tested on an AMD Radeon RX 9070 and an NVIDIA GeForce RTX 5070 Ti, both with 16 GB.</p>
+    </div>
+    <dl class="specs-grid">
+      <div class="spec"><dt class="mono"><span data-i18n="sp1_k">Cards</span></dt><dd><b>NVIDIA · AMD</b><span data-i18n="sp1_d">GeForce RTX or GTX, Radeon RX 7000 or 9000, on Windows 10 and 11 (64-bit).</span></dd></div>
+      <div class="spec"><dt class="mono"><span data-i18n="sp2_k">Disk</span></dt><dd><b data-n="25" data-s=" GB">25 GB</b><span data-i18n="sp2_d">free: the engine takes close to 10 GB, and each image model 6 to 12 GB.</span></dd></div>
+      <div class="spec"><dt class="mono"><span data-i18n="sp3_k">Models</span></dt><dd><b>Z-Image Turbo</b><span data-i18n="sp3_d">and Krea-2 for images, FLUX.2 Klein 4B to edit, Wan 2.2 and LTX 2.3 for video.</span></dd></div>
+      <div class="spec"><dt class="mono"><span data-i18n="sp4_k">Templates</span></dt><dd><b data-n="270" data-s="+">270+</b><span data-i18n="sp4_d">ready-made workflows from the engine, each marked fits, slow or does not fit on your card.</span></dd></div>
+      <div class="spec"><dt class="mono"><span>ComfyUI</span></dt><dd><b class="is-mono">.json</b><span data-i18n="sp5_d">workflows open in the node editor, including the ones inside .png images.</span></dd></div>
+      <div class="spec"><dt class="mono"><span data-i18n="sp6_k">Languages</span></dt><dd><b data-n="8">8</b><span lang="mul">English, Português (Brasil), Español, Français, Deutsch, Русский, 简体中文, 日本語.</span></dd></div>
+      <div class="spec"><dt class="mono"><span data-i18n="sp7_k">Privacy</span></dt><dd><b class="is-mono">127.0.0.1</b><span data-i18n="sp7_d">the engine listens only on your computer, and nothing you make leaves it.</span></dd></div>
+      <div class="spec"><dt class="mono"><span data-i18n="sp8_k">License</span></dt><dd><b>GPL-3.0</b><span data-i18n="sp8_d">free and open source. The engine is ComfyUI, unchanged, at a pinned version.</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="close" id="download">
+  <svg class="close-wires" id="closeWires" aria-hidden="true"></svg>
+  <div class="close-inner">
+    <h2 data-i18n="c_h">Start with one sentence.</h2>
+    <p data-i18n="c_p">Free and open source. Windows 10 and 11, NVIDIA and AMD cards, about 25 GB free.</p>
+    <div class="ring"><svg class="ring-svg" aria-hidden="true"><rect/></svg>
+    <a class="btn btn-primary btn-xl magnetic" id="dl" href="https://github.com/joshsegatt/FramesUI/releases/latest" data-download>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0 4-4m-4 4-4-4M4 16.5h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span data-i18n="cta">Download for Windows</span>
+    </a>
+    <p class="note note-dl" data-draw><svg viewBox="0 0 72 52" aria-hidden="true"><path pathLength="1" d="M68 44C52 48 30 40 10 16"/><path pathLength="1" d="M6 32l3-18 17 5"/></svg><span data-i18n="note_dl">starts here</span></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <a class="brand" href="#top" aria-label="FramesUI">
+    <svg class="mark" viewBox="0 0 176 153" aria-hidden="true"><path fill="#ff6200" d="M44 0h132v44H46v109H0V44A44 44 0 0 1 44 0Z"/><path fill="#ff6200" d="M60 60h108v40H60z"/></svg>
+    <span class="word">Frames<b>UI</b></span>
+  </a>
+  <nav class="foot-links" aria-label="Sections" data-i18n-aria="a_sections">
+    <a href="#how" data-i18n="nav_how">How it works</a>
+    <a href="#app" data-i18n="nav_app">The app</a>
+    <a href="#video" data-i18n="nav_video">Video</a>
+    <a href="#local" data-i18n="nav_local">Local</a>
+    <a href="#download" data-i18n="nav_dl">Download</a>
+    <a href="guide/" data-i18n="nav_docs">Docs</a>
+    <a href="https://github.com/joshsegatt/FramesUI">GitHub</a>
+  </nav>
+  <p data-i18n="foot_note">The graph runs in your browser. The images and videos were made in FramesUI.</p>
+  <p class="mono">© 2026 FramesUI</p>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

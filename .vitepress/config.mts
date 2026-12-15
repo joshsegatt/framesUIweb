@@ -1,8 +1,12 @@
 import { defineConfig } from 'vitepress'
+import { sidebar } from './theme/menu'
 
+/** O app (downloads, issues). */
 const REPO = 'https://github.com/joshsegatt/FramesUI'
-/** Endereço no ar. Mudar de domínio é trocar esta linha (e os links do README). */
-const SITE = 'https://joshsegatt.github.io/FramesUI/'
+/** Este repositório: o site e a documentação. */
+const WEB = 'https://github.com/joshsegatt/framesUIweb'
+/** Endereço no ar. Mudar para framesui.org é trocar esta linha (e public/CNAME). */
+const SITE = 'https://joshsegatt.github.io/framesUIweb/'
 const base = new URL(SITE).pathname
 const ABOUT = 'AI images and video on your own computer. No cloud, no subscription: your graphics card does the work.'
 
@@ -13,8 +17,24 @@ export default defineConfig({
   description: ABOUT,
   appearance: 'force-dark',
   cleanUrls: true,
+  // only guide/ is the docs; the repo's own notes are not pages
+  srcExclude: ['README.md', 'DESIGN.md', 'PRODUCT.md'],
   lastUpdated: true,
-  sitemap: { hostname: SITE },
+  // the landing page (public/index.html) is the home of the site; the docs live under /guide/
+  sitemap: { hostname: SITE, transformItems: items => [{ url: '' }, ...items] },
+  vite: {
+    plugins: [{
+      name: 'landing-at-root',
+      // in dev, VitePress would answer / with its own 404: hand it the landing page instead
+      configureServer(server) {
+        server.middlewares.use((req, res, next) => {
+          if (req.url === '/') { res.statusCode = 302; res.setHeader('Location', base); return res.end() }
+          if (req.url === base || req.url?.startsWith(`${base}?`)) req.url = `${base}index.html`
+          next()
+        })
+      },
+    }],
+  },
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}favicon.svg` }],
     ['link', { rel: 'apple-touch-icon', href: `${base}icon.png` }],
@@ -33,55 +53,11 @@ export default defineConfig({
     )
   },
   themeConfig: {
-    logo: '/logo.svg',
-    search: { provider: 'local' },
-    nav: [
-      { text: 'Docs', link: '/guide/install', activeMatch: '/guide/' },
-      { text: 'Help', link: '/guide/troubleshooting' },
-      { text: 'Download', link: `${REPO}/releases/latest` },
-    ],
-    sidebar: [
-      {
-        text: 'Get started',
-        items: [
-          { text: 'Install', link: '/guide/install' },
-          { text: 'Your first image', link: '/guide/first-image' },
-          { text: 'Your first video', link: '/guide/first-video' },
-          { text: 'What runs on your card', link: '/guide/your-card' },
-        ],
-      },
-      {
-        text: 'Create',
-        items: [
-          { text: 'Write a good prompt', link: '/guide/prompts' },
-          { text: 'Styles and settings', link: '/guide/styles' },
-          { text: 'Edit', link: '/guide/edit' },
-          { text: 'Upscale', link: '/guide/upscale' },
-          { text: 'Remove background', link: '/guide/remove-background' },
-          { text: 'Video', link: '/guide/video' },
-        ],
-      },
-      {
-        text: 'Workflows',
-        items: [
-          { text: 'Templates', link: '/guide/templates' },
-          { text: 'Node editor', link: '/guide/node-editor' },
-          { text: 'Open a ComfyUI workflow', link: '/guide/comfyui-workflows' },
-        ],
-      },
-      {
-        text: 'Manage',
-        items: [
-          { text: 'Models', link: '/guide/models' },
-          { text: 'Extensions', link: '/guide/extensions' },
-          { text: 'Updates and your data', link: '/guide/data' },
-        ],
-      },
-      { text: 'Help', items: [{ text: 'Troubleshooting', link: '/guide/troubleshooting' }] },
-    ],
+    search: { provider: 'local', options: { translations: { button: { buttonText: 'Search the docs', buttonAriaLabel: 'Search the docs' } } } },
+    sidebar: sidebar(),
     outline: [2, 3],
     socialLinks: [{ icon: 'github', link: REPO }],
-    editLink: { pattern: `${REPO}/edit/main/site/:path`, text: 'Suggest a change to this page' },
+    editLink: { pattern: `${WEB}/edit/main/:path`, text: 'Suggest a change to this page' },
     footer: { message: 'Free software under the GPL-3.0. The engine is ComfyUI, used with no changes.' },
   },
 })

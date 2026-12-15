@@ -1,0 +1,1078 @@
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const smooth = t => t * t * (3 - 2 * t);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const desk = matchMedia('(min-width: 1200px)');
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (n, a = {}, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+  const css = getComputedStyle(document.documentElement);
+  const TYPE = { cond: css.getPropertyValue('--t-cond').trim(), latent: css.getPropertyValue('--t-latent').trim(), image: css.getPropertyValue('--t-image').trim(), model: css.getPropertyValue('--t-model').trim() };
+
+  /* ================= i18n ================= */
+  const I18N = {
+    en: {
+      skip: 'Skip to content', nav_how: 'How it works', nav_video: 'Video', nav_local: 'Local', nav_dl: 'Download',
+      h1a: 'AI images and video.', h1b: 'On your own computer.',
+      lede: 'No cloud, no subscription, no server queue: your graphics card does the work. Write a sentence and generate; open the nodes in the Workflow tab when you want to change how it is made.', cta_meta1: 'Windows 10 and 11 · NVIDIA and AMD', cta_meta2: 'Free and open source, GPL-3.0 · Beta', nav_docs: 'Docs',
+      cta: 'Download for Windows', note_play: 'pick a scene, press play', note_drag: 'now drag a node', note_tap: 'it is live, pick a scene', a_next: 'Next scene', a_lang: 'Language', a_sections: 'Sections', a_subject: 'Scene', a_untangle: 'A tangled twelve-node graph untangles into four nodes as you scroll', a_arc: 'A curved row of videos made in FramesUI. Drag it, or use the arrow keys.', note_arc: 'grab it and fling', note_dl: 'starts here',
+      n_prompt: 'Prompt', n_look: 'Latent', n_sample: 'Sample', n_frame: 'Frame', n_model: 'Model',
+      s_desert: 'Desert', s_silk: 'Silk', s_whale: 'Whale', s_rain: 'Rain', a_model: 'Model',
+      t_desert: 'Astronaut in the desert', t_silk: 'Silk in motion', t_whale: 'Whale above the clouds', t_rain: 'Portrait in the rain',
+      f_steps: 'Steps', f_len: 'Length', f_size: 'Size', f_run: 'Run', made: 'Made in FramesUI', h_latent: 'Empty latent', h_frame_v: 'Save video', a_made: 'made in FramesUI',
+      st_step: 'step', st_done: 'done', steps_w: 'steps', st_need: 'connect', st_noout: 'no output', st_wait: 'waiting for input',
+      u_a_h: 'You know this graph.', u_a_p: 'Twelve boxes, two reroutes and a missing node before the first image.',
+      u_b_h: 'Same idea. Only what matters.', u_b_p: 'FramesUI installs the engine, picks what fits your card and turns any workflow into a simple screen. The nodes stay one click away.',
+      u_nodes: 'nodes', u_missing: 'missing', h_prompt: 'Prompt text', h_model: 'Load model', h_sample: 'Sampler', h_frame: 'Save image', f_seed: 'Seed',
+      v_h: 'One frame is an image. The next one is video.',
+      v_p: 'Text to video and image to video sit next to your images, with Wan 2.2 or, with sound, LTX 2.3. Every frame here is real: pictures made with Z-Image and set in motion with LTX 2.3, all inside FramesUI.',
+      statement: 'Your GPU. Your files. Your graph. Everything runs on your computer, and your images, videos and texts never leave the PC.',
+      keys: ['GPU.', 'files.', 'graph.'],
+      c_h: 'Start with one sentence.', c_p: 'Free and open source. Windows 10 and 11, NVIDIA and AMD cards, about 25 GB free.',
+      foot_note: 'The graph runs in your browser. The images and videos were made in FramesUI.',
+      nav_product: 'Product', a_menu: 'Menu', mn_create: 'Create', mn_change: 'Change', mn_build: 'Build', mn_manage: 'Manage', mn_res: 'Resources',
+      mi_image: 'Images', mi_image_d: 'Write what you want to see and generate. Each result keeps its text and model.',
+      mi_video: 'Video', mi_video_d: 'Text to video or image to video, with Wan 2.2 or, with sound, LTX 2.3.',
+      mi_styles: 'Studio styles', mi_styles_d: 'Each style brings an example and adds the light, lens and finish.',
+      mi_prompts: 'Write in your language', mi_prompts_d: 'Translated on your computer before generating, in a few seconds.',
+      mi_edit: 'Edit', mi_edit_d: 'Say what to change. Outside the change, the pixels stay the same.',
+      mi_upscale: 'Upscale', mi_upscale_d: '2x or 4x larger, recreating the detail, side by side with the original.',
+      mi_cutout: 'Remove background', mi_cutout_d: 'Cuts out the subject and saves a transparent PNG in about a second.',
+      mi_nodes: 'Node editor', mi_nodes_d: 'Build your own workflow. It stays light even with hundreds of nodes.',
+      mi_templates: 'Templates', mi_templates_d: 'More than 270 workflows, each marked fits, slow or does not fit on your card.',
+      mi_comfy: 'ComfyUI workflows', mi_comfy_d: 'Open the .json or the .png you already have, with the models already on your disk.',
+      mi_models: 'Models', mi_models_d: 'What each file on your disk is for, and what stops working before you remove it.',
+      mi_ext: 'Extensions', mi_ext_d: 'Community node packs, from a curated list and in a reviewed version.',
+      mi_card: 'Your card', mi_card_d: 'What fits, what will be slow, and what to do with 6 to 12 GB.',
+      mc_t: 'Every scene here was made in FramesUI', mc_go: 'Make your first image', mc_read: 'Read the guide',
+      mr_install: 'Install', mr_help: 'Troubleshooting', mr_rel: 'Releases',
+      sp_h: 'The details.', sp_p: 'Tested on an AMD Radeon RX 9070 and an NVIDIA GeForce RTX 5070 Ti, both with 16 GB.',
+      sp1_k: 'Cards', sp1_d: 'GeForce RTX or GTX, Radeon RX 7000 or 9000, on Windows 10 and 11 (64-bit).',
+      sp2_k: 'Disk', sp2_d: 'free: the engine takes close to 10 GB, and each image model 6 to 12 GB.',
+      sp3_k: 'Models', sp3_d: 'and Krea-2 for images, FLUX.2 Klein 4B to edit, Wan 2.2 and LTX 2.3 for video.',
+      sp4_k: 'Templates', sp4_d: 'ready-made workflows from the engine, each marked fits, slow or does not fit on your card.',
+      sp5_d: 'workflows open in the node editor, including the ones inside .png images.',
+      sp6_k: 'Languages', sp7_k: 'Privacy', sp7_d: 'the engine listens only on your computer, and nothing you make leaves it.',
+      sp8_k: 'License', sp8_d: 'free and open source. The engine is ComfyUI, unchanged, at a pinned version.',
+      nav_app: 'The app', ap_h: 'A simple screen in front. The graph one click behind.',
+      ap1_h: 'Write it. Press Generate.', ap1_p: 'In the recording: Z-Image Turbo, 8 steps, a 1344 × 768 image in 7 seconds.',
+      ap2_h: 'Video on the same screen.', ap2_p: 'Open a ready-made workflow such as LTX 2.3 image to video and you get only its fields: image, format, duration, seed.',
+      ap3_h: 'The nodes, when you want them.', ap3_p: 'The Workflow tab is the full node editor. Drop a ComfyUI workflow in API format and it opens as it is.',
+      ap_src: 'Real screens from FramesUI 0.6, on a Radeon RX 9070 with 16 GB.',
+      ap_a0: 'FramesUI generating an image from one sentence', ap_a1: 'FramesUI Video tab with the LTX 2.3 image to video workflow open as a simple form', ap_a2: 'FramesUI Workflow tab showing the node editor with a ten-node workflow',
+      title: 'FramesUI — AI images and video on your own computer'
+    },
+    pt: {
+      skip: 'Pular para o conteúdo', nav_how: 'Como funciona', nav_video: 'Vídeo', nav_local: 'Local', nav_dl: 'Baixar',
+      h1a: 'Imagem e vídeo com IA.', h1b: 'No seu computador.',
+      lede: 'Sem nuvem, sem assinatura e sem fila de servidor: a sua placa de vídeo faz o trabalho. Escreva uma frase e gere; abra os nós na aba Fluxo quando quiser mudar como é feito.', cta_meta1: 'Windows 10 e 11 · NVIDIA e AMD', cta_meta2: 'Grátis e de código aberto, GPL-3.0 · Beta', nav_docs: 'Documentação',
+      cta: 'Baixar para Windows', note_play: 'escolhe e dá play', note_drag: 'agora arrasta um nó', note_tap: 'tá vivo, escolhe uma cena', a_next: 'Próxima cena', a_lang: 'Idioma', a_sections: 'Seções', a_subject: 'Cena', a_untangle: 'Um grafo emaranhado de doze nós se desfaz em quatro conforme você rola', a_arc: 'Uma fileira curva de vídeos feitos no FramesUI. Arraste ou use as setas.', note_arc: 'pega e joga', note_dl: 'começa aqui',
+      n_prompt: 'Prompt', n_look: 'Latente', n_sample: 'Amostra', n_frame: 'Frame', n_model: 'Modelo',
+      s_desert: 'Deserto', s_silk: 'Seda', s_whale: 'Baleia', s_rain: 'Chuva', a_model: 'Modelo',
+      t_desert: 'Astronauta no deserto', t_silk: 'Seda em movimento', t_whale: 'Baleia sobre as nuvens', t_rain: 'Retrato na chuva',
+      f_steps: 'Passos', f_len: 'Duração', f_size: 'Tamanho', f_run: 'Gerar', made: 'Feito no FramesUI', h_latent: 'Latente vazia', h_frame_v: 'Salvar vídeo', a_made: 'feito no FramesUI',
+      st_step: 'passo', st_done: 'pronto', steps_w: 'passos', st_need: 'conecte', st_noout: 'sem saída', st_wait: 'aguardando entrada',
+      u_a_h: 'Você conhece esse grafo.', u_a_p: 'Doze caixas, dois reroutes e um nó faltando antes da primeira imagem.',
+      u_b_h: 'A mesma ideia. Só o que importa.', u_b_p: 'O FramesUI instala o motor, escolhe o que cabe na sua placa e transforma qualquer fluxo numa tela simples. Os nós ficam a um clique.',
+      u_nodes: 'nós', u_missing: 'faltando', h_prompt: 'Texto do prompt', h_model: 'Carregar modelo', h_sample: 'Amostrador', h_frame: 'Salvar imagem', f_seed: 'Seed',
+      v_h: 'Um frame é uma imagem. O próximo já é vídeo.',
+      v_p: 'Texto para vídeo e imagem para vídeo ficam ao lado das suas imagens, com Wan 2.2 ou, com som, LTX 2.3. Todo frame aqui é real: imagens feitas com Z-Image e postas em movimento com LTX 2.3, tudo dentro do FramesUI.',
+      statement: 'Sua GPU. Seus arquivos. Seu grafo. Tudo roda no seu computador, e suas imagens, vídeos e textos nunca saem do PC.',
+      keys: ['GPU.', 'arquivos.', 'grafo.'],
+      c_h: 'Comece com uma frase.', c_p: 'Grátis e de código aberto. Windows 10 e 11, placas NVIDIA e AMD, cerca de 25 GB livres.',
+      foot_note: 'O grafo roda no seu navegador. As imagens e os vídeos foram feitos no FramesUI.',
+      nav_product: 'Produto', a_menu: 'Menu', mn_create: 'Criar', mn_change: 'Ajustar', mn_build: 'Montar', mn_manage: 'Organizar', mn_res: 'Recursos',
+      mi_image: 'Imagens', mi_image_d: 'Escreva o que quer ver e gere. Cada resultado guarda o texto e o modelo.',
+      mi_video: 'Vídeo', mi_video_d: 'Texto para vídeo ou imagem para vídeo, com Wan 2.2 ou, com som, LTX 2.3.',
+      mi_styles: 'Estilos de estúdio', mi_styles_d: 'Cada estilo traz um exemplo e acrescenta luz, lente e acabamento.',
+      mi_prompts: 'Escreva em português', mi_prompts_d: 'Traduzido no seu computador antes de gerar, em poucos segundos.',
+      mi_edit: 'Editar', mi_edit_d: 'Diga o que mudar. Fora da mudança, os pixels continuam os mesmos.',
+      mi_upscale: 'Ampliar', mi_upscale_d: '2x ou 4x maior, recriando o detalhe, lado a lado com a original.',
+      mi_cutout: 'Remover fundo', mi_cutout_d: 'Recorta o assunto e salva um PNG transparente em cerca de um segundo.',
+      mi_nodes: 'Editor de nós', mi_nodes_d: 'Monte o seu próprio fluxo. Continua leve mesmo com centenas de nós.',
+      mi_templates: 'Fluxos prontos', mi_templates_d: 'Mais de 270 fluxos, cada um marcado: cabe, fica lento ou não cabe na sua placa.',
+      mi_comfy: 'Fluxos do ComfyUI', mi_comfy_d: 'Abra o .json ou o .png que você já tem, com os modelos que já estão no seu disco.',
+      mi_models: 'Modelos', mi_models_d: 'Para que serve cada arquivo no disco, e o que para de funcionar antes de remover.',
+      mi_ext: 'Extensões', mi_ext_d: 'Pacotes de nós da comunidade, de uma lista curada e numa versão revisada.',
+      mi_card: 'Sua placa', mi_card_d: 'O que cabe, o que fica lento e o que fazer com 6 a 12 GB.',
+      mc_t: 'Cada cena aqui foi feita no FramesUI', mc_go: 'Faça a sua primeira imagem', mc_read: 'Ler o guia (em inglês)',
+      mr_install: 'Instalar', mr_help: 'Solução de problemas', mr_rel: 'Versões',
+      sp_h: 'Os detalhes.', sp_p: 'Testado numa AMD Radeon RX 9070 e numa NVIDIA GeForce RTX 5070 Ti, as duas de 16 GB.',
+      sp1_k: 'Placas', sp1_d: 'GeForce RTX ou GTX, Radeon RX 7000 ou 9000, no Windows 10 e 11 (64 bits).',
+      sp2_k: 'Disco', sp2_d: 'livres: o motor ocupa perto de 10 GB, e cada modelo de imagem, de 6 a 12 GB.',
+      sp3_k: 'Modelos', sp3_d: 'e Krea-2 para imagem, FLUX.2 Klein 4B para editar, Wan 2.2 e LTX 2.3 para vídeo.',
+      sp4_k: 'Fluxos prontos', sp4_d: 'do motor, cada um marcado: cabe, fica lento ou não cabe na sua placa.',
+      sp5_d: 'os fluxos abrem no editor de nós, inclusive os que vêm dentro de imagens .png.',
+      sp6_k: 'Idiomas', sp7_k: 'Privacidade', sp7_d: 'o motor só escuta no seu computador, e nada do que você faz sai dele.',
+      sp8_k: 'Licença', sp8_d: 'grátis e de código aberto. O motor é o ComfyUI, sem mudanças, numa versão fixa.',
+      nav_app: 'O app', ap_h: 'Uma tela simples na frente. O grafo a um clique.',
+      ap1_h: 'Escreva. Aperte Gerar.', ap1_p: 'Pode escrever em português: o FramesUI traduz no seu computador. Na gravação, uma imagem 1344 × 768 em 8 passos e 11 segundos.',
+      ap2_h: 'Vídeo na mesma tela.', ap2_p: 'Abra um fluxo pronto, como LTX 2.3 imagem para vídeo, e você vê só os campos dele: imagem, formato, duração, seed.',
+      ap3_h: 'Os nós, quando você quiser.', ap3_p: 'A aba Fluxo é o editor de nós completo. Solte um workflow do ComfyUI em formato API e ele abre como está.',
+      ap_src: 'Telas reais do FramesUI 0.6, numa Radeon RX 9070 de 16 GB.',
+      ap_a0: 'O FramesUI gerando uma imagem a partir de uma frase', ap_a1: 'Aba Vídeo do FramesUI com o fluxo LTX 2.3 imagem para vídeo aberto como um formulário simples', ap_a2: 'Aba Fluxo do FramesUI mostrando o editor de nós com um fluxo de dez nós',
+      title: 'FramesUI — Imagem e vídeo com IA no seu computador'
+    }
+  };
+  let lang = 'en';
+  try { lang = localStorage.getItem('fui-lang') || 'en'; } catch (e) {}
+  const t = k => I18N[lang][k];
+  const langHooks = [];
+  function setLang(l) {
+    lang = I18N[l] ? l : 'en';
+    document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+    document.title = t('title');
+    $$('[data-i18n]').forEach(el => { const v = t(el.dataset.i18n); if (v != null) el.textContent = v; });
+    $$('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
+    $$('[data-i18n-alt]').forEach(el => { el.alt = t(el.dataset.i18nAlt); });
+    $$('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    try { localStorage.setItem('fui-lang', lang); } catch (e) {}
+    langHooks.forEach(f => f());
+  }
+  $$('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+
+  /* ================= real renders ================= */
+  // Four scenes generated by the FramesUI engine (app repo: src/renderer/assets/vitrine/origem.json).
+  // Image: Z-Image-Turbo Int8, 1536 × 864, 8 steps. Motion: LTX 2.3, image to video, 1280 × 704, 5 s, seed 11.
+  const SCENES = {
+    desert: { f: 'deserto', seed: 7, prompt: 'Cinematic wide shot, a lone astronaut seen from behind walking across vast orange sand dunes at dusk toward a colossal glowing rectangular portal of warm white light standing upright in the desert, long shadow, footprints, dust haze, volumetric light, anamorphic lens, film grain, deep teal sky with first stars, epic scale, shot on 65mm film' },
+    silk: { f: 'seda', seed: 21, prompt: 'Cinematic full body shot of a contemporary dancer leaping in mid-air in a huge dark industrial hall, long flowing orange silk fabric sweeping around her, one strong light beam from a high window, floating dust, dramatic shadows, high fashion editorial film still' },
+    whale: { f: 'baleia', seed: 21, prompt: 'Cinematic surreal wide shot, a gigantic humpback whale gliding through golden clouds above a misty mountain valley with a tiny village at sunrise, god rays, birds flying beside it, awe, volumetric light, matte film color grade, photorealistic, IMAX' },
+    rain: { f: 'chuva', seed: 7, prompt: 'Extreme cinematic close-up portrait of a young woman with wet dark hair in heavy night rain, water droplets on her skin, amber and teal neon light reflecting in her eyes, shallow depth of field, anamorphic oval bokeh, film still, skin texture, 85mm lens, moody, shot on 35mm film' }
+  };
+  const SKEYS = Object.keys(SCENES);
+  for (const k of SKEYS) { const s = SCENES[k]; s.img = `media/${s.f}.jpg`; s.vid = `media/${s.f}.mp4`; }
+  const still = k => { const s = SCENES[k]; if (!s.im) { s.im = new Image(); s.im.decoding = 'async'; s.im.src = s.img; s.ready = s.im.decode().catch(() => {}); } return s; };
+  still('desert');
+  addEventListener('load', () => (window.requestIdleCallback || setTimeout)(() => SKEYS.forEach(still)), { once: true });
+
+  /* ================= hero graph ================= */
+  const stage = $('#stage'), wiresSvg = $('#wires');
+  const P = { subject: 'desert', mode: 'image', steps: 8 };
+  const nodes = {};
+  const DEPTH = { prompt: 14, model: 20, look: 24, sample: 32, frame: 46 };   // parallax depth per node
+  $$('.node', stage).forEach(el => {
+    nodes[el.dataset.node] = { el, z: DEPTH[el.dataset.node] || 16, fx: parseFloat(el.style.getPropertyValue('--fx')), fy: parseFloat(el.style.getPropertyValue('--fy')), ox: 0, oy: 0, vx: 0, vy: 0, w: 0, h: 0, last: '' };
+  });
+  const WIRES = [
+    { from: 'prompt.out', to: 'sample.a', type: 'cond' },
+    { from: 'look.out', to: 'sample.b', type: 'latent' },
+    { from: 'sample.out', to: 'frame.in', type: 'image' },
+    { from: 'model.out', to: 'sample.m', type: 'model' }
+  ].map(w => {
+    const c = TYPE[w.type];
+    w.a = $(`[data-port="${w.from}"]`); w.b = $(`[data-port="${w.to}"]`);
+    w.a.wire = w; w.b.wire = w;
+    w.g = mk('g', { class: 'wire' }, wiresSvg);
+    w.glow = mk('path', { class: 'wire-glow', stroke: c }, w.g);
+    w.base = mk('path', { class: 'wire-base', stroke: c }, w.g);
+    w.flow = mk('path', { class: 'wire-flow', stroke: c }, w.g);
+    w.comet = mk('path', { class: 'wire-comet', stroke: c, pathLength: 100, style: `color:${c}` }, w.g);
+    w.on = true; w.sag = 0; w.sv = 0; w.pm = null;
+    return w;
+  });
+  const pend = { g: mk('g', { class: 'wire wire-pending' }, wiresSvg) };
+  pend.base = mk('path', { class: 'wire-base' }, pend.g); pend.flow = mk('path', { class: 'wire-flow' }, pend.g);
+  pend.g.style.display = 'none';
+  let wiresDirty = true, wiresLive = false, wiring = null;
+  const portXY = (p, sr) => { const b = p.getBoundingClientRect(); return [b.left + b.width / 2 - sr.left, b.top + b.height / 2 - sr.top]; };
+  const f1 = v => v.toFixed(1);
+  function wirePath(x1, y1, x2, y2, sag, vert) {
+    if (vert) { const k = Math.max(24, Math.abs(y2 - y1) * .5); return `M${f1(x1)} ${f1(y1)}C${f1(x1)} ${f1(y1 + k)},${f1(x2)} ${f1(y2 - k)},${f1(x2)} ${f1(y2)}`; }
+    const dx = Math.abs(x2 - x1), k = Math.max(Math.min(48, dx * .6 + 12), dx * .5, Math.min(150, Math.abs(y2 - y1) * .32));
+    return `M${f1(x1)} ${f1(y1)}C${f1(x1 + k)} ${f1(y1 + sag)},${f1(x2 - k)} ${f1(y2 + sag)},${f1(x2)} ${f1(y2)}`;
+  }
+  // Each wire is a rope: its slack lags behind fast moves of either end and swings back on a spring.
+  function drawWires(steps) {
+    const sr = stage.getBoundingClientRect(), vert = !desk.matches;
+    wiresLive = false;
+    for (const w of WIRES) {
+      if (!w.on) continue;
+      const [x1, y1] = portXY(w.a, sr), [x2, y2] = portXY(w.b, sr);
+      const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, rest = Math.min(Math.hypot(x2 - x1, y2 - y1) * .06, 22);
+      if (vert || reduce) { w.sag = 0; w.sv = 0; }
+      else {
+        if (!w.pm) w.sag = w.sag || rest;
+        else w.sv += clamp(-(my - w.pm[1]) * .35 + Math.abs(mx - w.pm[0]) * .12, -30, 30);
+        for (let k = 0; k < steps; k++) { w.sv = (w.sv + (rest - w.sag) * .12) * .84; w.sag += w.sv; }
+        if (Math.abs(w.sv) > .02 || Math.abs(rest - w.sag) > .08) wiresLive = true;
+      }
+      w.pm = [mx, my];
+      const d = wirePath(x1, y1, x2, y2, w.sag, vert);
+      w.glow.setAttribute('d', d); w.base.setAttribute('d', d); w.flow.setAttribute('d', d); w.comet.setAttribute('d', d);
+    }
+    if (wiring) {
+      const [ax, ay] = portXY(wiring.anchor, sr);
+      const [ex, ey] = wiring.hot ? portXY(wiring.target, sr) : [wiring.x, wiring.y];
+      const d = wiring.anchor.classList.contains('out') ? wirePath(ax, ay, ex, ey, 0, false) : wirePath(ex, ey, ax, ay, 0, false);
+      pend.base.setAttribute('d', d); pend.flow.setAttribute('d', d);
+    }
+  }
+  function comet(w, delay = 0) {
+    if (reduce || !w.on) return;
+    w.comet.animate([{ strokeDashoffset: 12 }, { strokeDashoffset: -100 }], { duration: 650, delay, easing: 'cubic-bezier(.4,0,.2,1)' });
+  }
+
+  // drag with spring follow; arrow keys move a focused node
+  const noteHero = $('#noteHero');
+  let drag = null, userMoved = false, noteKey = 'note_play', movedAt = 0;
+  function moveNode(n, nx, ny) {
+    nx = clamp(nx, 0, gw - n.w); ny = clamp(ny, 0, gh - n.h);
+      n.ox += n.fx * gw - nx; n.oy += n.fy * gh - ny;   // keep the visual where it was; the spring closes the gap
+    userMoved = true; movedAt = gw;
+    n.fx = nx / gw; n.fy = ny / gh;
+    n.el.style.setProperty('--fx', n.fx); n.el.style.setProperty('--fy', n.fy);
+  }
+  for (const key in nodes) {
+    const n = nodes[key], head = $('.node-head', n.el);
+    head.tabIndex = 0;
+    n.el.addEventListener('pointerdown', e => {
+      if (!desk.matches || e.button > 0 || e.target.closest('input,button,canvas,.port')) return;
+      drag = { n, id: e.pointerId, dx: e.clientX - n.fx * gw, dy: e.clientY - n.fy * gh };
+      n.el.setPointerCapture(e.pointerId); n.el.classList.add('is-drag'); noteHero.classList.add('gone');
+    });
+    n.el.addEventListener('pointermove', e => { if (drag && drag.n === n && e.pointerId === drag.id) moveNode(n, e.clientX - drag.dx, e.clientY - drag.dy); });
+    const end = () => { if (drag && drag.n === n) { n.el.classList.remove('is-drag'); drag = null; } };
+    n.el.addEventListener('pointerup', end); n.el.addEventListener('pointercancel', end);
+    head.addEventListener('keydown', e => {
+      const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+      if (!d || !desk.matches) return;
+      e.preventDefault(); const s = e.shiftKey ? 48 : 16;
+      moveNode(n, n.fx * gw + d[0] * s, n.fy * gh + d[1] * s); noteHero.classList.add('gone');
+    });
+  }
+
+  // the pointer is a light: nodes tilt to face it, shift by depth and cast their shadow away from it
+  const lite = { x: 0, y: 0, a: 0 };
+  let liteA = -1;
+  function stepNodes(steps) {
+    const d = desk.matches;
+    for (let k = 0; k < steps; k++) {            // fixed 60 Hz steps, so springs feel the same at any refresh rate
+      lite.a = lerp(lite.a, ptr.on ? 1 : 0, .07);
+      if (ptr.on) { lite.x = lerp(lite.x, ptr.tx, .16); lite.y = lerp(lite.y, ptr.ty, .16); }
+      for (const key in nodes) {
+        const n = nodes[key];
+        if (reduce || !d) { n.ox = n.oy = n.vx = n.vy = 0; continue; }
+        n.vx = (n.vx - n.ox * .16) * .7; n.vy = (n.vy - n.oy * .16) * .7; n.ox += n.vx; n.oy += n.vy;
+        if (Math.abs(n.ox) + Math.abs(n.oy) + Math.abs(n.vx) + Math.abs(n.vy) < .05) n.ox = n.oy = n.vx = n.vy = 0;
+      }
+    }
+    const a = reduce || !d || lite.a < .004 ? 0 : lite.a;
+    let moved = false;
+    for (const key in nodes) {
+      const n = nodes[key];
+      let tf = '';
+      if (d && (a || n.ox || n.oy || n.vx || n.vy)) {
+        const rx = (lite.x - (n.fx * gw + n.w / 2)) / gw, ry = (lite.y - (n.fy * gh + n.h / 2)) / gh;
+        const px = n.ox - (lite.x / gw - .5) * n.z * a, py = n.oy - (lite.y / gh - .5) * n.z * a;
+        tf = `perspective(1000px) translate3d(${px.toFixed(2)}px,${py.toFixed(2)}px,0) rotateX(${(-ry * 16 * a).toFixed(2)}deg) rotateY(${(rx * 18 * a).toFixed(2)}deg) rotate(${clamp(n.vx * .12, -5, 5).toFixed(2)}deg)`;
+        if (a) {
+          const st = n.el.style;
+          st.setProperty('--mx', (lite.x - n.fx * gw - px).toFixed(0) + 'px'); st.setProperty('--my', (lite.y - n.fy * gh - py).toFixed(0) + 'px');
+          st.setProperty('--sx', (-rx * 56 * a).toFixed(1)); st.setProperty('--sy', (-ry * 56 * a).toFixed(1));
+        }
+      }
+      if (tf !== n.last) { n.el.style.transform = tf; n.last = tf; moved = true; }
+    }
+    const la = +a.toFixed(2);
+    if (la !== liteA) { liteA = la; stage.style.setProperty('--la', la); }
+    if (moved) wiresDirty = true;
+  }
+
+  // render: the sampler replays a real FramesUI output through a denoise, then the full-res still or the LTX clip takes over
+  const out = $('#out'), octx = out.getContext('2d');
+  const W = out.width, H = out.height;
+  const off = document.createElement('canvas'); off.width = W; off.height = H;
+  const offctx = off.getContext('2d', { willReadFrequently: true });
+  const img = octx.createImageData(W, H);
+  const shot = $('#shot'), outImg = $('#outImg'), outVid = $('#outVid'), frameTitle = $('#frameTitle');
+  let target = null, run = null, genId = 0;
+  const statusEl = $('#status'), barEl = $('#bar'), metaEl = $('#meta');
+  function paint(q) {
+    const inv = 1 - q, b = Math.max(1, Math.round(inv * inv * 34)), d = img.data, n = inv * inv;
+    for (let by = 0; by < H; by += b) for (let bx = 0; bx < W; bx += b) {
+      const i = (Math.min(H - 1, by + (b >> 1)) * W + Math.min(W - 1, bx + (b >> 1))) * 4;
+      const r = lerp(target[i], Math.random() * 255, n), g = lerp(target[i + 1], Math.random() * 255, n), bl = lerp(target[i + 2], Math.random() * 255, n);
+      const ye = Math.min(H, by + b), xe = Math.min(W, bx + b);
+      for (let y = by; y < ye; y++) { let j = (y * W + bx) * 4; for (let x = bx; x < xe; x++, j += 4) { d[j] = r; d[j + 1] = g; d[j + 2] = bl; d[j + 3] = 255; } }
+    }
+    octx.putImageData(img, 0, 0);
+  }
+  const missing = () => WIRES.filter(w => !w.on);
+  const vidMode = () => P.mode === 'video';
+  function setMeta() {
+    const s = SCENES[P.subject];
+    metaEl.textContent = missing().length ? t('st_wait') : vidMode() ? `1280 × 704 · LTX 2.3 · 5 s · seed 11` : `1536 × 864 · Z-Image-Turbo · ${P.steps} ${t('steps_w')} · seed ${s.seed}`;
+  }
+  // the nodes say what the real run used
+  function applyMode() {
+    const v = vidMode(), s = SCENES[P.subject];
+    $('#sizeOut').textContent = v ? '1280 × 704' : '1536 × 864';
+    const l = $('#row1L'); l.dataset.i18n = v ? 'f_len' : 'f_steps'; l.textContent = t(l.dataset.i18n);
+    $('#row1V').textContent = v ? '5 s' : String(P.steps);
+    $('#seedOut').textContent = v ? 11 : s.seed;
+    frameTitle.dataset.i18n = v ? 'h_frame_v' : 'h_frame'; frameTitle.textContent = t(frameTitle.dataset.i18n);
+    outImg.alt = `${t('t_' + P.subject)}, ${t('a_made')}`;
+    setMeta();
+  }
+  // Reflect a broken graph honestly: the sampler names what it needs, the frame waits.
+  function updateGraph() {
+    const miss = missing(), inMiss = miss.filter(w => w.to !== 'frame.in');
+    WIRES.forEach(w => w.b.classList.toggle('is-empty', !w.on));
+    nodes.sample.el.classList.toggle('is-starved', inMiss.length > 0);
+    nodes.frame.el.classList.toggle('is-starved', miss.length > 0);
+    if (miss.length) {
+      run = null; wiresSvg.classList.remove('is-running'); nodes.sample.el.classList.remove('is-live'); nodes.frame.el.classList.remove('is-rendering'); barEl.style.width = '0%';
+      statusEl.textContent = inMiss.length ? `${t('st_need')} ${t({ prompt: 'h_prompt', model: 'h_model', look: 'h_latent' }[inMiss[0].from.split('.')[0]])}` : t('st_noout');
+    }
+    statusEl.classList.toggle('is-warn', miss.length > 0);
+    setMeta();
+    return miss.length === 0;
+  }
+  async function generate() {
+    if (!updateGraph()) return;
+    const id = ++genId, s = still(P.subject);
+    await s.ready;
+    if (id !== genId || !updateGraph()) return;
+    // cover-fit the still into the preview canvas, then denoise towards it
+    const iw = s.im.naturalWidth || 1536, ih = s.im.naturalHeight || 864, k = Math.max(W / iw, H / ih);
+    offctx.drawImage(s.im, (W - iw * k) / 2, (H - ih * k) / 2, iw * k, ih * k);
+    target = offctx.getImageData(0, 0, W, H).data;
+    outVid.pause(); shot.classList.remove('is-img', 'is-vid');
+    comet(WIRES[0]); comet(WIRES[3], 50); comet(WIRES[1], 100); comet(WIRES[2], 400); wiresSvg.classList.add('is-running');
+    nodes.sample.el.classList.add('is-live'); nodes.frame.el.classList.add('is-rendering'); amb.classList.add('is-dim');
+    run = { start: performance.now() + (reduce ? 0 : 300), dur: reduce ? 0 : (vidMode() ? 2200 : 1300), last: -1, n: vidMode() ? 24 : P.steps };
+  }
+  function finish() {
+    const s = SCENES[P.subject];
+    nodes.frame.el.classList.remove('is-rendering');
+    if (vidMode() && !reduce) {
+      if (!outVid.src.endsWith(s.vid)) outVid.src = s.vid;
+      outVid.currentTime = 0;
+      const p = outVid.play(); if (p) p.catch(() => {});
+      outVid.addEventListener('playing', () => shot.classList.add('is-vid'), { once: true });
+    }
+    if (!outImg.src.endsWith(s.img)) outImg.src = s.img;
+    shot.classList.add('is-img'); ambScene(P.subject);
+    if (!reduce) out.animate([{ filter: 'brightness(1.35)' }, { filter: 'brightness(1)' }], { duration: 650, easing: 'cubic-bezier(.16,1,.3,1)' });
+    nodes.frame.el.classList.add('is-live'); setTimeout(() => nodes.frame.el.classList.remove('is-live'), 500);
+    if (userRan && noteKey === 'note_play' && desk.matches && !noteHero.classList.contains('gone')) {
+      noteKey = 'note_drag'; noteHero.classList.remove('drawn');
+      setTimeout(() => { noteText(); noteHero.classList.add('drawn'); }, reduce ? 0 : 700);
+    }
+    const f = nodes.frame; ripple(f.fx * gw + f.w / 2, f.fy * gh + f.h * .55);
+  }
+  function stepRun(now) {
+    if (!run) return;
+    const e = run.dur ? clamp((now - run.start) / run.dur) : 1;
+    if (now < run.start) return;
+    const s = Math.floor(e * run.n);
+    if (s !== run.last) {
+      run.last = s; paint(s / run.n);
+      statusEl.textContent = e < 1 ? (vidMode() ? `${Math.round(e * 100)}%` : `${t('st_step')} ${s}/${run.n}`) : t('st_done');
+      barEl.style.width = (s / run.n * 100) + '%';
+    }
+    if (e >= 1) { run = null; wiresSvg.classList.remove('is-running'); nodes.sample.el.classList.remove('is-live'); finish(); }
+  }
+  let genTimer = 0;
+  const queue = () => { clearTimeout(genTimer); genTimer = setTimeout(generate, 90); };
+
+  // controls
+  const promptText = $('#promptText'); let typeTimer = 0;
+  function typePrompt(instant) {
+    const full = SCENES[P.subject].prompt; clearInterval(typeTimer);
+    if (instant || reduce) { promptText.textContent = full; promptText.classList.remove('is-typing'); return; }
+    let i = 0; promptText.textContent = ''; promptText.classList.add('is-typing');
+    typeTimer = setInterval(() => { i += 4; promptText.textContent = full.slice(0, i); if (i >= full.length) { clearInterval(typeTimer); promptText.classList.remove('is-typing'); } }, 16);
+  }
+  const pillGroup = (attr, set) => $$(`[data-${attr}]`).forEach(b => b.addEventListener('click', () => {
+    set(b.dataset[attr]); $$(`[data-${attr}]`).forEach(x => x.setAttribute('aria-pressed', String(x === b))); queue();
+  }));
+  let userRan = false;
+  pillGroup('subject', v => { P.subject = v; userRan = true; typePrompt(); applyMode(); });
+  pillGroup('model', v => { P.mode = v; userRan = true; applyMode(); });
+  $('#run').addEventListener('click', () => { userRan = true; queue(); });
+  const nextScene = () => { const b = $$('[data-subject]'); b[(SKEYS.indexOf(P.subject) + 1) % b.length].click(); };
+  promptText.addEventListener('click', nextScene);
+  promptText.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); nextScene(); } });
+
+  // Pull a wire: grab an output to lay a new one, grab a connected end to lift it off its input.
+  // Every output has exactly one input of its type, so the matching port lights up and pulls the wire in.
+  const SNAP = 46;
+  const ring = (p, col) => { if (!reduce) p.animate([{ boxShadow: `0 0 0 0 ${col}aa` }, { boxShadow: `0 0 0 16px ${col}00` }], { duration: 650, easing: 'cubic-bezier(.16,1,.3,1)' }); };
+  function setWire(w, on) {
+    if (w.on === on) return;
+    w.on = on; w.g.style.display = on ? '' : 'none'; w.pm = null;
+    if (on) { w.sag = -14; w.sv = 0; ring(w.b, TYPE[w.type]); ring(w.a, TYPE[w.type]); comet(w); }
+    else if (!reduce) w.b.animate([{ translate: '0 -50%' }, { translate: '-4px -50%' }, { translate: '3px -50%' }, { translate: '0 -50%' }], { duration: 280 });
+    wiresDirty = true;
+    if (updateGraph() && on) queue();
+  }
+  function wireMove(e) {
+    if (!wiring || e.pointerId !== wiring.id) return;
+    const sr = stage.getBoundingClientRect();
+    wiring.x = e.clientX - sr.left; wiring.y = e.clientY - sr.top;
+    const [tx, ty] = portXY(wiring.target, sr), hot = Math.hypot(tx - wiring.x, ty - wiring.y) < SNAP;
+    if (hot !== wiring.hot) { wiring.hot = hot; wiring.target.classList.toggle('is-hot', hot); }
+    wiresDirty = true;
+  }
+  function wireEnd(e) {
+    if (!wiring || e.pointerId !== wiring.id) return;
+    const { w, hot, target } = wiring;
+    target.classList.remove('is-target', 'is-hot'); stage.classList.remove('is-wiring');
+    pend.g.style.display = 'none'; wiring = null;
+    if (hot) setWire(w, true);
+    wiresDirty = true;
+  }
+  $$('.port', stage).forEach(p => p.addEventListener('pointerdown', e => {
+    const w = p.wire;
+    if (!w || !desk.matches || e.button > 0) return;
+    e.preventDefault(); e.stopPropagation();
+    const anchor = w.on || p.classList.contains('out') ? w.a : w.b;
+    if (w.on) setWire(w, false);
+    wiring = { w, anchor, target: anchor === w.a ? w.b : w.a, id: e.pointerId, x: 0, y: 0, hot: false };
+    pend.base.setAttribute('stroke', TYPE[w.type]); pend.flow.setAttribute('stroke', TYPE[w.type]); pend.g.style.display = '';
+    wiring.target.classList.add('is-target'); stage.classList.add('is-wiring'); noteHero.classList.add('gone');
+    wireMove(e);
+  }));
+  addEventListener('pointermove', wireMove); addEventListener('pointerup', wireEnd); addEventListener('pointercancel', wireEnd);
+
+  // Dot field, built like Buzzy's hero: a 13 px grid of faint dots that part around the pointer on springs,
+  // and a ring that runs out through them when a render lands.
+  const grid = $('#grid'), gctx = grid.getContext('2d');
+  const ptr = { tx: 0, ty: 0, on: false };
+  const GAP = 13, R = 120;
+  let gw = 0, gh = 0, gridDirty = true, sLeft = 0, sTop = 0, D = new Float32Array(0), ND = 0, gridLive = false;
+  const ripples = [];
+  function sizeGrid() {
+    const r = stage.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+    gw = r.width; gh = r.height; sLeft = r.left + scrollX; sTop = r.top + scrollY;
+    grid.width = gw * dpr; grid.height = gh * dpr; gctx.setTransform(dpr, 0, 0, dpr, 0, 0); gridDirty = true;
+    for (const k in nodes) { nodes[k].w = nodes[k].el.offsetWidth; nodes[k].h = nodes[k].el.offsetHeight; }
+    const cols = Math.ceil(gw / GAP), rows = Math.ceil(gh / GAP); ND = cols * rows; D = new Float32Array(ND * 6);
+    for (let y = 0, i = 0; y < rows; y++) for (let x = 0; x < cols; x++, i += 6) { D[i] = x * GAP + GAP / 2; D[i + 1] = y * GAP + GAP / 2; }
+    ambSize();
+  }
+  // the render lights the floor: two layers crossfade when a new scene lands, and the pool follows the Save node
+  const amb = $('#amb'), ambL = $$('i', amb);
+  let ambK = '', ambI = 0, ambTf = '', ambAx = 0, ambAy = 0;
+  function ambScene(k) {
+    amb.classList.remove('is-dim');
+    if (k === ambK) return;
+    ambK = k; ambI ^= 1;
+    ambL[ambI].style.backgroundImage = `url(media/amb/${SCENES[k].f}.png)`;
+    ambL.forEach((l, i) => l.classList.toggle('is-on', i === ambI));
+    amb.classList.add('is-on');
+  }
+  function ambSize() {
+    const f = nodes.frame;
+    amb.style.setProperty('--aw', Math.round(f.w * 2.2) + 'px'); amb.style.setProperty('--ah', Math.round(f.h * 2.2) + 'px');
+    ambAx = f.el.offsetLeft + f.w / 2; ambAy = f.el.offsetTop + f.h / 2; ambTf = '';
+  }
+  function ambStep() {
+    const f = nodes.frame, d = desk.matches;
+    const x = d ? f.fx * gw + f.ox + f.w / 2 : ambAx, y = d ? f.fy * gh + f.oy + f.h / 2 : ambAy;
+    const tf = `translate3d(${Math.round(x - f.w * 1.1)}px,${Math.round(y - f.h * 1.1)}px,0)`;
+    if (tf !== ambTf) { ambTf = tf; amb.style.transform = tf; }
+  }
+  function ripple(x, y) { if (!reduce) { ripples.push({ x, y, t: performance.now() }); gridLive = true; } }
+  function stepGrid(steps, now) {
+    if (reduce) return false;
+    const a = lite.a < .004 ? 0 : lite.a;
+    for (let r = ripples.length - 1; r >= 0; r--) if (now - ripples[r].t > 1800) ripples.splice(r, 1);
+    if (!a && !ripples.length && !gridLive) return false;
+    const lx = lite.x, ly = lite.y, R2 = R * R, rp = ripples.map(r => ({ x: r.x, y: r.y, rad: (now - r.t) * .75, f: 1 - (now - r.t) / 1800 }));
+    let live = false;
+    for (let k = 0; k < steps; k++) for (let i = 0; i < ND * 6; i += 6) {
+      const x = D[i], y = D[i + 1];
+      let tx = 0, ty = 0;
+      if (a) {
+        const dx = x - lx, dy = y - ly, d2 = dx * dx + dy * dy;
+        if (d2 < R2) { const d = Math.sqrt(d2) || 1, f = 1 - d / R, p = f * f * R * .5 * a; tx = dx / d * p; ty = dy / d * p; }
+      }
+      for (const r of rp) {
+        const dx = x - r.x, dy = y - r.y, d = Math.sqrt(dx * dx + dy * dy) || 1, w = Math.abs(d - r.rad);
+        if (w < 46) { const p = (1 - w / 46) * 10 * r.f; tx += dx / d * p; ty += dy / d * p; }
+      }
+      let ox = D[i + 2], oy = D[i + 3], vx = D[i + 4], vy = D[i + 5];
+      if (tx || ty || ox || oy || vx || vy) {
+        vx = (vx + (tx - ox) * .14) * .76; vy = (vy + (ty - oy) * .14) * .76; ox += vx; oy += vy;
+        if (Math.abs(vx) + Math.abs(vy) < .004 && Math.abs(ox - tx) + Math.abs(oy - ty) < .02) { ox = tx; oy = ty; vx = vy = 0; }
+        else live = true;
+        D[i + 2] = ox; D[i + 3] = oy; D[i + 4] = vx; D[i + 5] = vy;
+      }
+    }
+    gridLive = live;
+    return true;
+  }
+  function drawGrid() {
+    gctx.clearRect(0, 0, gw, gh);
+    const lo = new Path2D(), hi = new Path2D();
+    for (let i = 0; i < ND * 6; i += 6) {
+      const ox = D[i + 2], oy = D[i + 3], m = Math.abs(ox) + Math.abs(oy);
+      (m > 3 ? hi : lo).rect(D[i] + ox - 1, D[i + 1] + oy - 1, 2, 2);
+    }
+    gctx.fillStyle = 'rgb(255 255 255 / .25)'; gctx.fill(lo);
+    gctx.fillStyle = 'rgb(255 255 255 / .5)'; gctx.fill(hi);
+  }
+
+  // Hero composition on desktop: copy top left, the output on the right edge of the page, the graph in a band
+  // under the copy that reads left to right into the output. Whatever the width, height, language or font size,
+  // no node sits on the copy; on short screens the prompt shortens so the whole graph stays in the first view.
+  const copyEl = $('.hero-copy'), LOWER = ['prompt', 'model', 'look', 'sample'];
+  function layHero() {
+    const Wd = stage.clientWidth, H0 = stage.clientHeight, compact = stage.classList.contains('is-compact');
+    const h1 = $('h1', copyEl), ox = copyEl.offsetLeft, oy = copyEl.offsetTop;
+    let cr = 0, cb = 0;
+    for (const el of $$('h1 .line > span, .lede, .actions > *', copyEl)) {
+      let x = el.offsetLeft, y = el.offsetTop, p = el.offsetParent;
+      while (p && p !== copyEl) { x += p.offsetLeft; y += p.offsetTop; p = p.offsetParent; }
+      cr = Math.max(cr, ox + x + el.offsetWidth); cb = Math.max(cb, oy + y + el.offsetHeight);
+    }
+    const cl = ox, ct = oy + h1.offsetTop, W = k => nodes[k].el.offsetWidth, Hh = k => nodes[k].el.offsetHeight;
+    const fr = nodes.frame.el; fr.style.width = '';
+    if (Wd - cl - W('frame') < cr + 40) fr.style.width = Math.max(288, Wd - cl - cr - 40) + 'px';
+    const fx = Wd - cl - W('frame'), gap = Math.max(56, Wd * .045);
+    const sx = Math.min(Wd * .47, fx - gap - W('sample'));
+    const mx = (cl + W('prompt') + sx) / 2 - W('model') / 2;
+    const T = cb + (compact ? 22 : 32), noteH = noteHero.offsetHeight - 6, colH = Hh('model') + 36 + Hh('look');
+    const pos = {
+      prompt: [cl, T + noteH], model: [mx, T + 8], look: [mx, T + 8 + Hh('model') + 36],
+      sample: [sx, T + 8 + (colH - Hh('sample')) / 2]
+    };
+    let B = 0; for (const k of LOWER) B = Math.max(B, pos[k][1] + Hh(k));
+    const pad = compact ? 22 : 40, slack = H0 - pad - B, dy = slack > 0 ? Math.min(slack * .3, 56) : 0;
+    for (const k of LOWER) pos[k][1] += dy;
+    B += dy;
+    // the output sits centred on the whole composition, its input reached by one long, calm wire
+    pos.frame = [fx, Math.max(ct + 4, ct + (B - ct - Hh('frame')) / 2)];
+    return { pos, need: B + pad, H0, Wd, cl, noteTop: pos.prompt[1] - noteH };
+  }
+  function fitHero() {
+    if (!desk.matches) { stage.style.height = ''; stage.classList.remove('is-compact'); noteHero.style.top = noteHero.style.left = ''; nodes.frame.el.style.width = ''; return; }
+    if (userMoved && Math.abs(movedAt - stage.clientWidth) < 80) return;
+    userMoved = false;
+    stage.style.height = ''; stage.classList.remove('is-compact');
+    let L = layHero();
+    if (L.need > L.H0) { stage.classList.add('is-compact'); L = layHero(); }
+    const H = Math.max(L.H0, Math.ceil(L.need));
+    if (H > L.H0) stage.style.height = H + 'px';
+    for (const k in nodes) {
+      const n = nodes[k], [x, y] = L.pos[k];
+      n.fx = x / L.Wd; n.fy = y / H; n.el.style.setProperty('--fx', n.fx); n.el.style.setProperty('--fy', n.fy);
+    }
+    noteHero.style.top = Math.round(L.noteTop) + 'px'; noteHero.style.left = Math.round(L.cl - 8) + 'px';
+  }
+  stage.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch') return;
+    ptr.tx = e.clientX - sLeft + scrollX; ptr.ty = e.clientY - sTop + scrollY;
+    if (lite.a < .02) { lite.x = ptr.tx; lite.y = ptr.ty; }
+    ptr.on = true;
+  });
+  stage.addEventListener('pointerleave', () => { ptr.on = false; });
+
+  /* ================= marquee ================= */
+  const track = $('.marquee-track'), set0 = $('.mq-set');
+  for (let i = 0; i < 3; i++) track.appendChild(set0.cloneNode(true));
+  let mqX = 0, mqW = 0, mqDir = -1;
+
+  /* ================= untangle ================= */
+  // A ComfyUI-style default graph (twelve nodes, two reroutes, one missing LoRA) folds into the four FramesUI nodes
+  // of the hero, and the Save image node develops the real desert render. Layout lives on a fixed design canvas.
+  const U = $('#how'), ufit = $('#ufit'), ucv = $('#ucv'), uwires = $('#uwires'), unodes = $('#unodes'), ucount = $('#ucount'), uA = $('.u-a'), uB = $('.u-b');
+  // wire colours by data type, as the app's Workflow editor draws them (src/renderer/flow/FlowEditor.tsx)
+  const UTY = { model: TYPE.model, clip: '#f2d45a', vae: '#ef6f6c', cond: TYPE.cond, latent: TYPE.latent, image: TYPE.image, int: '#b9c3d6' };
+  const UN = [
+    { l: 'Load Checkpoint', o: [['MODEL', 'model'], ['CLIP', 'clip'], ['VAE', 'vae']], m: [30, 40], mm: [8, 10], keep: 'model' },
+    { l: 'LoRA Loader', i: [['model', 'model'], ['clip', 'clip']], o: [['MODEL', 'model'], ['CLIP', 'clip']], m: [250, 12], mm: [254, 0], to: 0, err: 1 },
+    { l: 'CLIP Text Encode (+)', i: [['clip', 'clip']], o: [['CONDITIONING', 'cond']], m: [560, 150], mm: [230, 150], keep: 'prompt' },
+    { l: 'CLIP Text Encode (−)', i: [['clip', 'clip']], o: [['CONDITIONING', 'cond']], m: [250, 300], mm: [0, 212], to: 2 },
+    { l: 'Empty Latent Image', o: [['LATENT', 'latent']], m: [20, 440], mm: [10, 650], to: 8 },
+    { l: 'Primitive', o: [['INT', 'int']], m: [60, 230], mm: [240, 300], to: 8 },
+    { rr: 'clip', m: [480, 40], mm: [190, 120], to: 2 },
+    { rr: 'latent', m: [700, 440], mm: [200, 600], to: 8 },
+    { l: 'KSampler', i: [['model', 'model'], ['positive', 'cond'], ['negative', 'cond'], ['latent_image', 'latent'], ['seed', 'int']], o: [['LATENT', 'latent']], m: [780, 170], mm: [10, 330], keep: 'sample' },
+    { l: 'VAE Loader', o: [['VAE', 'vae']], m: [450, 470], mm: [250, 420], to: 11 },
+    { l: 'VAE Decode', i: [['samples', 'latent'], ['vae', 'vae']], o: [['IMAGE', 'image']], m: [1000, 380], mm: [250, 630], to: 11 },
+    { l: 'Save Image', i: [['images', 'image']], m: [1010, 60], mm: [10, 520], keep: 'frame' }
+  ];
+  // tangled wires: [from node, out row, to node, in row]
+  const UE = [[0, 0, 1, 0], [0, 1, 1, 1], [1, 0, 8, 0], [1, 1, 6, 0], [6, 0, 2, 0], [6, 0, 3, 0], [2, 0, 8, 1], [3, 0, 8, 2], [4, 0, 7, 0], [7, 0, 8, 3], [5, 0, 8, 4], [8, 0, 10, 0], [9, 0, 10, 1], [10, 0, 11, 0]];
+  // the FramesUI graph: [from, port, to, port, type]; ports per node are [kind, y fraction side by side, x fraction stacked]
+  const UC = [[2, 0, 8, 0, 'cond'], [0, 0, 8, 1, 'model'], [8, 2, 11, 0, 'image']];
+  const UB = { prompt: [['o', .5, .5]], model: [['o', .5, .5]], sample: [['i', .45, .3], ['i', .74, .7], ['o', .5, .5]], frame: [['i', .5, .5]] };
+  const UBW = { h: { prompt: [236, 114], model: [212, 82], sample: [232, 110], frame: [360] }, v: { prompt: [200, 114], model: [200, 82], sample: [232, 110], frame: [400] } };
+  const UCL = { h: { prompt: [70, 96], model: [94, 330], sample: [430, 230], frame: [780, 150] }, v: { prompt: [10, 10], model: [220, 30], sample: [99, 210], frame: [15, 420] } };
+  const port = c => `<i class="un-p" style="color:${UTY[c]}"></i>`;
+  const UBH = {
+    prompt: `<div class="un-b"><div class="un-h"><span data-k="h_prompt"></span></div><div class="un-bd"><p class="well"><span class="un-txt">${SCENES.desert.prompt}</span></p></div></div>${port('cond')}`,
+    model: `<div class="un-b"><div class="un-h"><span data-k="h_model"></span></div><div class="un-bd"><p class="well">Z-Image Turbo Int8</p></div></div>${port('model')}`,
+    sample: `<div class="un-b"><div class="un-h"><span data-k="h_sample"></span></div><div class="un-bd"><div class="un-row"><span data-k="f_steps"></span><b class="un-bar"><i></i></b><span class="un-st">0/8</span></div><div class="un-row"><span data-k="f_seed"></span><span class="well">7</span></div></div></div>${port('cond')}${port('model')}${port('image')}`,
+    frame: `<div class="un-b"><div class="un-h"><i class="od"></i><span data-k="h_frame"></span></div><div class="un-img"><img src="media/deserto.jpg" alt="" width="1536" height="864" loading="lazy" decoding="async"></div><p class="un-foot">1536 × 864 · Z-Image Turbo · seed 7</p></div>${port('image')}`
+  };
+  const rows = (arr, cls) => `<ul class="${cls}">${(arr || []).map(([lab, ty]) => `<li><i style="color:${UTY[ty]}"></i><span>${lab}</span></li>`).join('')}</ul>`;
+  UN.forEach(n => {
+    const el = document.createElement('div');
+    el.className = 'un' + (n.rr ? ' is-rr' : '') + (n.keep ? ' is-keep' : '');
+    const a = n.rr ? `<div class="un-a"><i style="color:${UTY[n.rr]}"></i><i style="color:${UTY[n.rr]}"></i></div>`
+                   : `<div class="un-a"><div class="un-h"><span>${n.l}</span>${n.err ? '<em class="un-err"></em>' : ''}</div><div class="un-io">${rows(n.i, 'in')}${rows(n.o, 'out')}</div></div>`;
+    el.innerHTML = a + (n.keep ? UBH[n.keep] : '');
+    unodes.appendChild(el);
+    n.el = el; n.a = el.firstElementChild; n.s = 1;
+    n.aw = n.rr ? 56 : 168; n.ah = n.rr ? 24 : 42 + Math.max((n.i || []).length, (n.o || []).length, 1) * 20;
+    el.style.width = n.aw + 'px'; el.style.height = n.ah + 'px';
+    if (n.keep) { n.b = $('.un-b', el); n.bp = $$('.un-p', el); }
+    if (n.err) n.te = $('.un-err', el);
+  });
+  const uSamp = UN[8], uFrame = UN[11], uBar = $('.un-bar', uSamp.el), uSt = $('.un-st', uSamp.el), uImg = $('img', uFrame.el);
+  const gE = mk('g', {}, uwires), gC = mk('g', {}, uwires);
+  UE.forEach(e => { const n = UN[e[0]]; e.el = mk('path', { class: 'u-edge', stroke: UTY[n.rr || n.o[e[1]][1]] }, gE); });
+  UC.forEach(e => {
+    e.el = mk('path', { class: 'u-clean', stroke: UTY[e[4]] }, gC);
+    e.fl = mk('path', { class: 'u-flow' }, gC);
+    e.cm = mk('path', { class: 'u-comet', stroke: UTY[e[4]], pathLength: 100, style: `color:${UTY[e[4]]}` }, gC);
+  });
+  let uVert = false, uL = 'h', uLast = -1, uDone = false, uLive = false;
+  const uBS = key => { const [w, h] = UBW[uL][key]; return [w, key === 'frame' ? 70 + (w - 20) * 9 / 16 : h]; };
+  function uLayout() {
+    uVert = innerWidth < 800; uL = uVert ? 'v' : 'h';
+    const VW = uVert ? 430 : 1200, VH = uVert ? 720 : 560;
+    ucv.style.width = VW + 'px'; ucv.style.height = VH + 'px';
+    uwires.setAttribute('viewBox', `0 0 ${VW} ${VH}`);
+    const W = ufit.clientWidth, H = ufit.clientHeight, k = Math.max(.3, Math.min(W / VW, H / VH, 1.3));
+    ucv.style.transform = `translate(${((W - VW * k) / 2).toFixed(1)}px,${((H - VH * k) / 2).toFixed(1)}px) scale(${k.toFixed(4)})`;
+    UN.forEach(n => {
+      n.mp = uVert ? n.mm : n.m;
+      if (n.keep) n.bp.forEach((e, j) => {
+        const [kind, fh, fv] = UB[n.keep][j];
+        e.style.left = (uVert ? fv * 100 : kind === 'o' ? 100 : 0) + '%';
+        e.style.top = (uVert ? (kind === 'o' ? 100 : 0) : fh * 100) + '%';
+      });
+    });
+    uLast = -1;
+  }
+  function uText() {
+    $$('[data-k]', unodes).forEach(e => { e.textContent = t(e.dataset.k); });
+    UN.forEach(n => { if (n.te) n.te.textContent = '! ' + t('u_missing'); });
+    uLast = -1;
+  }
+  langHooks.push(uText);
+  const f1u = v => v.toFixed(1);
+  // tangled wires always leave sideways, the way ComfyUI draws them, so the ones running backwards loop
+  const hCurve = ([x1, y1], [x2, y2]) => { const k = Math.max(40, Math.abs(x2 - x1) * .5); return `M${f1u(x1)} ${f1u(y1)}C${f1u(x1 + k)} ${f1u(y1)},${f1u(x2 - k)} ${f1u(y2)},${f1u(x2)} ${f1u(y2)}`; };
+  const vCurve = ([x1, y1], [x2, y2]) => { const k = Math.max(30, Math.abs(y2 - y1) * .5); return `M${f1u(x1)} ${f1u(y1)}C${f1u(x1)} ${f1u(y1 + k)},${f1u(x2)} ${f1u(y2 - k)},${f1u(x2)} ${f1u(y2)}`; };
+  const aPort = (n, kind, r) => [n.x + (kind === 'o' ? n.w - 10 * n.s : 10 * n.s), n.y + (n.rr ? 12 : 46 + r * 20) * n.s];
+  const bPort = (n, j) => {
+    const [kind, fh, fv] = UB[n.keep][j];
+    return uVert ? [n.x + n.w * fv, n.y + (kind === 'o' ? n.h : 0)] : [n.x + (kind === 'o' ? n.w : 0), n.y + n.h * fh];
+  };
+  function uRender(p) {
+    if (Math.abs(p - uLast) < .0005) return; uLast = p;
+    const u = clamp((p - .12) / .62), cl = UCL[uL];
+    UN.forEach((n, i) => {
+      const ui = smooth(clamp(u * 1.35 - i * .03));
+      if (n.keep) {
+        const k = smooth(clamp((ui - .55) / .4)), [bw, bh] = uBS(n.keep), c = cl[n.keep];
+        n.w = lerp(n.aw, bw, k); n.h = lerp(n.ah, bh, k);
+        n.x = lerp(n.mp[0], c[0], ui); n.y = lerp(n.mp[1], c[1], ui);
+        n.el.style.width = f1u(n.w) + 'px'; n.el.style.height = f1u(n.h) + 'px';
+        n.a.style.opacity = 1 - clamp(k * 2); n.b.style.opacity = clamp(k * 2 - 1);
+        n.bp.forEach(e => { e.style.opacity = k; });
+        n.el.style.transform = `translate(${f1u(n.x)}px,${f1u(n.y)}px)`;
+      } else {
+        const tg = UN[n.to], [bw, bh] = uBS(tg.keep), c = cl[tg.keep];
+        n.s = lerp(1, .5, ui); n.w = n.aw * n.s; n.h = n.ah * n.s;
+        n.x = lerp(n.mp[0], c[0] + (bw - n.w) / 2, ui); n.y = lerp(n.mp[1], c[1] + (bh - n.h) / 2, ui);
+        n.el.style.opacity = 1 - smooth(clamp((ui - .3) / .5));
+        n.el.style.transform = `translate(${f1u(n.x)}px,${f1u(n.y)}px) scale(${n.s.toFixed(3)})`;
+      }
+      if (n.err) { n.el.classList.toggle('is-err', ui < .3); n.te.style.opacity = 1 - clamp(ui / .3); }
+    });
+    const eo = 1 - smooth(clamp((u - .3) / .5)), co = smooth(clamp((u - .7) / .3));
+    gE.style.opacity = (eo * .8).toFixed(3);
+    if (eo > 0) UE.forEach(e => e.el.setAttribute('d', hCurve(aPort(UN[e[0]], 'o', e[1]), aPort(UN[e[2]], 'i', e[3]))));
+    gC.style.opacity = co.toFixed(3);
+    if (co > 0) UC.forEach(e => {
+      const d = (uVert ? vCurve : hCurve)(bPort(UN[e[0]], e[1]), bPort(UN[e[2]], e[3]));
+      e.el.setAttribute('d', d); e.fl.setAttribute('d', d); e.cm.setAttribute('d', d);
+    });
+    // the sampler runs its eight steps, then the frame develops
+    const run = smooth(clamp((u - .7) / .2)), dev = smooth(clamp((u - .84) / .16));
+    uBar.style.setProperty('--b', run.toFixed(3));
+    uSt.textContent = Math.round(run * 8) + '/8';
+    uImg.style.filter = dev >= 1 ? '' : `blur(${f1u((1 - dev) * 16)}px) brightness(${(.45 + dev * .55).toFixed(3)})`;
+    uImg.style.opacity = (.3 + dev * .7).toFixed(3);
+    const clean = u >= .995;
+    if (clean !== uLive) { uLive = clean; uFrame.el.classList.toggle('is-live', clean); }
+    uwires.classList.toggle('is-clean', clean);
+    if (clean && !uDone && !reduce) UC.forEach((e, i) => e.cm.animate([{ strokeDashoffset: 10 }, { strokeDashoffset: -100 }], { duration: 900, delay: i === 2 ? 420 : 0, easing: 'cubic-bezier(.4,0,.2,1)' }));
+    if (clean) uDone = true; else if (u < .9) uDone = false;
+    ucount.textContent = Math.round(lerp(12, 4, smooth(clamp((u - .2) / .7))));
+    const sw = smooth(clamp((u - .5) / .25));
+    uA.style.opacity = 1 - clamp(sw * 2); uB.style.opacity = clamp(sw * 2 - 1);   // one headline leaves before the other lands
+    uA.style.transform = `translateY(${-sw * 14}px)`; uB.style.transform = `translateY(${(1 - sw) * 14}px)`;
+    uA.style.pointerEvents = sw > .5 ? 'none' : ''; uA.setAttribute('aria-hidden', sw > .5); uB.setAttribute('aria-hidden', sw <= .5);
+  }
+
+  /* ================= curved frame carousel ================= */
+  const arc = $('#arc'), AN = 10, PITCH = 196, RAD = 706;
+  const CLIPS = SKEYS.map(k => { const v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none'; v.src = SCENES[k].vid; return { v, s: SCENES[k] }; });
+  let clipsOn = false;
+  function clips(on) {
+    if (reduce || on === clipsOn) return; clipsOn = on;
+    CLIPS.forEach(c => { if (on) { const go = () => { if (clipsOn) { const p = c.v.play(); if (p) p.catch(() => {}); } }; if (c.st) go(); else { c.st = 1; c.v.load(); setTimeout(go, CLIPS.indexOf(c) * 1250); } } else c.v.pause(); });
+  }
+  const CARDS = [];
+  for (let i = 0; i < AN; i++) {
+    const el = document.createElement('div'); el.className = 'card';
+    const c = document.createElement('canvas'); c.width = 218; c.height = 372;
+    const pl = document.createElement('span'); pl.className = 'tc';
+    el.append(c, pl); arc.appendChild(el); CARDS.push({ el, ctx: c.getContext('2d'), play: pl, shown: true, fr: -1 });
+  }
+  let aS = 0, aV = 0, aDrag = null, aU = 1, aW = 0, aTick = 0;
+  const BW = 250, BH = 450;   // fixed card box in frame units; only clip-path and transform change per frame
+  function sizeArc() {
+    aW = arc.getBoundingClientRect().width; aU = clamp(aW / 1440, .6, 1.3); arc.style.height = (410 * aU) + 'px';
+    CARDS.forEach(cd => { cd.el.style.width = (BW * aU).toFixed(1) + 'px'; cd.el.style.height = (BH * aU).toFixed(1) + 'px'; });
+  }
+  arc.addEventListener('pointerdown', e => {
+    if (e.button > 0) return;
+    aDrag = { x: e.clientX, s: aS, lx: e.clientX, lt: performance.now(), v: 0 }; aV = 0;
+    arc.setPointerCapture(e.pointerId); arc.classList.add('is-grab');
+  });
+  arc.addEventListener('pointermove', e => {
+    if (!aDrag) return;
+    const now = performance.now(), dt = Math.max(1, now - aDrag.lt);
+    aDrag.v = lerp(aDrag.v, (e.clientX - aDrag.lx) / aU / dt * 1000, .5); aDrag.lx = e.clientX; aDrag.lt = now;
+    aS = aDrag.s + (e.clientX - aDrag.x) / aU;
+  });
+  const aEnd = () => { if (!aDrag) return; aV = performance.now() - aDrag.lt < 90 ? clamp(aDrag.v, -5000, 5000) : 0; aDrag = null; arc.classList.remove('is-grab'); };
+  arc.addEventListener('pointerup', aEnd); arc.addEventListener('pointercancel', aEnd);
+  arc.addEventListener('keydown', e => {
+    const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (!d) return;
+    e.preventDefault(); aV = clamp(aV + d * 1400, -5000, 5000);
+  });
+  const rq = (a, b, c2, r) => { // rounded corner from a through b to c2
+    const d1 = Math.hypot(a[0] - b[0], a[1] - b[1]), d2 = Math.hypot(c2[0] - b[0], c2[1] - b[1]);
+    const p = [b[0] + (a[0] - b[0]) * r / d1, b[1] + (a[1] - b[1]) * r / d1], q = [b[0] + (c2[0] - b[0]) * r / d2, b[1] + (c2[1] - b[1]) * r / d2];
+    return `L${p[0].toFixed(1)} ${p[1].toFixed(1)}Q${b[0].toFixed(1)} ${b[1].toFixed(1)} ${q[0].toFixed(1)} ${q[1].toFixed(1)}`;
+  };
+  function stepArc(dt, now) {
+    const s = dt / 1000;
+    if (!aDrag) { aS += ((reduce ? 0 : -50) + aV) * s; aV *= Math.pow(.05, s); if (Math.abs(aV) < 1) aV = 0; }
+    const total = AN * PITCH, half = aW / 2 / aU, cyU = 205, r = 15 * aU;
+    const drawNow = (aTick++ % 2) === 0;
+    CARDS.forEach((cd, i) => {
+      const tt = ((i * PITCH + aS) % total + total) % total - total / 2;
+      const x = tt * (1 + .083 * (tt / RAD) ** 2), d = Math.abs(x) / RAD, w = 170 + 48 * d * d;
+      const show = Math.abs(x) - w / 2 < half + 4;
+      if (show !== cd.shown) { cd.el.style.display = show ? '' : 'none'; cd.shown = show; }
+      if (!show) return;
+      const hL = 280 + 92 * Math.min(1.25, Math.abs(x - w / 2) / RAD) ** 2.6, hR = 280 + 92 * Math.min(1.25, Math.abs(x + w / 2) / RAD) ** 2.6;
+      const x0 = (BW - w) / 2 * aU, x1 = (BW + w) / 2 * aU;
+      const TL = [x0, (BH - hL) / 2 * aU], TR = [x1, (BH - hR) / 2 * aU], BR = [x1, (BH + hR) / 2 * aU], BL = [x0, (BH + hL) / 2 * aU];
+      cd.el.style.transform = `translate3d(${(aW / 2 + (x - BW / 2) * aU).toFixed(1)}px,${((cyU - 12 * d * d - BH / 2) * aU).toFixed(1)}px,0)`;
+      const m = [(TL[0] + TR[0]) / 2, (TL[1] + TR[1]) / 2];
+      cd.el.style.clipPath = `path("M${m[0].toFixed(1)} ${m[1].toFixed(1)}${rq(TL, TR, BR, r)}${rq(TR, BR, BL, r)}${rq(BR, BL, TL, r)}${rq(BL, TL, TR, r)}Z")`;
+      cd.play.style.transform = `translate3d(${(x0 + 12 * aU).toFixed(1)}px,${(BL[1] - 12 * aU - 22).toFixed(1)}px,0)`;
+      if (drawNow || !cd.drawn) {
+        cd.drawn = true;
+        const c = CLIPS[(i + SKEYS.indexOf(P.subject)) % CLIPS.length], live = c.v.readyState >= 2, src = live ? c.v : c.s.im;
+        const vw = live ? c.v.videoWidth : c.s.im.naturalWidth, vh = live ? c.v.videoHeight : c.s.im.naturalHeight;
+        if (vw && vh) {
+          const sw = vh * 218 / 372, cx = [.5, .28, .72][Math.floor(i / CLIPS.length) % 3];
+          cd.ctx.drawImage(src, clamp(cx * vw - sw / 2, 0, vw - sw), 0, sw, vh, 0, 0, 218, 372);
+        }
+        const fr = live ? Math.floor(c.v.currentTime * 24) : 0;
+        if (fr !== cd.fr) { cd.fr = fr; cd.play.textContent = 'F ' + String(fr).padStart(4, '0'); }
+      }
+    });
+  }
+
+  /* ================= statement ================= */
+  const statement = $('#statement'); let words = [];
+  function splitStatement() {
+    const keys = t('keys'), txt = t('statement');
+    statement.textContent = '';
+    words = txt.split(' ').map((w, i, arr) => {
+      const s = document.createElement('span'); s.className = 'w' + (keys.includes(w) ? ' key' : ''); s.textContent = w;
+      statement.append(s, i < arr.length - 1 ? ' ' : ''); return s;
+    });
+    statement.setAttribute('aria-label', txt);
+  }
+  langHooks.push(splitStatement);
+  /* ================= product menu ================= */
+  // Every entry is a page of the docs; hovering one shows that screen of the app on the card at the left.
+  const MENU = [
+    ['mn_create', [['mi_image', 'first-image', 'result', '2 45% 20%'], ['mi_video', 'video', 'video', '2 45% 20%'], ['mi_styles', 'styles', 'styles', '1.9 45% 56%'], ['mi_prompts', 'prompts', '@seda']]],
+    ['mn_change', [['mi_edit', 'edit', 'edited', '2 45% 20%'], ['mi_upscale', 'upscale', 'upscale', '1.8 45% 20%'], ['mi_cutout', 'remove-background', 'cutout', '2 45% 22%']]],
+    ['mn_build', [['mi_nodes', 'node-editor', 'editor', '1.7 50% 35%'], ['mi_templates', 'templates', 'templates', '1.6 62% 42%'], ['mi_comfy', 'comfyui-workflows', 'simple-mode', '1.7 38% 25%']]],
+    ['mn_manage', [['mi_models', 'models', 'models', '1.7 32% 22%'], ['mi_ext', 'extensions', 'extensions', '1.7 38% 24%'], ['mi_card', 'your-card', 'home', '1.6 55% 25%']]],
+  ];
+  const PT_SHOTS = new Set(['result', 'video', 'styles', 'upscale', 'editor', 'templates', 'simple-mode', 'models', 'extensions', 'home']);
+  const mShot = s => s[0] === '@' ? `media/${s.slice(1)}.jpg` : `media/${lang === 'pt' && PT_SHOTS.has(s) ? 'pt-BR' : 'en'}/${s}.jpg`;
+  const GH = 'https://github.com/joshsegatt/FramesUI';
+  const UP = '<svg viewBox="0 0 256 256" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg>';
+  const mega = $('#mega'), pmBtn = $('#pmBtn'), mnBtn = $('#mnBtn'), scrim = $('#megaScrim'), mCard = $('#megaCard'), mImgs = $$('.mega-media img', mega);
+  let megaOpen = false, megaT = 0, mAt = 0, mOn = 0, mSrc = 'media/baleia.jpg', mPre = false, mHot = null;
+  const wide = () => innerWidth >= 1200;
+  function buildMega() {
+    let i = 0;
+    $('#megaSec').innerHTML = `<ul>${[['#how', 'nav_how'], ['#app', 'nav_app'], ['#video', 'nav_video'], ['#local', 'nav_local'], ['guide/', 'nav_docs']].map(([h, k]) => `<li style="--i:${i++}"><a href="${h}">${t(k)}</a></li>`).join('')}</ul>`;
+    $('#megaCols').innerHTML = MENU.map(([k, items]) => `<div><p class="mega-k">${t(k)}</p><ul>${items.map(([n, g, s, c = '']) => `<li style="--i:${i++}"><a href="guide/${g}" data-n="${n}" data-s="${s}" data-c="${c}">${t(n)}</a></li>`).join('')}</ul></div>`).join('');
+    $('#megaRes').innerHTML = `<span class="mega-k">${t('mn_res')}</span><a href="guide/">${t('nav_docs')}</a><a href="guide/install">${t('mr_install')}</a><a href="guide/troubleshooting">${t('mr_help')}</a><a href="${GH}/releases/latest">${t('mr_rel')}${UP}</a><a href="${GH}">GitHub${UP}</a>`;
+    cardShow(mHot && $(`a[data-n="${mHot}"]`, mega));
+  }
+  // two stacked images: the next one loads hidden, then crossfades in, so a slow image never flashes empty
+  function cardImg(src, crop = '') {
+    if (src === mSrc) return; mSrc = src;
+    const next = mImgs[1 - mOn], [z = 1, x = '50%', y = '50%'] = crop.split(' ').filter(Boolean);
+    const go = () => { if (mSrc !== src) return; next.style.transformOrigin = `${x} ${y}`; next.style.transform = `scale(${z})`; mImgs[mOn].classList.remove('is-on'); next.classList.add('is-on'); mOn = 1 - mOn; };
+    if (next.getAttribute('src') === src && next.complete) go(); else { next.onload = go; next.src = src; }
+  }
+  function cardShow(a) {
+    $$('.mega-cols a.is-on', mega).forEach(x => x.classList.remove('is-on'));
+    mHot = a ? a.dataset.n : null;
+    if (a) {
+      a.classList.add('is-on');
+      cardImg(mShot(a.dataset.s), a.dataset.c);
+      $('#megaT').textContent = t(a.dataset.n); $('#megaD').textContent = t(a.dataset.n + '_d'); $('#megaG').textContent = t('mc_read');
+      mCard.href = a.getAttribute('href');
+    } else {
+      cardImg('media/baleia.jpg');
+      $('#megaT').textContent = t('mc_t'); $('#megaD').textContent = `${t('t_whale')} · Z-Image Turbo + LTX 2.3`; $('#megaG').textContent = t('mc_go');
+      mCard.href = 'guide/first-image';
+    }
+  }
+  function setMega(o) {
+    clearTimeout(megaT);
+    if (o === megaOpen) return; megaOpen = o; if (o) mAt = performance.now();
+    mega.classList.toggle('is-open', o); mega.inert = !o;
+    $('#nav').classList.toggle('is-menu', o);
+    scrim.classList.toggle('is-on', o && wide());
+    pmBtn.setAttribute('aria-expanded', o); mnBtn.setAttribute('aria-expanded', o);
+    document.documentElement.classList.toggle('is-locked', o && !wide());
+    if (o && !mPre) { mPre = true; MENU.forEach(([, items]) => items.forEach(([, , s]) => { new Image().src = mShot(s); })); }
+    if (!o) megaT = setTimeout(() => cardShow(null), 450);
+  }
+  buildMega(); langHooks.push(() => { mPre = false; buildMega(); });
+  const hover = matchMedia('(hover: hover)').matches;
+  // a click right after the hover opened it would otherwise shut it again
+  pmBtn.addEventListener('click', () => { if (megaOpen && performance.now() - mAt < 400) return; setMega(!megaOpen); });
+  mnBtn.addEventListener('click', () => setMega(!megaOpen));
+  scrim.addEventListener('click', () => setMega(false));
+  if (hover) {
+    const later = (o, ms) => { clearTimeout(megaT); megaT = setTimeout(() => setMega(o), ms); };
+    pmBtn.addEventListener('pointerenter', () => { if (!megaOpen) later(true, 90); else clearTimeout(megaT); });
+    [pmBtn, mega].forEach(el => el.addEventListener('pointerleave', () => { if (wide()) later(false, 240); }));
+    mega.addEventListener('pointerenter', () => clearTimeout(megaT));
+  }
+  mega.addEventListener('pointerover', e => { const a = e.target.closest('.mega-cols a'); if (a && a.dataset.n !== mHot) cardShow(a); });
+  mega.addEventListener('focusin', e => { const a = e.target.closest('.mega-cols a'); if (a) cardShow(a); });
+  mega.addEventListener('click', e => { if (e.target.closest('a')) setMega(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && megaOpen) { setMega(false); (wide() ? pmBtn : mnBtn).focus(); } });
+  document.addEventListener('pointerdown', e => { if (megaOpen && !e.target.closest('#mega, #pmBtn, #mnBtn')) setMega(false); });
+  // keyboard: tabbing out of the panel (and its button) closes it
+  document.addEventListener('focusin', e => { if (megaOpen && !e.target.closest('#mega, #pmBtn, #mnBtn')) setMega(false); });
+  let megaWide = wide();
+  addEventListener('resize', () => { if (wide() !== megaWide) { megaWide = wide(); setMega(false); } });
+
+  /* ================= spec sheet ================= */
+  // cells rise in one after another the first time the grid is seen, and the figures count up to their value
+  const specGrid = $('.specs-grid');
+  $$('.spec', specGrid).forEach((c, i) => c.style.setProperty('--i', i));
+  if (!reduce) {
+    specGrid.classList.add('pre');
+    const nums = $$('b[data-n]', specGrid);
+    nums.forEach(b => { b.textContent = '0' + (b.dataset.s || ''); });
+    new IntersectionObserver((es, ob) => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      ob.disconnect(); specGrid.classList.remove('pre');
+      const t0 = performance.now();
+      const tick = now => {
+        const k = clamp((now - t0 - 150) / 1100), q = 1 - Math.pow(1 - k, 3);
+        nums.forEach(b => { b.textContent = Math.round(+b.dataset.n * q) + (b.dataset.s || ''); });
+        if (k < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }), { threshold: .2 }).observe(specGrid);
+  }
+  // the whale clip under the statement: loads two screens early, plays only on screen, drifts in scale with scroll
+  const localSec = $('#local'), localVid = $('#localVid'), localCap = $('#localCap');
+  let localSrc = false, localOn = false, localLs = '';
+  langHooks.push(() => { localCap.textContent = `${t('t_whale')} · Z-Image Turbo + LTX 2.3 · ${t('a_made')}`; });
+  function stepLocal(y, vh, visible) {
+    if (!localSrc && !reduce && M.loc.top < y + vh * 2) { localSrc = true; localVid.src = SCENES.whale.vid; }
+    if (visible !== localOn) { localOn = visible; if (visible && localSrc) { const p = localVid.play(); if (p) p.catch(() => {}); } else localVid.pause(); }
+    if (visible && !reduce) {
+      const ls = (1.14 - clamp((y + vh - M.loc.top) / (M.loc.h + vh)) * .12).toFixed(4);
+      if (ls !== localLs) { localLs = ls; localVid.style.setProperty('--ls', ls); }
+    }
+  }
+
+  /* ================= close wires ================= */
+  const closeSec = $('#download'), closeSvg = $('#closeWires'), dl = $('#dl');
+  function drawClose() {
+    closeSvg.textContent = '';
+    const s = closeSec.getBoundingClientRect(), b = dl.getBoundingClientRect();
+    const bl = b.left - s.left, br = b.right - s.left, cy = b.top - s.top + b.height / 2;
+    const cols = [TYPE.cond, TYPE.latent, TYPE.image, TYPE.model, TYPE.image, TYPE.cond];
+    [.14, .5, .88].forEach((fy, i) => {
+      const y = s.height * fy, ey = cy + (i - 1) * 12;
+      const kL = Math.max(60, bl * .55), kR = Math.max(60, (s.width - br) * .55);
+      const dL = `M0 ${y}C${kL} ${y},${bl - kL} ${ey},${bl} ${ey}`, dR = `M${s.width} ${y}C${s.width - kR} ${y},${br + kR} ${ey},${br} ${ey}`;
+      [[dL, cols[i]], [dR, cols[i + 3]]].forEach(([d, c]) => { mk('path', { d, class: 'cw-base', stroke: c }, closeSvg); mk('path', { d, class: 'cw-flow', stroke: c }, closeSvg); });
+    });
+  }
+  dl.addEventListener('click', e => { if (dl.getAttribute('href') === '#') e.preventDefault(); });
+  const closeHot = on => () => closeSec.classList.toggle('is-hot', on);
+  dl.addEventListener('pointerenter', closeHot(true)); dl.addEventListener('pointerleave', closeHot(false));
+  dl.addEventListener('focus', closeHot(true)); dl.addEventListener('blur', closeHot(false));
+
+  /* ================= magnetic buttons ================= */
+  if (!reduce && matchMedia('(hover: hover)').matches) $$('.magnetic').forEach(el => {
+    el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); el.style.translate = `${(((e.clientX - r.left) / r.width - .5) * 14).toFixed(1)}px ${(((e.clientY - r.top) / r.height - .5) * 10).toFixed(1)}px`; });
+    el.addEventListener('pointerleave', () => { el.style.translate = ''; });
+  });
+
+  /* ================= the real app ================= */
+  // Captures from the app repo (site/public/media). Scroll picks the screen while the section is pinned;
+  // stacked, the screens cycle on their own until a step is tapped.
+  const appSec = $('#app'), appWin = $('#appWin'), appShots = $$('.app-shot', appWin), appVid = appShots[0];
+  const appAmb = $$('.app-amb i', appWin), appRing = $('.app-ring', appWin), appZoom = $('.app-zoom', appWin), appLis = $$('.app-steps li', appSec);
+  const appPin = matchMedia('(min-width: 1024px) and (min-height: 600px)');
+  // ring targets in % of the 16:10 screen, measured on the 1440 × 900 captures: prompt box, simple form, Workflow tab
+  const RING = [[16.7, 58.6, 59.2, 15.7], [77.8, 6.7, 21.1, 69.4], [33.9, .9, 8.6, 4.4]];
+  let appStep = -1, appLoaded = false, appSeen = false, appTapped = false, appAuto = 0, appTf = '';
+  function appSrc() {
+    if (!appLoaded) return;
+    const d = `media/app/${lang === 'pt' ? 'pt-BR' : 'en'}/`;
+    appVid.poster = d + (reduce ? 'generate-end.jpg' : 'generate.jpg');
+    if (!reduce) appVid.src = d + 'generate.mp4';
+    appShots.slice(1).forEach(im => { im.src = d + im.dataset.file + '.jpg'; });
+    appPlay();
+  }
+  function appPlay() {
+    if (reduce || !appLoaded) return;
+    if (appStep === 0 && appSeen) { const p = appVid.play(); if (p) p.catch(() => {}); } else appVid.pause();
+  }
+  function appSet(i) {
+    if (i === appStep) return;
+    const from = appStep; appStep = i; appAuto = 0;
+    appShots.forEach((s, k) => s.classList.toggle('is-on', k === i));
+    appAmb.forEach((s, k) => s.classList.toggle('is-on', k === i));
+    appLis.forEach((li, k) => {
+      li.classList.toggle('is-on', k === i);
+      if (k === i) li.firstElementChild.setAttribute('aria-current', 'step'); else li.firstElementChild.removeAttribute('aria-current');
+    });
+    RING[i].forEach((v, n) => appRing.style.setProperty(['--rx', '--ry', '--rw', '--rh'][n], v));
+    // phone zoom: the largest scale that keeps the ring inside the screen, centred where the edges allow
+    const [rx, ry, rw, rh] = RING[i], zs = Math.min(1.7, 92 / rw, 92 / rh), org = (a, w) => clamp((50 - (a + w / 2) * zs) / (1 - zs), 0, 100);
+    appZoom.style.setProperty('--zs', zs.toFixed(3));
+    appZoom.style.setProperty('--ox', org(rx, rw).toFixed(1) + '%');
+    appZoom.style.setProperty('--oy', org(ry, rh).toFixed(1) + '%');
+    if (i === 0 && from > 0 && appLoaded && !reduce) { try { appVid.currentTime = 0; } catch (e) {} }
+    appPlay();
+  }
+  appSet(0);
+  appLis.forEach((li, i) => li.firstElementChild.addEventListener('click', () => {
+    appTapped = true;
+    if (appPin.matches) scrollTo({ top: M.app.top + (M.app.h - innerHeight) * (i + .5) / 3, behavior: reduce ? 'auto' : 'smooth' });
+    else { appSet(i); appLis[i].style.setProperty('--p', 1); }
+  }));
+  appPin.addEventListener('change', () => { appTf = ''; appWin.style.transform = ''; appLis.forEach(li => li.style.removeProperty('--p')); });
+  langHooks.push(appSrc);
+  function stepApp(y, vh, dt) {
+    if (appPin.matches) {
+      const f = clamp((y - M.app.top) / Math.max(1, M.app.h - vh)) * 3, i = Math.min(2, Math.floor(f));
+      appSet(i);
+      appLis[i].style.setProperty('--p', clamp(f - i).toFixed(3));
+      if (!reduce) {
+        const e = smooth(clamp((y + vh - M.app.top) / (vh * .95)));
+        const tf = e >= 1 ? 'none' : `perspective(1800px) translate3d(0,${((1 - e) * 70).toFixed(1)}px,0) rotateX(${((1 - e) * 20).toFixed(2)}deg) scale(${(.9 + e * .1).toFixed(4)})`;
+        if (tf !== appTf) { appTf = tf; appWin.style.transform = tf; }
+      }
+    } else if (!appTapped && !reduce) {
+      const dur = appStep === 0 ? (appVid.duration || 14) * 1000 : 6500;
+      appAuto += dt;
+      appLis[appStep].style.setProperty('--p', clamp(appAuto / dur).toFixed(3));
+      if (appAuto >= dur) appSet((appStep + 1) % 3);
+    }
+  }
+
+  /* ================= main loop ================= */
+  // Section positions are measured once per layout change, so the loop reads scrollY and nothing else.
+  const nav = $('#nav'), M = {}, spyLinks = $$('.nav-links a[href^="#"]').map(a => ({ a, el: document.getElementById(a.getAttribute('href').slice(1)) }));
+  function measure() {
+    const y = scrollY, r = el => { const b = el.getBoundingClientRect(); return { top: b.top + y, h: b.height }; };
+    M.stage = r(stage); M.u = r(U); M.arc = r(arc); M.st = r(statement); M.app = r(appSec); M.loc = r(localSec);
+    M.spy = spyLinks.map(s => ({ a: s.a, m: r(s.el) }));
+  }
+  let lastY = scrollY, vel = 0, lastNow = performance.now(), acc = 0, stuck = false, stIdx = -1, spyA = null;
+  function frame(now) {
+    const dt = Math.min(50, now - lastNow); lastNow = now;
+    acc += dt; let steps = 0; while (acc >= 16.6 && steps < 4) { acc -= 16.6; steps++; } if (steps === 4) acc = 0;
+    const y = scrollY, vh = innerHeight, vis = m => m.top + m.h > y && m.top < y + vh;
+    vel = lerp(vel, (y - lastY) / Math.max(1, dt) * 16.7, 1 - Math.pow(.82, dt / 16.7)); lastY = y;
+    if (Math.abs(vel) > .5) mqDir = vel > 0 ? -1 : 1;
+    if ((y > 12) !== stuck) { stuck = y > 12; nav.classList.toggle('is-stuck', stuck); }
+    const probe = y + vh * .4, cur = (M.spy.find(s => probe >= s.m.top && probe < s.m.top + s.m.h) || {}).a || null;
+    if (cur !== spyA) { if (spyA) spyA.removeAttribute('aria-current'); if (cur) cur.setAttribute('aria-current', 'location'); spyA = cur; }
+
+    if (vis(M.stage)) {
+      stepNodes(steps); stepRun(now);
+      if (wiresDirty || wiresLive) { drawWires(steps); wiresDirty = false; }
+      if (stepGrid(steps, now) || gridDirty) { drawGrid(); gridDirty = false; }
+      ambStep();
+    } else if (run) stepRun(now);
+
+    if (!reduce) {
+      if (!mqW) mqW = set0.getBoundingClientRect().width;
+      mqX += mqDir * (.9 + Math.abs(vel) * .55) * dt / 16.7;
+      if (mqW) { if (mqX <= -mqW) mqX += mqW; if (mqX > 0) mqX -= mqW; }
+      track.style.transform = `translate3d(${mqX.toFixed(1)}px,0,0) skewX(${clamp(vel * -.25, -10, 10).toFixed(2)}deg)`;
+    }
+
+    if (vis(M.u)) uRender(clamp((y - M.u.top) / Math.max(1, M.u.h - vh)));
+    if (!appLoaded && M.app.top < y + vh * 2.5) { appLoaded = true; appSrc(); }
+    const appV = vis(M.app);
+    if (appV !== appSeen) { appSeen = appV; appPlay(); }
+    if (appV) stepApp(y, vh, dt);
+    stepLocal(y, vh, vis(M.loc));
+    clips(vis(M.arc));
+    if (vis(M.arc)) stepArc(dt, now);
+    if (!reduce && words.length && vis(M.st)) {
+      const idx = Math.floor(clamp((y + vh * .85 - M.st.top) / (vh * .5)) * (words.length + 1));
+      if (idx !== stIdx) { stIdx = idx; words.forEach((w, i) => w.classList.toggle('on', i < idx)); }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* ================= boot ================= */
+  function relayout() { fitHero(); sizeGrid(); sizeArc(); uLayout(); uText(); drawClose(); measure(); mqW = 0; wiresDirty = true; }
+  const noteText = () => { $('span', noteHero).textContent = t(desk.matches ? noteKey : 'note_tap'); };
+  desk.addEventListener('change', noteText);
+  langHooks.push(() => { noteText(); typePrompt(true); applyMode(); fitHero(); sizeGrid(); if (updateGraph() && !run) statusEl.textContent = t('st_done'); wiresDirty = true; mqW = 0; stIdx = -1; requestAnimationFrame(() => { drawClose(); measure(); }); });
+  uLayout();
+  setLang(lang);
+  fitHero(); sizeGrid(); sizeArc(); drawClose(); measure();
+  ambScene(P.subject);   // the desert render is already in the Save node at load
+  if (window.ResizeObserver) new ResizeObserver(measure).observe(document.body);
+  // notes draw themselves; the carousel rises in when reached
+  setTimeout(() => noteHero.classList.add('drawn'), reduce ? 0 : 1500);
+  if (!reduce) arc.classList.add('pre');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('drawn'); e.target.classList.remove('pre'); io.unobserve(e.target); } }), { threshold: .25 });
+  $$('[data-draw]').forEach(n => io.observe(n)); io.observe(arc);
+  let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(relayout, 120); });
+  desk.addEventListener('change', relayout);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitHero(); sizeGrid(); wiresDirty = true; mqW = 0; drawClose(); measure(); });
+  // nodes animate in; keep wires glued while they do, then run the first render
+  const t0 = performance.now(); (function glue() { wiresDirty = true; if (performance.now() - t0 < 1800) requestAnimationFrame(glue); })();
+  generate();
+  typePrompt(true);
+  requestAnimationFrame(frame);
+})();
