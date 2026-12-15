@@ -357,7 +357,7 @@
     const iw = s.im.naturalWidth || 1536, ih = s.im.naturalHeight || 864, k = Math.max(W / iw, H / ih);
     offctx.drawImage(s.im, (W - iw * k) / 2, (H - ih * k) / 2, iw * k, ih * k);
     target = offctx.getImageData(0, 0, W, H).data;
-    outVid.pause(); bgV.classList.remove('is-on'); shot.classList.remove('is-img', 'is-vid');
+    outVid.pause(); shot.classList.remove('is-img', 'is-vid');
     comet(WIRES[0]); comet(WIRES[3], 50); comet(WIRES[1], 100); comet(WIRES[2], 400); wiresSvg.classList.add('is-running');
     nodes.sample.el.classList.add('is-live'); nodes.frame.el.classList.add('is-rendering'); amb.classList.add('is-dim');
     run = { start: performance.now() + (reduce ? 0 : 300), dur: reduce ? 0 : (vidMode() ? 2200 : 1300), last: -1, n: vidMode() ? 24 : P.steps };
@@ -383,11 +383,12 @@
   const bgv = $('#bgv'), bgI = $$('img', bgv), bgV = $('video', bgv);
   let bgOn = 0, bgK = 'desert';
   bgV.addEventListener('playing', () => bgV.classList.add('is-on'));
-  function bgScene(k, vid) {
+  // The background never stops: it plays the current scene's clip from the first frame of the page, and when
+  // the scene changes it fades to the new still while the new clip loads, then back into motion.
+  function bgScene(k) {
     const s = SCENES[k];
-    if (k !== bgK) { bgK = k; bgOn ^= 1; bgI[bgOn].src = s.img; bgI.forEach((im, i) => im.classList.toggle('is-on', i === bgOn)); }
-    if (vid && !reduce) { if (!bgV.src.endsWith(s.vid)) bgV.src = s.vid; bgV.currentTime = 0; const p = bgV.play(); if (p) p.catch(() => {}); }
-    else { bgV.pause(); bgV.classList.remove('is-on'); }
+    if (k !== bgK) { bgK = k; bgOn ^= 1; bgI[bgOn].src = s.img; bgI.forEach((im, i) => im.classList.toggle('is-on', i === bgOn)); bgV.classList.remove('is-on'); bgV.src = s.vid; }
+    if (!reduce && bgV.paused) { const p = bgV.play(); if (p) p.catch(() => {}); }
   }
   function finish() {
     const s = SCENES[P.subject];
@@ -399,7 +400,7 @@
       const p = outVid.play(); if (p) p.catch(() => {});
     }
     if (!outImg.src.endsWith(s.img)) outImg.src = s.img;
-    shot.classList.add('is-img'); bgScene(P.subject, vidMode());
+    shot.classList.add('is-img'); bgScene(P.subject);
     if (!reduce) out.animate([{ filter: 'brightness(1.35)' }, { filter: 'brightness(1)' }], { duration: 650, easing: 'cubic-bezier(.16,1,.3,1)' });
     nodes.frame.el.classList.add('is-live'); setTimeout(() => nodes.frame.el.classList.remove('is-live'), 500);
     if (userRan && noteKey === 'note_play' && desk.matches && !noteHero.classList.contains('gone')) {
@@ -877,7 +878,10 @@
   const cReel = $$('.cine-reel button', cine), cBars = cReel.map(b => $('i', b));
   let cI = 0, cPhase = 'idle', cT0 = 0, cSeen = false, cFr = -1, cTyped = -1;
   cVid.addEventListener('ended', () => cineGo((cI + 1) % SKEYS.length));
-  cVid.addEventListener('playing', () => { cine.classList.add('is-live'); cPhase = 'play'; });
+  cVid.addEventListener('playing', () => {
+    cine.classList.add('is-live'); cPhase = 'play';
+    fetch(SCENES[SKEYS[(cI + 1) % SKEYS.length]].vid).catch(() => {}); // warm the next cut so it rolls at once
+  });
   function cineGo(i, now = performance.now()) {
     cI = i; const k = SKEYS[i];
     cReel.forEach((b, n) => { b.setAttribute('aria-pressed', n === i); cBars[n].style.transform = 'scaleX(' + (n < i ? 1 : 0) + ')'; });
@@ -900,7 +904,12 @@
     }
     if (!visible) return;
     const tt = now - cT0, m = MOTION[SKEYS[cI]];
-    if (cPhase === 'still' && tt > 900) { cPhase = 'run'; cT0 = now; cine.classList.add('is-run'); }
+    // every clip rolls the moment it is cut to; the motion prompt types itself over the moving frame
+    if (cPhase === 'still') { cPhase = 'start'; cT0 = now; cine.classList.add('is-run'); cinePlay(); }
+    else if ((cPhase === 'start' || cPhase === 'play') && cTyped < m.length) {
+      const n = Math.min(m.length, Math.floor(tt / 1500 * m.length));
+      if (n !== cTyped) { cTyped = n; cPrompt.textContent = m.slice(0, n); }
+    }
     else if (cPhase === 'run') {
       const n = Math.min(m.length, Math.floor(tt / 1500 * m.length));
       if (n !== cTyped) { cTyped = n; cPrompt.textContent = m.slice(0, n); }
@@ -1258,7 +1267,7 @@
     if (cur !== spyA) { if (spyA) spyA.removeAttribute('aria-current'); if (cur) cur.setAttribute('aria-current', 'location'); spyA = cur; }
 
     const hv = vis(M.stage);
-    if (hv !== heroV) { heroV = hv; [bgV, outVid].forEach(v => { if (!hv) v.pause(); else if (v.getAttribute('src') && shot.classList.contains('is-vid')) { const p = v.play(); if (p) p.catch(() => {}); } }); }
+    if (hv !== heroV) { heroV = hv; [bgV, outVid].forEach(v => { if (!hv) v.pause(); else if (!reduce && (v === bgV || shot.classList.contains('is-vid'))) { const p = v.play(); if (p) p.catch(() => {}); } }); }
     if (hv) {
       stepNodes(steps); stepRun(now);
       if (shot.classList.contains('is-vid')) { const fr = Math.floor(outVid.currentTime * 25); if (fr !== shotFr) { shotFr = fr; shotTc.textContent = 'F ' + String(fr).padStart(4, '0'); } }
@@ -1307,7 +1316,12 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitHero(); sizeGrid(); wiresDirty = true; mqW = 0; drawClose(); measure(); });
   // nodes animate in; keep wires glued while they do, then run the first render
   const t0 = performance.now(); (function glue() { wiresDirty = true; if (performance.now() - t0 < 1800) requestAnimationFrame(glue); })();
-  generate();
+  // The page opens on the finished desert clip, already playing; the graph's own run starts with the next scene.
+  if (reduce) generate();
+  else {
+    P.mode = 'video'; pick('model', 'video'); applyMode();
+    if (updateGraph()) { statusEl.textContent = t('st_done'); barEl.style.width = '100%'; finish(); }
+  }
   typePrompt(true);
   requestAnimationFrame(frame);
 })();
