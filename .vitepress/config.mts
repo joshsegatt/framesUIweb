@@ -5,8 +5,8 @@ import { sidebar } from './theme/menu'
 const REPO = 'https://github.com/joshsegatt/FramesUI'
 /** Este repositório: o site e a documentação. */
 const WEB = 'https://github.com/joshsegatt/framesUIweb'
-/** Endereço no ar. Mudar para framesui.org é trocar esta linha (e public/CNAME). */
-const SITE = 'https://joshsegatt.github.io/framesUIweb/'
+/** Endereço no ar (o domínio também está em public/CNAME e nas Pages do GitHub). */
+const SITE = 'https://framesui.org/'
 const base = new URL(SITE).pathname
 const ABOUT = 'AI images and video on your own computer. No cloud, no subscription: your graphics card does the work.'
 
@@ -28,7 +28,7 @@ export default defineConfig({
       // in dev, VitePress would answer / with its own 404: hand it the landing page instead
       configureServer(server) {
         server.middlewares.use((req, res, next) => {
-          if (req.url === '/') { res.statusCode = 302; res.setHeader('Location', base); return res.end() }
+          if (req.url === '/' && base !== '/') { res.statusCode = 302; res.setHeader('Location', base); return res.end() }
           if (req.url === base || req.url?.startsWith(`${base}?`)) req.url = `${base}index.html`
           next()
         })

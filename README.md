@@ -9,12 +9,12 @@ The website of [FramesUI](https://github.com/joshsegatt/FramesUI), AI images and
 
 ```powershell
 npm install
-npm run dev       # http://localhost:5173/framesUIweb/ (the landing page), /guide/ for the docs
+npm run dev       # http://localhost:5173/ (the landing page), /guide/ for the docs
 npm run build     # .vitepress/dist, fails on a broken link
 ```
 
 Screenshots and clips in `public/media` are recorded in the real app by `scripts/docs-media.mjs` in the app repo.
 
-Every push to `main` goes live through GitHub Pages (`.github/workflows/deploy.yml`).
+Every push to `main` goes live at [framesui.org](https://framesui.org) through GitHub Pages (`.github/workflows/deploy.yml`).
 
 Free software under the [GPL-3.0](LICENSE), like the app.
