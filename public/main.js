@@ -63,7 +63,8 @@
       ap3_h: 'The nodes, when you want them.', ap3_p: 'The Workflow tab is the full node editor. Drop a ComfyUI workflow in API format and it opens as it is.',
       ap_src: 'Real screens from FramesUI 0.6, on a Radeon RX 9070 with 16 GB.',
       ap_a0: 'FramesUI generating an image from one sentence', ap_a1: 'FramesUI Video tab with the LTX 2.3 image to video workflow open as a simple form', ap_a2: 'FramesUI Workflow tab showing the node editor with a ten-node workflow',
-      title: 'FramesUI — AI images and video on your own computer'
+      title: 'FramesUI: free local AI image and video generator for Windows',
+      desc: 'Make AI images and video on your own PC with your NVIDIA or AMD card. Free and open source, no cloud and no subscription. Opens ComfyUI workflows.'
     },
     pt: {
       skip: 'Pular para o conteúdo', nav_how: 'Como funciona', nav_video: 'Vídeo', nav_local: 'Local', nav_dl: 'Baixar',
@@ -114,22 +115,33 @@
       ap3_h: 'Os nós, quando você quiser.', ap3_p: 'A aba Fluxo é o editor de nós completo. Solte um workflow do ComfyUI em formato API e ele abre como está.',
       ap_src: 'Telas reais do FramesUI 0.6, numa Radeon RX 9070 de 16 GB.',
       ap_a0: 'O FramesUI gerando uma imagem a partir de uma frase', ap_a1: 'Aba Vídeo do FramesUI com o fluxo LTX 2.3 imagem para vídeo aberto como um formulário simples', ap_a2: 'Aba Fluxo do FramesUI mostrando o editor de nós com um fluxo de dez nós',
-      title: 'FramesUI — Imagem e vídeo com IA no seu computador'
+      title: 'FramesUI: gerador de imagem e vídeo com IA grátis, no seu PC',
+      desc: 'Crie imagens e vídeos com IA no seu próprio PC, com sua placa NVIDIA ou AMD. Grátis e de código aberto, sem nuvem e sem assinatura. Abre workflows do ComfyUI.'
     }
   };
   let lang = 'en';
+  const ptPath = /^\/pt-BR(\/|$)/.test(location.pathname);
   try { lang = localStorage.getItem('fui-lang') || 'en'; } catch (e) {}
+  if (ptPath) lang = 'pt';
+  if (!I18N[lang]) lang = 'en';
+  let booted = false;
   const t = k => I18N[lang][k];
   const langHooks = [];
   function setLang(l) {
-    lang = I18N[l] ? l : 'en';
+    l = I18N[l] ? l : 'en';
+    if (booted && l === lang) return;
+    lang = l; booted = true;
     document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
     document.title = t('title');
     $$('[data-i18n]').forEach(el => { const v = t(el.dataset.i18n); if (v != null) el.textContent = v; });
     $$('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
     $$('[data-i18n-alt]').forEach(el => { el.alt = t(el.dataset.i18nAlt); });
     $$('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    const md = $('meta[name="description"]'); if (md) md.content = t('desc');
     try { localStorage.setItem('fui-lang', lang); } catch (e) {}
+    // each language has its own address, so a shared or reloaded page opens in the language it was read in
+    const path = lang === 'pt' ? '/pt-BR/' : '/';
+    if (/^\/(pt-BR\/?)?(index\.html)?$/.test(location.pathname) && location.pathname !== path) history.replaceState(history.state, '', path + location.search + location.hash);
     langHooks.forEach(f => f());
   }
   $$('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
@@ -144,7 +156,7 @@
     rain: { f: 'chuva', seed: 7, prompt: 'Extreme cinematic close-up portrait of a young woman with wet dark hair in heavy night rain, water droplets on her skin, amber and teal neon light reflecting in her eyes, shallow depth of field, anamorphic oval bokeh, film still, skin texture, 85mm lens, moody, shot on 35mm film' }
   };
   const SKEYS = Object.keys(SCENES);
-  for (const k of SKEYS) { const s = SCENES[k]; s.img = `media/${s.f}.jpg`; s.vid = `media/${s.f}.mp4`; }
+  for (const k of SKEYS) { const s = SCENES[k]; s.img = `/media/${s.f}.jpg`; s.vid = `/media/${s.f}.mp4`; }
   const still = k => { const s = SCENES[k]; if (!s.im) { s.im = new Image(); s.im.decoding = 'async'; s.im.src = s.img; s.ready = s.im.decode().catch(() => {}); } return s; };
   still('desert');
   addEventListener('load', () => (window.requestIdleCallback || setTimeout)(() => SKEYS.forEach(still)), { once: true });
@@ -289,6 +301,7 @@
   const offctx = off.getContext('2d', { willReadFrequently: true });
   const img = octx.createImageData(W, H);
   const shot = $('#shot'), outImg = $('#outImg'), outVid = $('#outVid'), frameTitle = $('#frameTitle');
+  outVid.addEventListener('playing', () => { if (vidMode()) shot.classList.add('is-vid'); });
   let target = null, run = null, genId = 0;
   const statusEl = $('#status'), barEl = $('#bar'), metaEl = $('#meta');
   function paint(q) {
@@ -353,7 +366,6 @@
       if (!outVid.src.endsWith(s.vid)) outVid.src = s.vid;
       outVid.currentTime = 0;
       const p = outVid.play(); if (p) p.catch(() => {});
-      outVid.addEventListener('playing', () => shot.classList.add('is-vid'), { once: true });
     }
     if (!outImg.src.endsWith(s.img)) outImg.src = s.img;
     shot.classList.add('is-img'); ambScene(P.subject);
@@ -463,7 +475,7 @@
     amb.classList.remove('is-dim');
     if (k === ambK) return;
     ambK = k; ambI ^= 1;
-    ambL[ambI].style.backgroundImage = `url(media/amb/${SCENES[k].f}.png)`;
+    ambL[ambI].style.backgroundImage = `url(/media/amb/${SCENES[k].f}.png)`;
     ambL.forEach((l, i) => l.classList.toggle('is-on', i === ambI));
     amb.classList.add('is-on');
   }
@@ -478,12 +490,15 @@
     const tf = `translate3d(${Math.round(x - f.w * 1.1)}px,${Math.round(y - f.h * 1.1)}px,0)`;
     if (tf !== ambTf) { ambTf = tf; amb.style.transform = tf; }
   }
+  const gL = [NaN, NaN, NaN];
   function ripple(x, y) { if (!reduce) { ripples.push({ x, y, t: performance.now() }); gridLive = true; } }
   function stepGrid(steps, now) {
     if (reduce) return false;
     const a = lite.a < .004 ? 0 : lite.a;
     for (let r = ripples.length - 1; r >= 0; r--) if (now - ripples[r].t > 1800) ripples.splice(r, 1);
     if (!a && !ripples.length && !gridLive) return false;
+    if (!steps || (!ripples.length && !gridLive && Math.abs(lite.x - gL[0]) < .05 && Math.abs(lite.y - gL[1]) < .05 && Math.abs(a - gL[2]) < .002)) return false;
+    gL[0] = lite.x; gL[1] = lite.y; gL[2] = a;
     const lx = lite.x, ly = lite.y, R2 = R * R, rp = ripples.map(r => ({ x: r.x, y: r.y, rad: (now - r.t) * .75, f: 1 - (now - r.t) / 1800 }));
     let live = false;
     for (let k = 0; k < steps; k++) for (let i = 0; i < ND * 6; i += 6) {
@@ -611,7 +626,7 @@
     prompt: `<div class="un-b"><div class="un-h"><span data-k="h_prompt"></span></div><div class="un-bd"><p class="well"><span class="un-txt">${SCENES.desert.prompt}</span></p></div></div>${port('cond')}`,
     model: `<div class="un-b"><div class="un-h"><span data-k="h_model"></span></div><div class="un-bd"><p class="well">Z-Image Turbo Int8</p></div></div>${port('model')}`,
     sample: `<div class="un-b"><div class="un-h"><span data-k="h_sample"></span></div><div class="un-bd"><div class="un-row"><span data-k="f_steps"></span><b class="un-bar"><i></i></b><span class="un-st">0/8</span></div><div class="un-row"><span data-k="f_seed"></span><span class="well">7</span></div></div></div>${port('cond')}${port('model')}${port('image')}`,
-    frame: `<div class="un-b"><div class="un-h"><i class="od"></i><span data-k="h_frame"></span></div><div class="un-img"><img src="media/deserto.jpg" alt="" width="1536" height="864" loading="lazy" decoding="async"></div><p class="un-foot">1536 × 864 · Z-Image Turbo · seed 7</p></div>${port('image')}`
+    frame: `<div class="un-b"><div class="un-h"><i class="od"></i><span data-k="h_frame"></span></div><div class="un-img"><img src="/media/deserto.jpg" alt="" width="1536" height="864" loading="lazy" decoding="async"></div><p class="un-foot">1536 × 864 · Z-Image Turbo · seed 7</p></div>${port('image')}`
   };
   const rows = (arr, cls) => `<ul class="${cls}">${(arr || []).map(([lab, ty]) => `<li><i style="color:${UTY[ty]}"></i><span>${lab}</span></li>`).join('')}</ul>`;
   UN.forEach(n => {
@@ -781,7 +796,9 @@
       cd.play.style.transform = `translate3d(${(x0 + 12 * aU).toFixed(1)}px,${(BL[1] - 12 * aU - 22).toFixed(1)}px,0)`;
       if (drawNow || !cd.drawn) {
         cd.drawn = true;
-        const c = CLIPS[(i + SKEYS.indexOf(P.subject)) % CLIPS.length], live = c.v.readyState >= 2, src = live ? c.v : c.s.im;
+        const c = CLIPS[(i + SKEYS.indexOf(P.subject)) % CLIPS.length], live = c.v.readyState >= 2;
+        if (!c.s.im) still(SKEYS.find(k => SCENES[k] === c.s));
+        const src = live ? c.v : c.s.im;
         const vw = live ? c.v.videoWidth : c.s.im.naturalWidth, vh = live ? c.v.videoHeight : c.s.im.naturalHeight;
         if (vw && vh) {
           const sw = vh * 218 / 372, cx = [.5, .28, .72][Math.floor(i / CLIPS.length) % 3];
@@ -814,17 +831,17 @@
     ['mn_manage', [['mi_models', 'models', 'models', '1.7 32% 22%'], ['mi_ext', 'extensions', 'extensions', '1.7 38% 24%'], ['mi_card', 'your-card', 'home', '1.6 55% 25%']]],
   ];
   const PT_SHOTS = new Set(['result', 'video', 'styles', 'upscale', 'editor', 'templates', 'simple-mode', 'models', 'extensions', 'home']);
-  const mShot = s => s[0] === '@' ? `media/${s.slice(1)}.jpg` : `media/${lang === 'pt' && PT_SHOTS.has(s) ? 'pt-BR' : 'en'}/${s}.jpg`;
+  const mShot = s => s[0] === '@' ? `/media/${s.slice(1)}.jpg` : `/media/${lang === 'pt' && PT_SHOTS.has(s) ? 'pt-BR' : 'en'}/${s}.jpg`;
   const GH = 'https://github.com/joshsegatt/FramesUI';
   const UP = '<svg viewBox="0 0 256 256" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg>';
   const mega = $('#mega'), pmBtn = $('#pmBtn'), mnBtn = $('#mnBtn'), scrim = $('#megaScrim'), mCard = $('#megaCard'), mImgs = $$('.mega-media img', mega);
-  let megaOpen = false, megaT = 0, mAt = 0, mOn = 0, mSrc = 'media/baleia.jpg', mPre = false, mHot = null;
+  let megaOpen = false, megaT = 0, mAt = 0, mOn = 0, mSrc = '/media/baleia.jpg', mHot = null;
   const wide = () => innerWidth >= 1200;
   function buildMega() {
     let i = 0;
-    $('#megaSec').innerHTML = `<ul>${[['#how', 'nav_how'], ['#app', 'nav_app'], ['#video', 'nav_video'], ['#local', 'nav_local'], ['guide/', 'nav_docs']].map(([h, k]) => `<li style="--i:${i++}"><a href="${h}">${t(k)}</a></li>`).join('')}</ul>`;
-    $('#megaCols').innerHTML = MENU.map(([k, items]) => `<div><p class="mega-k">${t(k)}</p><ul>${items.map(([n, g, s, c = '']) => `<li style="--i:${i++}"><a href="guide/${g}" data-n="${n}" data-s="${s}" data-c="${c}">${t(n)}</a></li>`).join('')}</ul></div>`).join('');
-    $('#megaRes').innerHTML = `<span class="mega-k">${t('mn_res')}</span><a href="guide/">${t('nav_docs')}</a><a href="guide/install">${t('mr_install')}</a><a href="guide/troubleshooting">${t('mr_help')}</a><a href="${GH}/releases/latest">${t('mr_rel')}${UP}</a><a href="${GH}">GitHub${UP}</a>`;
+    $('#megaSec').innerHTML = `<ul>${[['#how', 'nav_how'], ['#app', 'nav_app'], ['#video', 'nav_video'], ['#local', 'nav_local'], ['/guide/', 'nav_docs']].map(([h, k]) => `<li style="--i:${i++}"><a href="${h}">${t(k)}</a></li>`).join('')}</ul>`;
+    $('#megaCols').innerHTML = MENU.map(([k, items]) => `<div><p class="mega-k">${t(k)}</p><ul>${items.map(([n, g, s, c = '']) => `<li style="--i:${i++}"><a href="/guide/${g}" data-n="${n}" data-s="${s}" data-c="${c}">${t(n)}</a></li>`).join('')}</ul></div>`).join('');
+    $('#megaRes').innerHTML = `<span class="mega-k">${t('mn_res')}</span><a href="/guide/">${t('nav_docs')}</a><a href="/guide/install">${t('mr_install')}</a><a href="/guide/troubleshooting">${t('mr_help')}</a><a href="${GH}/releases/latest">${t('mr_rel')}${UP}</a><a href="${GH}">GitHub${UP}</a>`;
     cardShow(mHot && $(`a[data-n="${mHot}"]`, mega));
   }
   // two stacked images: the next one loads hidden, then crossfades in, so a slow image never flashes empty
@@ -843,9 +860,9 @@
       $('#megaT').textContent = t(a.dataset.n); $('#megaD').textContent = t(a.dataset.n + '_d'); $('#megaG').textContent = t('mc_read');
       mCard.href = a.getAttribute('href');
     } else {
-      cardImg('media/baleia.jpg');
+      cardImg('/media/baleia.jpg');
       $('#megaT').textContent = t('mc_t'); $('#megaD').textContent = `${t('t_whale')} · Z-Image Turbo + LTX 2.3`; $('#megaG').textContent = t('mc_go');
-      mCard.href = 'guide/first-image';
+      mCard.href = '/guide/first-image';
     }
   }
   function setMega(o) {
@@ -856,10 +873,9 @@
     scrim.classList.toggle('is-on', o && wide());
     pmBtn.setAttribute('aria-expanded', o); mnBtn.setAttribute('aria-expanded', o);
     document.documentElement.classList.toggle('is-locked', o && !wide());
-    if (o && !mPre) { mPre = true; MENU.forEach(([, items]) => items.forEach(([, , s]) => { new Image().src = mShot(s); })); }
     if (!o) megaT = setTimeout(() => cardShow(null), 450);
   }
-  buildMega(); langHooks.push(() => { mPre = false; buildMega(); });
+  buildMega(); langHooks.push(buildMega);
   const hover = matchMedia('(hover: hover)').matches;
   // a click right after the hover opened it would otherwise shut it again
   pmBtn.addEventListener('click', () => { if (megaOpen && performance.now() - mAt < 400) return; setMega(!megaOpen); });
@@ -867,10 +883,20 @@
   scrim.addEventListener('click', () => setMega(false));
   if (hover) {
     const later = (o, ms) => { clearTimeout(megaT); megaT = setTimeout(() => setMega(o), ms); };
-    pmBtn.addEventListener('pointerenter', () => { if (!megaOpen) later(true, 90); else clearTimeout(megaT); });
-    [pmBtn, mega].forEach(el => el.addEventListener('pointerleave', () => { if (wide()) later(false, 240); }));
+    pmBtn.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; if (!megaOpen) later(true, 90); else clearTimeout(megaT); });
+    [pmBtn, mega].forEach(el => el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && wide()) later(false, 240); }));
     mega.addEventListener('pointerenter', () => clearTimeout(megaT));
   }
+  const mItems = () => $$('a[href]', mega).filter(a => a.getClientRects().length);
+  pmBtn.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' || (e.key === 'Tab' && !e.shiftKey && megaOpen)) { e.preventDefault(); setMega(true); setTimeout(() => { const f = mItems()[0]; if (f) f.focus(); }, 30); }
+  });
+  mega.addEventListener('keydown', e => {
+    if (e.key !== 'Tab' || !wide()) return;
+    const f = mItems(), i = f.indexOf(document.activeElement);
+    if (e.shiftKey && i === 0) { e.preventDefault(); pmBtn.focus(); }
+    else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); setMega(false); pmBtn.nextElementSibling.focus(); }
+  });
   mega.addEventListener('pointerover', e => { const a = e.target.closest('.mega-cols a'); if (a && a.dataset.n !== mHot) cardShow(a); });
   mega.addEventListener('focusin', e => { const a = e.target.closest('.mega-cols a'); if (a) cardShow(a); });
   mega.addEventListener('click', e => { if (e.target.closest('a')) setMega(false); });
@@ -950,7 +976,7 @@
   let appStep = -1, appLoaded = false, appSeen = false, appTapped = false, appAuto = 0, appTf = '';
   function appSrc() {
     if (!appLoaded) return;
-    const d = `media/app/${lang === 'pt' ? 'pt-BR' : 'en'}/`;
+    const d = `/media/app/${lang === 'pt' ? 'pt-BR' : 'en'}/`;
     appVid.poster = d + (reduce ? 'generate-end.jpg' : 'generate.jpg');
     if (!reduce) appVid.src = d + 'generate.mp4';
     appShots.slice(1).forEach(im => { im.src = d + im.dataset.file + '.jpg'; });
@@ -1014,6 +1040,7 @@
   }
   let lastY = scrollY, vel = 0, lastNow = performance.now(), acc = 0, stuck = false, stIdx = -1, spyA = null;
   function frame(now) {
+    requestAnimationFrame(frame);
     const dt = Math.min(50, now - lastNow); lastNow = now;
     acc += dt; let steps = 0; while (acc >= 16.6 && steps < 4) { acc -= 16.6; steps++; } if (steps === 4) acc = 0;
     const y = scrollY, vh = innerHeight, vis = m => m.top + m.h > y && m.top < y + vh;
@@ -1049,7 +1076,6 @@
       const idx = Math.floor(clamp((y + vh * .85 - M.st.top) / (vh * .5)) * (words.length + 1));
       if (idx !== stIdx) { stIdx = idx; words.forEach((w, i) => w.classList.toggle('on', i < idx)); }
     }
-    requestAnimationFrame(frame);
   }
 
   /* ================= boot ================= */

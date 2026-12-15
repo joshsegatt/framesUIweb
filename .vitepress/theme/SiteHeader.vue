@@ -2,7 +2,7 @@
 // The landing page's bar, on every docs page: the same brand, the same Product menu, plus search and the docs tabs.
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute, withBase } from 'vitepress'
-import { VPNavBarSearch } from 'vitepress/theme'
+import { VPNavBarSearch } from 'vitepress/theme-without-fonts'
 import { GH, MENU, TABS, tabLink, tabOf, type Entry } from './menu'
 import { icon } from './icons'
 
@@ -17,7 +17,6 @@ const crops = ref(['', ''])
 const on = ref(0)
 let timer = 0
 let openedAt = 0
-let preloaded = false
 const wide = () => innerWidth >= 1200
 const hover = typeof matchMedia !== 'undefined' && matchMedia('(hover: hover)').matches
 
@@ -25,16 +24,15 @@ function setOpen(v: boolean) {
   clearTimeout(timer)
   if (v === open.value) return
   open.value = v
-  if (v) {
-    openedAt = performance.now()
-    if (!preloaded) { preloaded = true; MENU.forEach(([, es]) => es.forEach(e => { new Image().src = withBase(`/media/${e.shot}.jpg`) })) }
-  } else timer = window.setTimeout(() => show(null), 450)
+  if (v) openedAt = performance.now()
+  else timer = window.setTimeout(() => show(null), 450)
   document.documentElement.classList.toggle('fx-locked', v && !wide())
 }
 const later = (v: boolean, ms: number) => { clearTimeout(timer); timer = window.setTimeout(() => setOpen(v), ms) }
 const stay = () => clearTimeout(timer)
-const enter = () => { if (!hover) return; if (open.value) stay(); else later(true, 90) }
-const leave = () => { if (hover && wide()) later(false, 240) }
+// hover intent only for a real mouse: a touchscreen laptop also reports (hover: hover), and its tap ends in a pointerleave
+const enter = (e: PointerEvent) => { if (!hover || e.pointerType !== 'mouse') return; if (open.value) stay(); else later(true, 90) }
+const leave = (e: PointerEvent) => { if (hover && e.pointerType === 'mouse' && wide()) later(false, 240) }
 const click = () => { if (open.value && performance.now() - openedAt < 400) return; setOpen(!open.value) }
 
 // two stacked images: the next one loads hidden and crossfades in once it has arrived
@@ -55,11 +53,36 @@ const cropStyle = (c: string) => {
   return { transformOrigin: `${x} ${y}`, transform: `scale(${z})` }
 }
 
-const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && open.value) setOpen(false) }
+// keyboard: the panel sits after the tabs in the page, so Tab is steered from the button into it and back out
+const btn = ref<HTMLButtonElement>()
+const burger = ref<HTMLButtonElement>()
+const panel = ref<HTMLElement>()
+const after = ref<HTMLAnchorElement>()
+const items = () => [...(panel.value?.querySelectorAll<HTMLElement>('a[href]') ?? [])].filter(a => a.getClientRects().length)
+const btnKey = (e: KeyboardEvent) => {
+  if (e.key === 'ArrowDown' || (e.key === 'Tab' && !e.shiftKey && open.value)) {
+    e.preventDefault(); setOpen(true); setTimeout(() => items()[0]?.focus(), 30)
+  }
+}
+const panelKey = (e: KeyboardEvent) => {
+  if (e.key !== 'Tab' || !wide()) return
+  const f = items(), i = f.indexOf(document.activeElement as HTMLElement)
+  if (e.shiftKey && i === 0) { e.preventDefault(); btn.value?.focus() }
+  else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); setOpen(false); after.value?.focus() }
+}
+const onKey = (e: KeyboardEvent) => {
+  if (e.key !== 'Escape' || !open.value) return
+  setOpen(false); (wide() ? btn.value : burger.value)?.focus()
+}
+const onFocus = (e: FocusEvent) => { if (open.value && !(e.target as Element).closest?.('.fx-mega, .fx-tr, .fx-burger')) setOpen(false) }
+const skip = (e: Event) => {
+  const el = document.getElementById('VPContent'); if (!el) return
+  e.preventDefault(); el.setAttribute('tabindex', '-1'); el.focus(); el.addEventListener('blur', () => el.removeAttribute('tabindex'), { once: true })
+}
 const onDown = (e: PointerEvent) => { if (open.value && !(e.target as Element).closest('.fx-mega, .fx-tr, .fx-burger')) setOpen(false) }
 const onResize = () => { if (open.value) setOpen(false) }
-onMounted(() => { addEventListener('keydown', onKey); document.addEventListener('pointerdown', onDown); addEventListener('resize', onResize) })
-onUnmounted(() => { removeEventListener('keydown', onKey); document.removeEventListener('pointerdown', onDown); removeEventListener('resize', onResize) })
+onMounted(() => { addEventListener('keydown', onKey); document.addEventListener('focusin', onFocus); document.addEventListener('pointerdown', onDown); addEventListener('resize', onResize) })
+onUnmounted(() => { removeEventListener('keydown', onKey); document.removeEventListener('focusin', onFocus); document.removeEventListener('pointerdown', onDown); removeEventListener('resize', onResize) })
 watch(() => route.path, () => setOpen(false))
 
 const home = (hash = '') => withBase(`/${hash}`)
@@ -67,25 +90,26 @@ const home = (hash = '') => withBase(`/${hash}`)
 
 <template>
   <header class="fx-head" :class="{ 'is-menu': open }">
+    <a class="fx-skip" href="#VPContent" @click="skip">Skip to content</a>
     <div class="fx-bar">
       <a class="fx-brand" :href="home()" target="_self" aria-label="FramesUI home">
         <svg class="fx-mark" viewBox="0 0 176 153" aria-hidden="true"><path fill="#ff6200" d="M44 0h132v44H46v109H0V44A44 44 0 0 1 44 0Z" /><path fill="#ff6200" d="M60 60h108v40H60z" /></svg>
         <span class="fx-word">Frames<b>UI</b></span>
       </a>
       <nav class="fx-links" aria-label="Site">
-        <button class="fx-tr" type="button" :aria-expanded="open" aria-controls="fx-mega" @click="click"
-          @pointerenter="enter" @pointerleave="leave">
+        <button ref="btn" class="fx-tr" type="button" :aria-expanded="open" aria-controls="fx-mega" @click="click"
+          @keydown="btnKey" @pointerenter="enter" @pointerleave="leave">
           Product<span v-html="icon('CaretDown')" />
         </button>
-        <a :href="home('#how')" target="_self">How it works</a>
+        <a ref="after" :href="home('#how')" target="_self">How it works</a>
         <a :href="home('#app')" target="_self">The app</a>
-        <a :href="withBase('/guide/')" aria-current="page">Docs</a>
+        <a :href="withBase('/guide/')" :aria-current="page === 'index' ? 'page' : undefined">Docs</a>
       </nav>
       <div class="fx-search"><VPNavBarSearch /></div>
       <div class="fx-end">
         <a class="fx-gh" :href="GH" aria-label="FramesUI on GitHub" v-html="icon('GithubLogo')" />
         <a class="fx-dl" :href="`${GH}/releases/latest`">Download</a>
-        <button class="fx-burger" type="button" :aria-expanded="open" aria-controls="fx-mega" aria-label="Menu" @click="setOpen(!open)"
+        <button ref="burger" class="fx-burger" type="button" :aria-expanded="open" aria-controls="fx-mega" aria-label="Menu" @click="setOpen(!open)"
           v-html="icon(open ? 'X' : 'List')" />
       </div>
     </div>
@@ -94,8 +118,8 @@ const home = (hash = '') => withBase(`/${hash}`)
       <a v-for="t in TABS" :key="t.key" :href="withBase(tabLink(t))" :class="{ on: t.key === current }" :aria-current="t.key === current ? 'true' : undefined">{{ t.text }}</a>
     </nav>
 
-    <div id="fx-mega" class="fx-mega" :class="{ 'is-open': open }" :inert="!open"
-      @pointerenter="stay" @pointerleave="leave">
+    <div id="fx-mega" ref="panel" class="fx-mega" :class="{ 'is-open': open }" :inert="!open"
+      @keydown="panelKey" @pointerenter="stay" @pointerleave="leave">
       <div class="fx-mega-in">
         <a class="fx-card" :href="withBase(hot ? `/guide/${hot.page}` : '/guide/first-image')" @click="setOpen(false)">
           <span class="fx-media">

@@ -320,3 +320,7 @@ html.fx-locked { overflow: hidden; }
 @media (max-width: 768px) { .dh-search kbd { display: none; } }
 .dh-shot { min-height: 0; } .dh-shot img { display: block; }
 @media (max-width: 1199px) { .fx-mega .fx-sec { padding-bottom: 1.5rem; } }
+
+/* skip link: first stop for the keyboard, hidden until focused */
+.fx-skip { position: fixed; top: 10px; left: 10px; z-index: 1000; padding: 8px 14px; border-radius: 8px; background: #fff; color: #0a0a0c; font-size: 13px; font-weight: 600; text-decoration: none; transform: translateY(-160%); transition: transform 0.2s var(--ease); }
+.fx-skip:focus-visible { transform: none; outline: 2px solid var(--fx-signal); outline-offset: 2px; }

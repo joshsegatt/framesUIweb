@@ -3,15 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FramesUI — AI images and video on your own computer</title>
-<meta name="description" content="FramesUI makes AI images and video on your own computer. No cloud, no subscription, no server queue: your graphics card does the work. Free and open source, for Windows.">
+<title>FramesUI: free local AI image and video generator for Windows</title>
+<meta name="description" content="Make AI images and video on your own PC with your NVIDIA or AMD card. Free and open source, no cloud and no subscription. Opens ComfyUI workflows.">
+<link rel="canonical" href="https://framesui.org/">
+<link rel="alternate" hreflang="en" href="https://framesui.org/">
+<link rel="alternate" hreflang="pt-BR" href="https://framesui.org/pt-BR/">
+<link rel="alternate" hreflang="x-default" href="https://framesui.org/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FramesUI">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:url" content="https://framesui.org/">
+<meta property="og:title" content="FramesUI: free local AI image and video generator for Windows">
+<meta property="og:description" content="Make AI images and video on your own PC with your NVIDIA or AMD card. Free and open source, no cloud and no subscription. Opens ComfyUI workflows.">
+<meta property="og:image" content="https://framesui.org/media/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An astronaut walking toward a glowing portal in the desert, made in FramesUI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FramesUI: free local AI image and video generator for Windows">
+<meta name="twitter:description" content="Make AI images and video on your own PC with your NVIDIA or AMD card. Free and open source, no cloud and no subscription. Opens ComfyUI workflows.">
+<meta name="twitter:image" content="https://framesui.org/media/og.jpg">
 <meta name="theme-color" content="#0a0a0c">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&family=Caveat:wght@600&display=swap" rel="stylesheet">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="media/deserto.jpg">
-<link rel="stylesheet" href="styles.css">
+<link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="preload" as="image" href="/media/deserto.jpg">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://framesui.org/#app","name":"FramesUI","url":"https://framesui.org/","description":"A free, open-source Windows app that makes AI images and video on your own graphics card, with a simple screen in front and a node editor behind it.","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11","softwareRequirements":"NVIDIA or AMD graphics card","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://www.gnu.org/licenses/gpl-3.0.html","downloadUrl":"https://github.com/joshsegatt/FramesUI/releases/latest","screenshot":"https://framesui.org/media/en/home.jpg","image":"https://framesui.org/media/og.jpg","sameAs":["https://github.com/joshsegatt/FramesUI"]},{"@type":"WebSite","@id":"https://framesui.org/#site","name":"FramesUI","url":"https://framesui.org/","inLanguage":["en","pt-BR"]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -26,7 +47,7 @@
     <a href="#how" data-i18n="nav_how">How it works</a>
     <a href="#app" data-i18n="nav_app">The app</a>
     <a href="#video" data-i18n="nav_video">Video</a>
-    <a href="guide/" data-i18n="nav_docs">Docs</a>
+    <a href="/guide/" data-i18n="nav_docs">Docs</a>
   </nav>
   <div class="nav-end">
     <div class="lang" role="group" aria-label="Language" data-i18n-aria="a_lang">
@@ -38,8 +59,8 @@
   </div>
   <div class="mega" id="mega" inert>
     <div class="mega-in">
-      <a class="mega-card" id="megaCard" href="guide/first-image">
-        <span class="mega-media"><img class="is-on" src="media/baleia.jpg" alt="" width="1280" height="704" loading="lazy"><img alt="" width="1280" height="704" loading="lazy"></span>
+      <a class="mega-card" id="megaCard" href="/guide/first-image">
+        <span class="mega-media"><img class="is-on" src="/media/baleia.jpg" alt="" width="1280" height="704" loading="lazy"><img alt="" width="1280" height="704" loading="lazy"></span>
         <b id="megaT"></b><span class="mega-d" id="megaD"></span>
         <span class="mega-go"><span id="megaG"></span><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span>
       </a>
@@ -133,7 +154,7 @@
       <div class="node-io"><ul><li class="io in"><i class="port in t-image" data-type="IMAGE" data-port="frame.in"></i>images</li></ul><ul></ul></div>
       <div class="node-img"><div class="shot" id="shot">
         <canvas id="out" width="768" height="432" aria-hidden="true"></canvas>
-        <img id="outImg" src="media/deserto.jpg" alt="Astronaut in the desert, made in FramesUI" width="1280" height="704" decoding="async">
+        <img id="outImg" src="/media/deserto.jpg" alt="Astronaut in the desert, made in FramesUI" width="1280" height="704" decoding="async">
         <video id="outVid" muted loop playsinline preload="none" aria-hidden="true"></video>
         <i class="scan" aria-hidden="true"></i>
       </div></div>
@@ -187,7 +208,7 @@
       <p class="app-src mono" data-i18n="ap_src">Real screens from FramesUI 0.6, on a Radeon RX 9070 with 16 GB.</p>
     </div>
     <figure class="app-win" id="appWin">
-      <span class="app-amb" aria-hidden="true"><i style="background-image:url(media/app/amb-0.png)" class="is-on"></i><i style="background-image:url(media/app/amb-1.png)"></i><i style="background-image:url(media/app/amb-2.png)"></i></span>
+      <span class="app-amb" aria-hidden="true"><i style="background-image:url(/media/app/amb-0.png)" class="is-on"></i><i style="background-image:url(/media/app/amb-1.png)"></i><i style="background-image:url(/media/app/amb-2.png)"></i></span>
       <div class="app-bar" aria-hidden="true">
         <svg class="mark" viewBox="0 0 176 153"><path fill="#ff6200" d="M44 0h132v44H46v109H0V44A44 44 0 0 1 44 0Z"/><path fill="#ff6200" d="M60 60h108v40H60z"/></svg>
         <span>FramesUI</span>
@@ -216,7 +237,7 @@
 
 <section class="local" id="local">
   <div class="local-media" aria-hidden="true">
-    <video id="localVid" muted loop playsinline preload="none" poster="media/baleia.jpg" width="1280" height="704"></video>
+    <video id="localVid" muted loop playsinline preload="none" poster="/media/baleia.jpg" width="1280" height="704"></video>
   </div>
   <p class="local-cap mono" id="localCap">Whale above the clouds · Z-Image Turbo + LTX 2.3 · made in FramesUI</p>
   <div class="wrap">
@@ -271,13 +292,13 @@
     <a href="#video" data-i18n="nav_video">Video</a>
     <a href="#local" data-i18n="nav_local">Local</a>
     <a href="#download" data-i18n="nav_dl">Download</a>
-    <a href="guide/" data-i18n="nav_docs">Docs</a>
+    <a href="/guide/" data-i18n="nav_docs">Docs</a>
     <a href="https://github.com/joshsegatt/FramesUI">GitHub</a>
   </nav>
   <p data-i18n="foot_note">The graph runs in your browser. The images and videos were made in FramesUI.</p>
   <p class="mono">© 2026 FramesUI</p>
 </footer>
 
-<script src="main.js"></script>
+<script src="/main.js"></script>
 </body>
 </html>
