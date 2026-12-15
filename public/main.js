@@ -18,7 +18,8 @@
       skip: 'Skip to content', nav_how: 'How it works', nav_video: 'Video', nav_local: 'Local', nav_dl: 'Download',
       h1a: 'AI images and video.', h1b: 'On your own computer.',
       lede: 'No cloud, no subscription, no server queue: your graphics card does the work. Write a sentence and generate; open the nodes in the Workflow tab when you want to change how it is made.', cta_meta1: 'Windows 10 and 11 · NVIDIA and AMD', cta_meta2: 'Free and open source, GPL-3.0 · Beta', nav_docs: 'Docs',
-      cta: 'Download for Windows', note_play: 'pick a scene, press play', note_drag: 'now drag a node', note_tap: 'it is live, pick a scene', a_next: 'Next scene', a_lang: 'Language', a_sections: 'Sections', a_subject: 'Scene', a_untangle: 'A tangled twelve-node graph untangles into four nodes as you scroll', a_arc: 'A curved row of videos made in FramesUI. Drag it, or use the arrow keys.', note_arc: 'grab it and fling', note_dl: 'starts here',
+      cta: 'Download for Windows', note_play: 'pick a scene, press play', note_drag: 'now drag a node', note_tap: 'it is live, pick a scene', a_next: 'Next scene', a_lang: 'Language', a_sections: 'Sections', a_subject: 'Scene', a_untangle: 'A tangled twelve-node graph untangles into four nodes as you scroll', a_reel: 'Videos made in FramesUI', a_play: 'Play', ci_img: 'Image', ci_mot: 'Motion', w_steps: 'steps', w_pause: 'Pause', w_play: 'Play', mk_t2i: 'Text to image', mk_ref: 'From a reference', mk_style: 'In the look of a reference', mk_i2v: 'Image to video',
+      made_h: 'Everything here came out of FramesUI.', made_p: 'Text to image, a face or a product carried into new scenes, a look borrowed from another picture, and image to video. Point at a frame to read the prompt that made it.', note_dl: 'starts here',
       n_prompt: 'Prompt', n_look: 'Latent', n_sample: 'Sample', n_frame: 'Frame', n_model: 'Model',
       s_desert: 'Desert', s_silk: 'Silk', s_whale: 'Whale', s_rain: 'Rain', a_model: 'Model',
       t_desert: 'Astronaut in the desert', t_silk: 'Silk in motion', t_whale: 'Whale above the clouds', t_rain: 'Portrait in the rain',
@@ -26,7 +27,7 @@
       st_step: 'step', st_done: 'done', steps_w: 'steps', st_need: 'connect', st_noout: 'no output', st_wait: 'waiting for input',
       u_a_h: 'You know this graph.', u_a_p: 'Twelve boxes, two reroutes and a missing node before the first image.',
       u_b_h: 'Same idea. Only what matters.', u_b_p: 'FramesUI installs the engine, picks what fits your card and turns any workflow into a simple screen. The nodes stay one click away.',
-      u_nodes: 'nodes', u_missing: 'missing', h_prompt: 'Prompt text', h_model: 'Load model', h_sample: 'Sampler', h_frame: 'Save image', f_seed: 'Seed',
+      u_nodes: 'nodes', u_missing: 'missing', u_t_h: 'Missing node type', u_t_p: 'LoRA Loader is not installed. Install it, restart, then queue again.', h_prompt: 'Prompt text', h_model: 'Load model', h_sample: 'Sampler', h_frame: 'Save image', f_seed: 'Seed',
       v_h: 'One frame is an image. The next one is video.',
       v_p: 'Text to video and image to video sit next to your images, with Wan 2.2 or, with sound, LTX 2.3. Every frame here is real: pictures made with Z-Image and set in motion with LTX 2.3, all inside FramesUI.',
       statement: 'Your GPU. Your files. Your graph. Everything runs on your computer, and your images, videos and texts never leave the PC.',
@@ -70,7 +71,8 @@
       skip: 'Pular para o conteúdo', nav_how: 'Como funciona', nav_video: 'Vídeo', nav_local: 'Local', nav_dl: 'Baixar',
       h1a: 'Imagem e vídeo com IA.', h1b: 'No seu computador.',
       lede: 'Sem nuvem, sem assinatura e sem fila de servidor: a sua placa de vídeo faz o trabalho. Escreva uma frase e gere; abra os nós na aba Fluxo quando quiser mudar como é feito.', cta_meta1: 'Windows 10 e 11 · NVIDIA e AMD', cta_meta2: 'Grátis e de código aberto, GPL-3.0 · Beta', nav_docs: 'Documentação',
-      cta: 'Baixar para Windows', note_play: 'escolhe e dá play', note_drag: 'agora arrasta um nó', note_tap: 'tá vivo, escolhe uma cena', a_next: 'Próxima cena', a_lang: 'Idioma', a_sections: 'Seções', a_subject: 'Cena', a_untangle: 'Um grafo emaranhado de doze nós se desfaz em quatro conforme você rola', a_arc: 'Uma fileira curva de vídeos feitos no FramesUI. Arraste ou use as setas.', note_arc: 'pega e joga', note_dl: 'começa aqui',
+      cta: 'Baixar para Windows', note_play: 'escolhe e dá play', note_drag: 'agora arrasta um nó', note_tap: 'tá vivo, escolhe uma cena', a_next: 'Próxima cena', a_lang: 'Idioma', a_sections: 'Seções', a_subject: 'Cena', a_untangle: 'Um grafo emaranhado de doze nós se desfaz em quatro conforme você rola', a_reel: 'Vídeos feitos no FramesUI', a_play: 'Reproduzir', ci_img: 'Imagem', ci_mot: 'Movimento', w_steps: 'passos', w_pause: 'Pausar', w_play: 'Continuar', mk_t2i: 'Texto para imagem', mk_ref: 'Com uma referência', mk_style: 'No visual de uma referência', mk_i2v: 'Imagem para vídeo',
+      made_h: 'Tudo aqui saiu do FramesUI.', made_p: 'Texto para imagem, um rosto ou um produto levado para outras cenas, o visual emprestado de outra foto, e imagem para vídeo. Aponte para um quadro para ler o prompt que o criou.', note_dl: 'começa aqui',
       n_prompt: 'Prompt', n_look: 'Latente', n_sample: 'Amostra', n_frame: 'Frame', n_model: 'Modelo',
       s_desert: 'Deserto', s_silk: 'Seda', s_whale: 'Baleia', s_rain: 'Chuva', a_model: 'Modelo',
       t_desert: 'Astronauta no deserto', t_silk: 'Seda em movimento', t_whale: 'Baleia sobre as nuvens', t_rain: 'Retrato na chuva',
@@ -78,7 +80,7 @@
       st_step: 'passo', st_done: 'pronto', steps_w: 'passos', st_need: 'conecte', st_noout: 'sem saída', st_wait: 'aguardando entrada',
       u_a_h: 'Você conhece esse grafo.', u_a_p: 'Doze caixas, dois reroutes e um nó faltando antes da primeira imagem.',
       u_b_h: 'A mesma ideia. Só o que importa.', u_b_p: 'O FramesUI instala o motor, escolhe o que cabe na sua placa e transforma qualquer fluxo numa tela simples. Os nós ficam a um clique.',
-      u_nodes: 'nós', u_missing: 'faltando', h_prompt: 'Texto do prompt', h_model: 'Carregar modelo', h_sample: 'Amostrador', h_frame: 'Salvar imagem', f_seed: 'Seed',
+      u_nodes: 'nós', u_missing: 'faltando', u_t_h: 'Tipo de nó ausente', u_t_p: 'O LoRA Loader não está instalado. Instale, reinicie e mande de novo.', h_prompt: 'Texto do prompt', h_model: 'Carregar modelo', h_sample: 'Amostrador', h_frame: 'Salvar imagem', f_seed: 'Seed',
       v_h: 'Um frame é uma imagem. O próximo já é vídeo.',
       v_p: 'Texto para vídeo e imagem para vídeo ficam ao lado das suas imagens, com Wan 2.2 ou, com som, LTX 2.3. Todo frame aqui é real: imagens feitas com Z-Image e postas em movimento com LTX 2.3, tudo dentro do FramesUI.',
       statement: 'Sua GPU. Seus arquivos. Seu grafo. Tudo roda no seu computador, e suas imagens, vídeos e textos nunca saem do PC.',
@@ -300,7 +302,8 @@
   const off = document.createElement('canvas'); off.width = W; off.height = H;
   const offctx = off.getContext('2d', { willReadFrequently: true });
   const img = octx.createImageData(W, H);
-  const shot = $('#shot'), outImg = $('#outImg'), outVid = $('#outVid'), frameTitle = $('#frameTitle');
+  const shot = $('#shot'), outImg = $('#outImg'), outVid = $('#outVid'), frameTitle = $('#frameTitle'), shotTc = $('#shotTc');
+  let shotFr = -1;
   outVid.addEventListener('playing', () => { if (vidMode()) shot.classList.add('is-vid'); });
   let target = null, run = null, genId = 0;
   const statusEl = $('#status'), barEl = $('#bar'), metaEl = $('#meta');
@@ -354,13 +357,41 @@
     const iw = s.im.naturalWidth || 1536, ih = s.im.naturalHeight || 864, k = Math.max(W / iw, H / ih);
     offctx.drawImage(s.im, (W - iw * k) / 2, (H - ih * k) / 2, iw * k, ih * k);
     target = offctx.getImageData(0, 0, W, H).data;
-    outVid.pause(); shot.classList.remove('is-img', 'is-vid');
+    outVid.pause(); bgV.classList.remove('is-on'); shot.classList.remove('is-img', 'is-vid');
     comet(WIRES[0]); comet(WIRES[3], 50); comet(WIRES[1], 100); comet(WIRES[2], 400); wiresSvg.classList.add('is-running');
     nodes.sample.el.classList.add('is-live'); nodes.frame.el.classList.add('is-rendering'); amb.classList.add('is-dim');
     run = { start: performance.now() + (reduce ? 0 : 300), dur: reduce ? 0 : (vidMode() ? 2200 : 1300), last: -1, n: vidMode() ? 24 : P.steps };
   }
+  // Until the visitor touches the hero, the graph plays itself: prompt, image, then the same scene through
+  // LTX 2.3 as video, then the next scene. Any click, drag or key in the hero hands it over.
+  let auto = !reduce, autoT = 0;
+  const stopAuto = () => { if (!auto) return; auto = false; clearTimeout(autoT); stage.classList.remove('is-auto'); };
+  const pick = (attr, v) => $$('[data-' + attr + ']').forEach(x => x.setAttribute('aria-pressed', String(x.dataset[attr] === v)));
+  const heroSeen = () => !M.stage || (M.stage.top + M.stage.h > scrollY && M.stage.top < scrollY + innerHeight && !document.hidden);
+  function director() {
+    if (!auto) return;
+    if (!heroSeen() || run) { autoT = setTimeout(director, 900); return; }
+    if (!vidMode()) { P.mode = 'video'; pick('model', 'video'); applyMode(); generate(); return; }
+    const nk = SKEYS[(SKEYS.indexOf(P.subject) + 1) % SKEYS.length];
+    P.subject = nk; P.mode = 'image'; pick('subject', nk); pick('model', 'image');
+    typePrompt(); applyMode(); autoT = setTimeout(() => { if (auto) generate(); }, 1500);
+  }
+  if (auto) stage.classList.add('is-auto');
+  stage.addEventListener('pointerdown', e => { if (e.pointerType !== 'touch') stopAuto(); }, true);
+  stage.addEventListener('click', stopAuto, true);
+  stage.addEventListener('keydown', stopAuto, true);
+  const bgv = $('#bgv'), bgI = $$('img', bgv), bgV = $('video', bgv);
+  let bgOn = 0, bgK = 'desert';
+  bgV.addEventListener('playing', () => bgV.classList.add('is-on'));
+  function bgScene(k, vid) {
+    const s = SCENES[k];
+    if (k !== bgK) { bgK = k; bgOn ^= 1; bgI[bgOn].src = s.img; bgI.forEach((im, i) => im.classList.toggle('is-on', i === bgOn)); }
+    if (vid && !reduce) { if (!bgV.src.endsWith(s.vid)) bgV.src = s.vid; bgV.currentTime = 0; const p = bgV.play(); if (p) p.catch(() => {}); }
+    else { bgV.pause(); bgV.classList.remove('is-on'); }
+  }
   function finish() {
     const s = SCENES[P.subject];
+    if (auto) { clearTimeout(autoT); autoT = setTimeout(director, vidMode() ? 6200 : 1600); }
     nodes.frame.el.classList.remove('is-rendering');
     if (vidMode() && !reduce) {
       if (!outVid.src.endsWith(s.vid)) outVid.src = s.vid;
@@ -368,7 +399,7 @@
       const p = outVid.play(); if (p) p.catch(() => {});
     }
     if (!outImg.src.endsWith(s.img)) outImg.src = s.img;
-    shot.classList.add('is-img'); ambScene(P.subject);
+    shot.classList.add('is-img'); bgScene(P.subject, vidMode());
     if (!reduce) out.animate([{ filter: 'brightness(1.35)' }, { filter: 'brightness(1)' }], { duration: 650, easing: 'cubic-bezier(.16,1,.3,1)' });
     nodes.frame.el.classList.add('is-live'); setTimeout(() => nodes.frame.el.classList.remove('is-live'), 500);
     if (userRan && noteKey === 'note_play' && desk.matches && !noteHero.classList.contains('gone')) {
@@ -534,37 +565,36 @@
     gctx.fillStyle = 'rgb(255 255 255 / .5)'; gctx.fill(hi);
   }
 
-  // Hero composition on desktop: copy top left, the output on the right edge of the page, the graph in a band
-  // under the copy that reads left to right into the output. Whatever the width, height, language or font size,
-  // no node sits on the copy; on short screens the prompt shortens so the whole graph stays in the first view.
   const copyEl = $('.hero-copy'), LOWER = ['prompt', 'model', 'look', 'sample'];
+  // Hero composition on desktop: the copy centred over the scene, the inputs down the left edge, the sampler under
+  // the copy and the output on the right. Each node drops only below the lines of copy in its own columns, so the
+  // output can rise beside the button while the title keeps its space; the stage grows if a short screen needs it.
   function layHero() {
     const Wd = stage.clientWidth, H0 = stage.clientHeight, compact = stage.classList.contains('is-compact');
-    const h1 = $('h1', copyEl), ox = copyEl.offsetLeft, oy = copyEl.offsetTop;
-    let cr = 0, cb = 0;
-    for (const el of $$('h1 .line > span, .lede, .actions > *', copyEl)) {
+    const W = k => nodes[k].el.offsetWidth, Hh = k => nodes[k].el.offsetHeight;
+    const pad = Math.round(clamp(Wd * .035, 24, 56)), g = compact ? 16 : 26, noteH = noteHero.offsetHeight - 6;
+    const ink = $$('h1 .line > span, .lede, .actions > *', copyEl).map(el => {
       let x = el.offsetLeft, y = el.offsetTop, p = el.offsetParent;
-      while (p && p !== copyEl) { x += p.offsetLeft; y += p.offsetTop; p = p.offsetParent; }
-      cr = Math.max(cr, ox + x + el.offsetWidth); cb = Math.max(cb, oy + y + el.offsetHeight);
-    }
-    const cl = ox, ct = oy + h1.offsetTop, W = k => nodes[k].el.offsetWidth, Hh = k => nodes[k].el.offsetHeight;
-    const fr = nodes.frame.el; fr.style.width = '';
-    if (Wd - cl - W('frame') < cr + 40) fr.style.width = Math.max(288, Wd - cl - cr - 40) + 'px';
-    const fx = Wd - cl - W('frame'), gap = Math.max(56, Wd * .045);
-    const sx = Math.min(Wd * .47, fx - gap - W('sample'));
-    const mx = (cl + W('prompt') + sx) / 2 - W('model') / 2;
-    const T = cb + (compact ? 22 : 32), noteH = noteHero.offsetHeight - 6, colH = Hh('model') + 36 + Hh('look');
-    const pos = {
-      prompt: [cl, T + noteH], model: [mx, T + 8], look: [mx, T + 8 + Hh('model') + 36],
-      sample: [sx, T + 8 + (colH - Hh('sample')) / 2]
-    };
-    let B = 0; for (const k of LOWER) B = Math.max(B, pos[k][1] + Hh(k));
-    const pad = compact ? 22 : 40, slack = H0 - pad - B, dy = slack > 0 ? Math.min(slack * .3, 56) : 0;
-    for (const k of LOWER) pos[k][1] += dy;
-    B += dy;
-    // the output sits centred on the whole composition, its input reached by one long, calm wire
-    pos.frame = [fx, Math.max(ct + 4, ct + (B - ct - Hh('frame')) / 2)];
-    return { pos, need: B + pad, H0, Wd, cl, noteTop: pos.prompt[1] - noteH };
+      while (p && p !== stage) { x += p.offsetLeft; y += p.offsetTop; p = p.offsetParent; }
+      return { l: x, r: x + el.offsetWidth, t: y, b: y + el.offsetHeight };
+    });
+    const ct = Math.min(...ink.map(b => b.t));
+    const below = (x0, x1, y0) => ink.reduce((y, b) => (b.r > x0 - 28 && b.l < x1 + 28 ? Math.max(y, b.b + g) : y), y0);
+    const pos = {};
+    let y = below(pad, pad + W('prompt'), Math.max(ct - 6, 12) + noteH);
+    pos.prompt = [pad, y]; y += Hh('prompt') + g;
+    pos.model = [pad + 22, y]; y += Hh('model') + g;
+    pos.look = [pad, y];
+    const leftB = y + Hh('look');
+    const sx = Math.round(Math.max(pad + W('prompt') + 72, Wd / 2 - W('sample') / 2 - Wd * .08));
+    pos.sample = [sx, below(sx, sx + W('sample'), 0) + 6];
+    const fr = nodes.frame.el, ledeB = Math.max(...ink.slice(0, 3).map(b => b.b));
+    const fw = Math.round(clamp(Wd - pad - (sx + W('sample')) - 72, 300, Math.min(620, Wd * .32)));
+    fr.style.width = fw + 'px';
+    const fx = Wd - pad - fw;
+    pos.frame = [fx, below(fx, fx + fw, ledeB + g)];
+    const B = Math.max(leftB, pos.sample[1] + Hh('sample'), pos.frame[1] + fr.offsetHeight);
+    return { pos, need: B + (compact ? 20 : 36), H0, Wd, cl: pad, noteTop: pos.prompt[1] - noteH };
   }
   function fitHero() {
     if (!desk.matches) { stage.style.height = ''; stage.classList.remove('is-compact'); noteHero.style.top = noteHero.style.left = ''; nodes.frame.el.style.width = ''; return; }
@@ -625,7 +655,7 @@
   const UBH = {
     prompt: `<div class="un-b"><div class="un-h"><span data-k="h_prompt"></span></div><div class="un-bd"><p class="well"><span class="un-txt">${SCENES.desert.prompt}</span></p></div></div>${port('cond')}`,
     model: `<div class="un-b"><div class="un-h"><span data-k="h_model"></span></div><div class="un-bd"><p class="well">Z-Image Turbo Int8</p></div></div>${port('model')}`,
-    sample: `<div class="un-b"><div class="un-h"><span data-k="h_sample"></span></div><div class="un-bd"><div class="un-row"><span data-k="f_steps"></span><b class="un-bar"><i></i></b><span class="un-st">0/8</span></div><div class="un-row"><span data-k="f_seed"></span><span class="well">7</span></div></div></div>${port('cond')}${port('model')}${port('image')}`,
+    sample: `<div class="un-b"><div class="un-h"><span data-k="h_sample"></span><em class="un-go"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z" fill="currentColor"/></svg><span data-k="f_run"></span></em></div><div class="un-bd"><div class="un-row"><span data-k="f_steps"></span><b class="un-bar"><i></i></b><span class="un-st">0/8</span></div><div class="un-row"><span data-k="f_seed"></span><span class="well">7</span></div></div></div>${port('cond')}${port('model')}${port('image')}`,
     frame: `<div class="un-b"><div class="un-h"><i class="od"></i><span data-k="h_frame"></span></div><div class="un-img"><img src="/media/deserto.jpg" alt="" width="1536" height="864" loading="lazy" decoding="async"></div><p class="un-foot">1536 × 864 · Z-Image Turbo · seed 7</p></div>${port('image')}`
   };
   const rows = (arr, cls) => `<ul class="${cls}">${(arr || []).map(([lab, ty]) => `<li><i style="color:${UTY[ty]}"></i><span>${lab}</span></li>`).join('')}</ul>`;
@@ -636,7 +666,7 @@
                    : `<div class="un-a"><div class="un-h"><span>${n.l}</span>${n.err ? '<em class="un-err"></em>' : ''}</div><div class="un-io">${rows(n.i, 'in')}${rows(n.o, 'out')}</div></div>`;
     el.innerHTML = a + (n.keep ? UBH[n.keep] : '');
     unodes.appendChild(el);
-    n.el = el; n.a = el.firstElementChild; n.s = 1;
+    n.el = el; n.a = el.firstElementChild; n.s = 1; n.ox = n.oy = 0;
     n.aw = n.rr ? 56 : 168; n.ah = n.rr ? 24 : 42 + Math.max((n.i || []).length, (n.o || []).length, 1) * 20;
     el.style.width = n.aw + 'px'; el.style.height = n.ah + 'px';
     if (n.keep) { n.b = $('.un-b', el); n.bp = $$('.un-p', el); }
@@ -670,7 +700,7 @@
     uLast = -1;
   }
   function uText() {
-    $$('[data-k]', unodes).forEach(e => { e.textContent = t(e.dataset.k); });
+    $$('[data-k]', ucv).forEach(e => { e.textContent = t(e.dataset.k); });
     UN.forEach(n => { if (n.te) n.te.textContent = '! ' + t('u_missing'); });
     uLast = -1;
   }
@@ -684,15 +714,16 @@
     const [kind, fh, fv] = UB[n.keep][j];
     return uVert ? [n.x + n.w * fv, n.y + (kind === 'o' ? n.h : 0)] : [n.x + (kind === 'o' ? n.w : 0), n.y + n.h * fh];
   };
+  const uU = p => clamp((p - .18) / .6);   // scroll share to untangle progress: a little dwell on the tangle and on the clean graph
   function uRender(p) {
     if (Math.abs(p - uLast) < .0005) return; uLast = p;
-    const u = clamp((p - .12) / .62), cl = UCL[uL];
+    const u = uU(p), cl = UCL[uL];
     UN.forEach((n, i) => {
       const ui = smooth(clamp(u * 1.35 - i * .03));
       if (n.keep) {
         const k = smooth(clamp((ui - .55) / .4)), [bw, bh] = uBS(n.keep), c = cl[n.keep];
         n.w = lerp(n.aw, bw, k); n.h = lerp(n.ah, bh, k);
-        n.x = lerp(n.mp[0], c[0], ui); n.y = lerp(n.mp[1], c[1], ui);
+        n.x = lerp(n.mp[0], c[0], ui) + n.ox * (1 - ui); n.y = lerp(n.mp[1], c[1], ui) + n.oy * (1 - ui);
         n.el.style.width = f1u(n.w) + 'px'; n.el.style.height = f1u(n.h) + 'px';
         n.a.style.opacity = 1 - clamp(k * 2); n.b.style.opacity = clamp(k * 2 - 1);
         n.bp.forEach(e => { e.style.opacity = k; });
@@ -700,7 +731,7 @@
       } else {
         const tg = UN[n.to], [bw, bh] = uBS(tg.keep), c = cl[tg.keep];
         n.s = lerp(1, .5, ui); n.w = n.aw * n.s; n.h = n.ah * n.s;
-        n.x = lerp(n.mp[0], c[0] + (bw - n.w) / 2, ui); n.y = lerp(n.mp[1], c[1] + (bh - n.h) / 2, ui);
+        n.x = lerp(n.mp[0], c[0] + (bw - n.w) / 2, ui) + n.ox * (1 - ui); n.y = lerp(n.mp[1], c[1] + (bh - n.h) / 2, ui) + n.oy * (1 - ui);
         n.el.style.opacity = 1 - smooth(clamp((ui - .3) / .5));
         n.el.style.transform = `translate(${f1u(n.x)}px,${f1u(n.y)}px) scale(${n.s.toFixed(3)})`;
       }
@@ -708,14 +739,16 @@
     });
     const eo = 1 - smooth(clamp((u - .3) / .5)), co = smooth(clamp((u - .7) / .3));
     gE.style.opacity = (eo * .8).toFixed(3);
-    if (eo > 0) UE.forEach(e => e.el.setAttribute('d', hCurve(aPort(UN[e[0]], 'o', e[1]), aPort(UN[e[2]], 'i', e[3]))));
+    if (eo > 0) UE.forEach(e => e.el.setAttribute('d', hCurve(aPort(UN[e[0]], 'o', e[1]), e.pull || aPort(UN[e[2]], 'i', e[3]))));
     gC.style.opacity = co.toFixed(3);
     if (co > 0) UC.forEach(e => {
       const d = (uVert ? vCurve : hCurve)(bPort(UN[e[0]], e[1]), bPort(UN[e[2]], e[3]));
       e.el.setAttribute('d', d); e.fl.setAttribute('d', d); e.cm.setAttribute('d', d);
     });
     // the sampler runs its eight steps, then the frame develops
-    const run = smooth(clamp((u - .7) / .2)), dev = smooth(clamp((u - .84) / .16));
+    let run = smooth(clamp((u - .7) / .2)), dev = smooth(clamp((u - .84) / .16));
+    if (uRe && u >= .995) { const e = performance.now() - uRe; run = clamp(e / 1400); dev = smooth(clamp((e - 1150) / 900)); }
+    uvid.style.opacity = (.32 + co * .33).toFixed(3);
     uBar.style.setProperty('--b', run.toFixed(3));
     uSt.textContent = Math.round(run * 8) + '/8';
     uImg.style.filter = dev >= 1 ? '' : `blur(${f1u((1 - dev) * 16)}px) brightness(${(.45 + dev * .55).toFixed(3)})`;
@@ -732,81 +765,255 @@
     uA.style.pointerEvents = sw > .5 ? 'none' : ''; uA.setAttribute('aria-hidden', sw > .5); uB.setAttribute('aria-hidden', sw <= .5);
   }
 
-  /* ================= curved frame carousel ================= */
-  const arc = $('#arc'), AN = 10, PITCH = 196, RAD = 706;
-  const CLIPS = SKEYS.map(k => { const v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none'; v.src = SCENES[k].vid; return { v, s: SCENES[k] }; });
-  let clipsOn = false;
-  function clips(on) {
-    if (reduce || on === clipsOn) return; clipsOn = on;
-    CLIPS.forEach(c => { if (on) { const go = () => { if (clipsOn) { const p = c.v.play(); if (p) p.catch(() => {}); } }; if (c.st) go(); else { c.st = 1; c.v.load(); setTimeout(go, CLIPS.indexOf(c) * 1250); } } else c.v.pause(); });
+  /* the graph is being used: a cursor works the tangle the way a ComfyUI session goes (drag a node, pull a wire
+     loose and plug it back, run into the missing LoRA), then, once it is four nodes, picks the next scene and runs
+     it. The clip of the current scene plays behind, soft. None of it runs with reduced motion. */
+  const ughost = $('#ughost'), uring = $('#uring'), uspot = $('#uspot'), utoast = $('#utoast'), uvid = $('.u-vid');
+  const uTxt = $('.un-txt', UN[2].el), uFoot = $('.un-foot', uFrame.el), uSeedW = $('.un-row .well', uSamp.el), UPI = 10;
+  let gMode = null, gQ = [], gS = null, gP = [600, 600], gType = null, uRe = 0, uScene = 'desert', uSeen = false;
+  const eio = x => x < .5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2;
+  const uAt = (i, fx, fy) => () => { const n = UN[i]; return [n.x + n.w * fx, n.y + n.h * fy]; };
+  const uHd = (i, fx) => () => { const n = UN[i]; return [n.x + n.w * fx, n.y + 15 * n.s]; };
+  const uSeedP = () => aPort(UN[8], 'i', 4), uGo = () => { const n = UN[8]; return [n.x + n.w - 30, n.y + 15]; };
+  const TANGLE = () => [
+    { to: uHd(0, .42), d: 800, w: 150 },
+    { down: 0 },
+    { by: () => uVert ? [80, 36] : [60, 58], d: 1100, drag: 0 },
+    { up: 1, w: 250 },
+    { to: uSeedP, d: 950, w: 100 },
+    { down: 'wire' },
+    { by: () => [-150, 84], d: 750, drag: 'wire' },
+    { by: () => [76, -128], d: 650, drag: 'wire' },
+    { to: uSeedP, d: 520, drag: 'wire' },
+    { up: 1, w: 350 },
+    { to: uHd(1, .8), d: 950, w: 100 },
+    { click: () => uToast(true), w: 2600 },
+    { fn: () => uToast(false), to: uHd(0, .42), d: 1000 },
+    { down: 0 },
+    { by: () => [-UN[0].ox, -UN[0].oy], d: 1000, drag: 0 },
+    { up: 1, w: 1100 }
+  ];
+  const CLEAN = () => [
+    { to: uAt(2, .55, .72), d: 1100, w: 150 },
+    { click: uNext, w: 1000 },
+    { to: uGo, d: 950, w: 120 },
+    { click: uRun, w: 4300 }
+  ];
+  function uRing(s) {
+    uring.style.transform = `translate(${f1u(gP[0])}px,${f1u(gP[1])}px)`;
+    uring.animate([{ scale: .2, opacity: .9 }, { scale: s * 1.5, opacity: 0 }], { duration: 520, easing: 'cubic-bezier(.2,.7,.3,1)' });
   }
-  const CARDS = [];
-  for (let i = 0; i < AN; i++) {
-    const el = document.createElement('div'); el.className = 'card';
-    const c = document.createElement('canvas'); c.width = 218; c.height = 372;
-    const pl = document.createElement('span'); pl.className = 'tc';
-    el.append(c, pl); arc.appendChild(el); CARDS.push({ el, ctx: c.getContext('2d'), play: pl, shown: true, fr: -1 });
+  function uToast(on) {
+    if (on) {
+      const n = UN[1];
+      utoast.style.transform = `translate(${f1u(Math.min(n.x + 24, (uVert ? 430 : 1200) - 272))}px,${f1u(n.y + n.ah + 12)}px)`;
+      n.el.animate([{ translate: '0 0' }, { translate: '-5px 0' }, { translate: '5px 0' }, { translate: '-3px 0' }, { translate: '0 0' }], { duration: 380 });
+    }
+    utoast.classList.toggle('is-on', on);
   }
-  let aS = 0, aV = 0, aDrag = null, aU = 1, aW = 0, aTick = 0;
-  const BW = 250, BH = 450;   // fixed card box in frame units; only clip-path and transform change per frame
-  function sizeArc() {
-    aW = arc.getBoundingClientRect().width; aU = clamp(aW / 1440, .6, 1.3); arc.style.height = (410 * aU) + 'px';
-    CARDS.forEach(cd => { cd.el.style.width = (BW * aU).toFixed(1) + 'px'; cd.el.style.height = (BH * aU).toFixed(1) + 'px'; });
+  function uLetGo() { ughost.classList.remove('is-down'); UE[UPI].pull = null; UN.forEach(n => n.el.classList.remove('is-grab')); }
+  function uNext() { uScene = SKEYS[(SKEYS.indexOf(uScene) + 1) % SKEYS.length]; gType = { t0: performance.now(), s: SCENES[uScene].prompt }; }
+  function uVid() {
+    const s = SCENES[uScene], src = `/media/${s.f}.mp4`;
+    if (uvid.getAttribute('src') !== src) { uvid.poster = `/media/${s.f}.jpg`; uvid.src = src; }
+    if (uSeen && !reduce) { const pr = uvid.play(); if (pr) pr.catch(() => {}); }
   }
-  arc.addEventListener('pointerdown', e => {
-    if (e.button > 0) return;
-    aDrag = { x: e.clientX, s: aS, lx: e.clientX, lt: performance.now(), v: 0 }; aV = 0;
-    arc.setPointerCapture(e.pointerId); arc.classList.add('is-grab');
-  });
-  arc.addEventListener('pointermove', e => {
-    if (!aDrag) return;
-    const now = performance.now(), dt = Math.max(1, now - aDrag.lt);
-    aDrag.v = lerp(aDrag.v, (e.clientX - aDrag.lx) / aU / dt * 1000, .5); aDrag.lx = e.clientX; aDrag.lt = now;
-    aS = aDrag.s + (e.clientX - aDrag.x) / aU;
-  });
-  const aEnd = () => { if (!aDrag) return; aV = performance.now() - aDrag.lt < 90 ? clamp(aDrag.v, -5000, 5000) : 0; aDrag = null; arc.classList.remove('is-grab'); };
-  arc.addEventListener('pointerup', aEnd); arc.addEventListener('pointercancel', aEnd);
-  arc.addEventListener('keydown', e => {
-    const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
-    if (!d) return;
-    e.preventDefault(); aV = clamp(aV + d * 1400, -5000, 5000);
-  });
-  const rq = (a, b, c2, r) => { // rounded corner from a through b to c2
-    const d1 = Math.hypot(a[0] - b[0], a[1] - b[1]), d2 = Math.hypot(c2[0] - b[0], c2[1] - b[1]);
-    const p = [b[0] + (a[0] - b[0]) * r / d1, b[1] + (a[1] - b[1]) * r / d1], q = [b[0] + (c2[0] - b[0]) * r / d2, b[1] + (c2[1] - b[1]) * r / d2];
-    return `L${p[0].toFixed(1)} ${p[1].toFixed(1)}Q${b[0].toFixed(1)} ${b[1].toFixed(1)} ${q[0].toFixed(1)} ${q[1].toFixed(1)}`;
+  function uRun() {
+    const s = SCENES[uScene];
+    uRe = performance.now(); gType = null; uTxt.textContent = s.prompt;
+    uImg.src = `/media/${s.f}.jpg`; uFoot.textContent = `1536 × 864 · Z-Image Turbo · seed ${s.seed}`; uSeedW.textContent = s.seed;
+    uFrame.el.classList.remove('is-live'); uSamp.el.classList.add('is-live');
+    UC.forEach((e, i) => e.cm.animate([{ strokeDashoffset: 10 }, { strokeDashoffset: -100 }], { duration: 900, delay: i === 2 ? 1300 : 0, easing: 'cubic-bezier(.4,0,.2,1)' }));
+    setTimeout(() => { uSamp.el.classList.remove('is-live'); if (gMode === 'clean') uFrame.el.classList.add('is-live'); uVid(); }, 2100);
+  }
+  function uStep(now) {
+    gS = gQ.shift();
+    if (!gS) { gQ = (gMode === 'tangle' ? TANGLE : CLEAN)(); gS = gQ.shift(); }
+    gS.t0 = now; gS.from = gP.slice();
+    if (gS.fn) gS.fn();
+    const b = gS.by && gS.by();
+    gS.dest = gS.to ? gS.to() : b ? [gP[0] + b[0], gP[1] + b[1]] : gP.slice();
+    if (typeof gS.drag === 'number') gS.o0 = [UN[gS.drag].ox, UN[gS.drag].oy];
+    if ('down' in gS) { ughost.classList.add('is-down'); if (gS.down === 'wire') UE[UPI].pull = gP.slice(); else UN[gS.down].el.classList.add('is-grab'); uRing(.6); }
+    if (gS.up) uLetGo();
+    if (gS.click) { ughost.classList.add('is-down'); setTimeout(() => ughost.classList.remove('is-down'), 150); uRing(1); gS.click(); }
+    gS.w = gS.w ?? ('down' in gS ? 160 : 0);
+  }
+  function uGhost(now, p, visible) {
+    if (visible !== uSeen) { uSeen = visible; if (!visible) uvid.pause(); else uVid(); }
+    const u = uU(p), mode = !visible || reduce ? null : u < .04 ? 'tangle' : u >= .995 ? 'clean' : null;
+    if (mode !== gMode) {
+      gMode = mode; gQ = []; gS = null; uToast(false); uLetGo();
+      ughost.classList.toggle('is-on', !!mode); uspot.classList.toggle('is-on', !!mode);
+      if (mode) { const n = UN[mode === 'tangle' ? 8 : 11]; gP = [n.x + n.w * .5, n.y + n.h + 70]; }   // walks in from under the graph
+    }
+    if (gType) { const k = Math.min(gType.s.length, Math.round((now - gType.t0) / 7)); uTxt.textContent = gType.s.slice(0, k); if (k >= gType.s.length) gType = null; }
+    if (!mode) {   // scrolled away mid-gesture: the dragged node eases home
+      UN.forEach(n => { if (n.ox || n.oy) { n.ox *= .86; n.oy *= .86; if (Math.abs(n.ox) + Math.abs(n.oy) < .4) n.ox = n.oy = 0; uLast = -1; } });
+      return;
+    }
+    if (!gS) uStep(now);
+    const e = now - gS.t0, d = gS.d || 0, k = d ? eio(clamp(e / d)) : 1;
+    const [x0, y0] = gS.from, [x1, y1] = gS.dest, dx = x1 - x0, dy = y1 - y0, arc = Math.sin(Math.PI * k) * .1;
+    gP = [x0 + dx * k - dy * arc, y0 + dy * k + dx * arc];
+    if (typeof gS.drag === 'number') { const n = UN[gS.drag]; n.ox = gS.o0[0] + gP[0] - x0; n.oy = gS.o0[1] + gP[1] - y0; }
+    else if (gS.drag === 'wire') UE[UPI].pull = gP.slice();
+    if (e >= d + gS.w) uStep(now);
+    const tf = `translate(${f1u(gP[0])}px,${f1u(gP[1])}px)`;
+    ughost.style.transform = tf; uspot.style.transform = tf;
+    uLast = -1;
+  }
+
+  /* ================= cinema stage ================= */
+  // The four LTX 2.3 clips, each opened on the Z-Image still it was made from: the still sits, the motion prompt
+  // runs down the wire, and the same frame starts to move. Clips play through and cut to the next.
+  const MOTION = {
+    desert: 'The astronaut walks steadily away from the camera toward the glowing portal, footsteps pressing into the sand, dust drifting in the wind, the portal light gently pulsing, slow cinematic dolly forward, smooth natural motion',
+    silk: 'The dancer lands softly and spins, the long orange silk billows and flows through the beam of light in slow motion, dust particles float in the air, slow orbiting camera, elegant continuous motion',
+    whale: 'The giant whale glides slowly forward through the clouds, its tail and fins moving gracefully, clouds drifting, birds flying, sunlight rays shifting, slow aerial camera move, majestic',
+    rain: 'Rain falls in slow motion, water droplets run down her face, she slowly blinks and turns her eyes to the camera, neon lights shimmer in the background, very slow push in, subtle natural motion'
   };
-  function stepArc(dt, now) {
-    const s = dt / 1000;
-    if (!aDrag) { aS += ((reduce ? 0 : -50) + aV) * s; aV *= Math.pow(.05, s); if (Math.abs(aV) < 1) aV = 0; }
-    const total = AN * PITCH, half = aW / 2 / aU, cyU = 205, r = 15 * aU;
-    const drawNow = (aTick++ % 2) === 0;
-    CARDS.forEach((cd, i) => {
-      const tt = ((i * PITCH + aS) % total + total) % total - total / 2;
-      const x = tt * (1 + .083 * (tt / RAD) ** 2), d = Math.abs(x) / RAD, w = 170 + 48 * d * d;
-      const show = Math.abs(x) - w / 2 < half + 4;
-      if (show !== cd.shown) { cd.el.style.display = show ? '' : 'none'; cd.shown = show; }
-      if (!show) return;
-      const hL = 280 + 92 * Math.min(1.25, Math.abs(x - w / 2) / RAD) ** 2.6, hR = 280 + 92 * Math.min(1.25, Math.abs(x + w / 2) / RAD) ** 2.6;
-      const x0 = (BW - w) / 2 * aU, x1 = (BW + w) / 2 * aU;
-      const TL = [x0, (BH - hL) / 2 * aU], TR = [x1, (BH - hR) / 2 * aU], BR = [x1, (BH + hR) / 2 * aU], BL = [x0, (BH + hL) / 2 * aU];
-      cd.el.style.transform = `translate3d(${(aW / 2 + (x - BW / 2) * aU).toFixed(1)}px,${((cyU - 12 * d * d - BH / 2) * aU).toFixed(1)}px,0)`;
-      const m = [(TL[0] + TR[0]) / 2, (TL[1] + TR[1]) / 2];
-      cd.el.style.clipPath = `path("M${m[0].toFixed(1)} ${m[1].toFixed(1)}${rq(TL, TR, BR, r)}${rq(TR, BR, BL, r)}${rq(BR, BL, TL, r)}${rq(BL, TL, TR, r)}Z")`;
-      cd.play.style.transform = `translate3d(${(x0 + 12 * aU).toFixed(1)}px,${(BL[1] - 12 * aU - 22).toFixed(1)}px,0)`;
-      if (drawNow || !cd.drawn) {
-        cd.drawn = true;
-        const c = CLIPS[(i + SKEYS.indexOf(P.subject)) % CLIPS.length], live = c.v.readyState >= 2;
-        if (!c.s.im) still(SKEYS.find(k => SCENES[k] === c.s));
-        const src = live ? c.v : c.s.im;
-        const vw = live ? c.v.videoWidth : c.s.im.naturalWidth, vh = live ? c.v.videoHeight : c.s.im.naturalHeight;
-        if (vw && vh) {
-          const sw = vh * 218 / 372, cx = [.5, .28, .72][Math.floor(i / CLIPS.length) % 3];
-          cd.ctx.drawImage(src, clamp(cx * vw - sw / 2, 0, vw - sw), 0, sw, vh, 0, 0, 218, 372);
-        }
-        const fr = live ? Math.floor(c.v.currentTime * 24) : 0;
-        if (fr !== cd.fr) { cd.fr = fr; cd.play.textContent = 'F ' + String(fr).padStart(4, '0'); }
+  const cine = $('#cine'), cAmb = $('.cine-amb', cine), cStill = $('.cine-still', cine), cVid = $('.cine-vid', cine), cTc = $('.cine-tc', cine), cPrompt = $('.cine-prompt', cine), cPlay = $('.cine-play', cine);
+  const cReel = $$('.cine-reel button', cine), cBars = cReel.map(b => $('i', b));
+  let cI = 0, cPhase = 'idle', cT0 = 0, cSeen = false, cFr = -1, cTyped = -1;
+  cVid.addEventListener('ended', () => cineGo((cI + 1) % SKEYS.length));
+  cVid.addEventListener('playing', () => { cine.classList.add('is-live'); cPhase = 'play'; });
+  function cineGo(i, now = performance.now()) {
+    cI = i; const k = SKEYS[i];
+    cReel.forEach((b, n) => { b.setAttribute('aria-pressed', n === i); cBars[n].style.transform = 'scaleX(' + (n < i ? 1 : 0) + ')'; });
+    cine.classList.remove('is-live', 'is-run', 'is-cut'); void cStill.offsetWidth;
+    cStill.src = SCENES[k].img; cAmb.src = SCENES[k].img; cine.classList.add('is-cut');
+    cVid.pause(); cVid.preload = 'auto'; cVid.src = SCENES[k].vid;
+    cPrompt.textContent = ''; cTyped = -1; cFr = -1; cTc.textContent = 'F 0000';
+    cPhase = reduce ? 'wait' : 'still'; cT0 = now;
+    cPlay.hidden = !reduce;
+  }
+  function cinePlay() { const p = cVid.play(); if (p) p.catch(() => { cPhase = 'wait'; cPlay.hidden = false; }); }
+  cReel.forEach((b, n) => b.addEventListener('click', () => cineGo(n)));
+  cPlay.addEventListener('click', () => { cPlay.hidden = true; cPhase = 'run'; cT0 = performance.now() - 1e4; });
+  function stepCine(now, visible) {
+    if (visible !== cSeen) {
+      cSeen = visible;
+      if (!visible) cVid.pause();
+      else if (cPhase === 'idle') cineGo(0, now);
+      else if (cPhase === 'play' && cVid.paused && !cVid.ended) cinePlay();
+    }
+    if (!visible) return;
+    const tt = now - cT0, m = MOTION[SKEYS[cI]];
+    if (cPhase === 'still' && tt > 900) { cPhase = 'run'; cT0 = now; cine.classList.add('is-run'); }
+    else if (cPhase === 'run') {
+      const n = Math.min(m.length, Math.floor(tt / 1500 * m.length));
+      if (n !== cTyped) { cTyped = n; cPrompt.textContent = m.slice(0, n); }
+      if (tt > 1700) { cPhase = 'start'; cPrompt.textContent = m; cine.classList.add('is-run'); cinePlay(); }
+    }
+    if (cPhase === 'play') {
+      const d = cVid.duration || 4.84, ct = cVid.currentTime, fr = Math.floor(ct * 25);
+      if (fr !== cFr) { cFr = fr; cTc.textContent = 'F ' + String(fr).padStart(4, '0'); cBars[cI].style.transform = 'scaleX(' + (ct / d).toFixed(4) + ')'; }
+    }
+  }
+
+  /* ================= made in FramesUI: the wall ================= */
+  // Real outputs from the FramesUI engine, read from the PNGs' own workflow metadata (prompt, model, steps, size).
+  // ref: the pictures the model was given. The people are FramesUI renders too: the portrait is the app's
+  // "Portrait photo" style card (Z-Image, seed 2004) and the chef is the woman from the rain scene.
+  const MADE = [
+    [
+      { f: 'neon', w: 1152, h: 896, k: 't2i', m: 'Krea 2 Turbo · 8', p: 'a lone figure in a long coat on a wet neon street at night, cinematic still, dramatic lighting, shallow depth of field, film grain' },
+      { v: 'desert' },
+      { f: 'pescador', w: 1216, h: 832, k: 'ref', m: 'FLUX.2 Klein 4B · 4', ref: ['retrato', 'ilustracao'], p: 'Image 1 shows a person. Show this exact same person, with the same face, age, skin texture, hair, facial hair and eyes. The person fishing on a small boat on a lake. Render it in the same style as image 2.' },
+      { f: 'gato', w: 1344, h: 768, k: 't2i', m: 'Krea 2 Turbo · 8', p: 'an orange cat sleeping on a window with rain, soft afternoon light' },
+      { f: 'astronauta', w: 832, h: 1216, k: 'ref', m: 'FLUX.2 Klein 4B · 4', ref: ['retrato'], p: 'A portrait of this person as an astronaut inside a spaceship, soft window light. Keep the identity of the person from image 1.' },
+      { v: 'whale' },
+      { f: 'raposa-rua', w: 1216, h: 832, k: 'style', m: 'FLUX.2 Klein 4B · 4', ref: ['cinematico'], p: 'A fox crossing a quiet road. Render it in the same style as image 1: the same color palette, lighting, time of day, weather, mood and technique.' },
+      { f: 'cabana', w: 1344, h: 768, k: 't2i', m: 'Juggernaut XL · 25', p: 'a small wooden cabin by a mountain lake at dawn, mist, landscape photo' },
+      { f: 'relogio', w: 1024, h: 1024, k: 'ref', m: 'FLUX.2 Klein 4B · 4', ref: ['produto'], p: 'The product on a marble table in a bright kitchen, advertising photo. The product is exactly the product from image 1, with the same shape, colors and label.' }
+    ],
+    [
+      { f: 'retrato', w: 896, h: 1152, k: 't2i', m: 'Z-Image Turbo · 8', p: 'close-up portrait of an elderly fisherman with a weathered face and a grey beard, wool cap, soft side window light, 85mm portrait photography, detailed skin texture, dark background' },
+      { f: 'paris', w: 1216, h: 832, k: 'ref', m: 'FLUX.2 Klein 4B · 4', ref: ['retrato'], p: 'The person sitting in a cafe in Paris, reading a newspaper, morning light, photo. Keep the identity of the person from image 1.' },
+      { v: 'silk' },
+      { f: 'farol', w: 1344, h: 768, k: 't2i', m: 'Z-Image Turbo · 8', p: 'a lighthouse on a cliff at sunset, crashing waves, cinematic photo' },
+      { f: 'chef', w: 832, h: 1216, k: 'ref', m: 'FLUX.2 Klein 4B · 4', ref: ['chuva'], p: 'Image 1 shows a person. Show this exact same person, with the same face, age, skin texture, hair and eyes. The woman as a chef in a busy restaurant kitchen, photo.' },
+      { f: 'farol-ilustra', w: 1216, h: 832, k: 'style', m: 'FLUX.2 Klein 4B · 4', ref: ['ilustracao'], p: 'A lighthouse on a cliff above the sea. Render it in the same style as image 1.' },
+      { v: 'rain' },
+      { f: 'raposa-neve', w: 1344, h: 768, k: 't2i', m: 'Z-Image Turbo · 8', p: 'a red fox sitting in fresh snow, soft morning light, wildlife photo' },
+      { f: 'cafe', w: 1344, h: 768, k: 't2i', m: 'Krea 2 Turbo · 8', p: 'a cup of coffee on a wooden table, steam rising, product photo' }
+    ]
+  ];
+  const madeSec = $('#made'), madeRows = $('#madeRows'), madeBtn = $('.made-pause', madeSec);
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const ROWS = MADE.map((items, r) => {
+    const row = document.createElement('div'); row.className = 'made-row'; madeRows.appendChild(row);
+    const tiles = items.map((it, i) => {
+      const fig = document.createElement('figure'); fig.className = 'tile'; fig.tabIndex = 0;
+      fig.style.setProperty('--d', (-((i * 3.7 + r * 5) % 16)).toFixed(1) + 's');
+      let media, ar, cap;
+      if (it.v) {
+        const s = SCENES[it.v]; ar = 1280 / 704;
+        media = '<video muted loop playsinline preload="none" poster="' + s.img + '" data-src="' + s.vid + '"></video>';
+        cap = { k: 'i2v', m: 'Z-Image Turbo → LTX 2.3 · 5 s', p: MOTION[it.v], dim: '1280 × 704' };
+      } else {
+        ar = it.w / it.h;
+        media = '<img src="/media/made/' + it.f + '.webp" alt="" loading="lazy" decoding="async" width="' + Math.round(560 * ar) + '" height="560">';
+        cap = { k: it.k, m: it.m, p: it.p, ref: it.ref, dim: it.w + ' × ' + it.h };
       }
+      const refs = cap.ref ? '<span class="tile-refs">' + cap.ref.map(n => '<img src="/media/made/ref/' + n + '.webp" alt="" width="96" height="120" loading="lazy">').join('') + '</span>' : '';
+      const steps = /· \d+$/.test(cap.m) ? ' <span data-k="w_steps"></span>' : '';
+      fig.innerHTML = '<div class="tile-media">' + media + '</div><figcaption><span class="tile-k" data-k="mk_' + cap.k + '"></span><p>' + esc(cap.p) + '</p><span class="tile-m mono">' + refs + '<span>' + esc(cap.m) + steps + ' · ' + cap.dim + '</span></span></figcaption>';
+      return { fig, ar, x: 0, w: 0, shown: true, vid: $('video', fig) };
+    });
+    tiles.forEach(T => row.appendChild(T.fig));
+    return { row, tiles, s: 0, v: r ? 24 : -24, k: 1, hover: false, total: 0 };
+  });
+  const madeText = () => $$('[data-k]', madeRows).forEach(e => { e.textContent = t(e.dataset.k); });
+  let madeOn = false, madePaused = reduce;
+  function sizeMade() {
+    const h = Math.round(clamp(innerWidth * .19, 190, 300)), gap = 12;
+    ROWS.forEach(R => {
+      R.row.style.height = h + 'px'; let x = 0;
+      R.tiles.forEach(T => { T.w = Math.round(h * T.ar); T.fig.style.width = T.w + 'px'; T.x = x; x += T.w + gap; });
+      R.total = x; R.lead = Math.round(h * 1.9) + gap;
+    });
+  }
+  if (reduce) { madeRows.classList.add('is-static'); madeBtn.setAttribute('aria-pressed', 'true'); $('span', madeBtn).dataset.i18n = 'w_play'; }
+  ROWS.forEach(R => {
+    R.row.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') R.hover = true; });
+    R.row.addEventListener('pointerleave', () => { R.hover = false; });
+    R.row.addEventListener('focusin', () => { R.hover = true; });
+    R.row.addEventListener('focusout', () => { R.hover = false; });
+    R.tiles.forEach(T => T.fig.addEventListener('click', e => {
+      if (e.pointerType === 'mouse') return;
+      const o = !T.fig.classList.contains('is-open');
+      $$('.tile.is-open', madeRows).forEach(x => x.classList.remove('is-open'));
+      T.fig.classList.toggle('is-open', o); ROWS.forEach(Q => { Q.hover = false; }); R.hover = o;
+    }));
+  });
+  function madeVids(on) {
+    madeOn = on;
+    ROWS.forEach(R => R.tiles.forEach(T => {
+      if (!T.vid) return;
+      if (on && !madePaused) { if (!T.vid.getAttribute('src')) T.vid.src = T.vid.dataset.src; const p = T.vid.play(); if (p) p.catch(() => {}); }
+      else T.vid.pause();
+    }));
+  }
+  madeBtn.addEventListener('click', () => {
+    madePaused = !madePaused; madeBtn.setAttribute('aria-pressed', madePaused);
+    const sp = $('span', madeBtn); sp.dataset.i18n = madePaused ? 'w_play' : 'w_pause'; sp.textContent = t(sp.dataset.i18n);
+    madeVids(madeOn);
+  });
+  function stepMade(dt, visible) {
+    if (visible !== madeOn) madeVids(visible);
+    if (!visible || reduce) return;
+    const vw = innerWidth, s = dt / 1000, boost = 1 + Math.min(4, Math.abs(vel) * .12);
+    ROWS.forEach(R => {
+      R.k = lerp(R.k, R.hover || madePaused ? 0 : 1, 1 - Math.pow(.004, s));
+      R.s += R.v * boost * R.k * s;
+      R.tiles.forEach(T => {
+        const x = ((T.x + R.s) % R.total + R.total) % R.total - R.lead;
+        const show = x < vw + 20 && x + T.w > -20;
+        if (show !== T.shown) { T.fig.style.visibility = show ? '' : 'hidden'; T.shown = show; }
+        if (show) T.fig.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)';
+      });
     });
   }
 
@@ -1035,10 +1242,10 @@
   const nav = $('#nav'), M = {}, spyLinks = $$('.nav-links a[href^="#"]').map(a => ({ a, el: document.getElementById(a.getAttribute('href').slice(1)) }));
   function measure() {
     const y = scrollY, r = el => { const b = el.getBoundingClientRect(); return { top: b.top + y, h: b.height }; };
-    M.stage = r(stage); M.u = r(U); M.arc = r(arc); M.st = r(statement); M.app = r(appSec); M.loc = r(localSec);
+    M.stage = r(stage); M.u = r(U); M.cine = r(cine); M.made = r(madeSec); M.st = r(statement); M.app = r(appSec); M.loc = r(localSec);
     M.spy = spyLinks.map(s => ({ a: s.a, m: r(s.el) }));
   }
-  let lastY = scrollY, vel = 0, lastNow = performance.now(), acc = 0, stuck = false, stIdx = -1, spyA = null;
+  let heroV = true, lastY = scrollY, vel = 0, lastNow = performance.now(), acc = 0, stuck = false, stIdx = -1, spyA = null;
   function frame(now) {
     requestAnimationFrame(frame);
     const dt = Math.min(50, now - lastNow); lastNow = now;
@@ -1050,8 +1257,11 @@
     const probe = y + vh * .4, cur = (M.spy.find(s => probe >= s.m.top && probe < s.m.top + s.m.h) || {}).a || null;
     if (cur !== spyA) { if (spyA) spyA.removeAttribute('aria-current'); if (cur) cur.setAttribute('aria-current', 'location'); spyA = cur; }
 
-    if (vis(M.stage)) {
+    const hv = vis(M.stage);
+    if (hv !== heroV) { heroV = hv; [bgV, outVid].forEach(v => { if (!hv) v.pause(); else if (v.getAttribute('src') && shot.classList.contains('is-vid')) { const p = v.play(); if (p) p.catch(() => {}); } }); }
+    if (hv) {
       stepNodes(steps); stepRun(now);
+      if (shot.classList.contains('is-vid')) { const fr = Math.floor(outVid.currentTime * 25); if (fr !== shotFr) { shotFr = fr; shotTc.textContent = 'F ' + String(fr).padStart(4, '0'); } }
       if (wiresDirty || wiresLive) { drawWires(steps); wiresDirty = false; }
       if (stepGrid(steps, now) || gridDirty) { drawGrid(); gridDirty = false; }
       ambStep();
@@ -1064,14 +1274,15 @@
       track.style.transform = `translate3d(${mqX.toFixed(1)}px,0,0) skewX(${clamp(vel * -.25, -10, 10).toFixed(2)}deg)`;
     }
 
-    if (vis(M.u)) uRender(clamp((y - M.u.top) / Math.max(1, M.u.h - vh)));
+    if (vis(M.u)) { const up = clamp((y - M.u.top) / Math.max(1, M.u.h - vh)); uRender(up); uGhost(now, up, true); } else uGhost(now, 0, false);
     if (!appLoaded && M.app.top < y + vh * 2.5) { appLoaded = true; appSrc(); }
     const appV = vis(M.app);
     if (appV !== appSeen) { appSeen = appV; appPlay(); }
     if (appV) stepApp(y, vh, dt);
     stepLocal(y, vh, vis(M.loc));
-    clips(vis(M.arc));
-    if (vis(M.arc)) stepArc(dt, now);
+    stepCine(now, vis(M.cine));
+    stepMade(dt, vis(M.made));
+    if (!reduce && vis(M.cine)) cine.style.setProperty('--in', clamp((y + vh - M.cine.top) / (vh * .85)).toFixed(3));
     if (!reduce && words.length && vis(M.st)) {
       const idx = Math.floor(clamp((y + vh * .85 - M.st.top) / (vh * .5)) * (words.length + 1));
       if (idx !== stIdx) { stIdx = idx; words.forEach((w, i) => w.classList.toggle('on', i < idx)); }
@@ -1079,20 +1290,18 @@
   }
 
   /* ================= boot ================= */
-  function relayout() { fitHero(); sizeGrid(); sizeArc(); uLayout(); uText(); drawClose(); measure(); mqW = 0; wiresDirty = true; }
+  function relayout() { fitHero(); sizeGrid(); sizeMade(); uLayout(); uText(); drawClose(); measure(); mqW = 0; wiresDirty = true; }
   const noteText = () => { $('span', noteHero).textContent = t(desk.matches ? noteKey : 'note_tap'); };
   desk.addEventListener('change', noteText);
-  langHooks.push(() => { noteText(); typePrompt(true); applyMode(); fitHero(); sizeGrid(); if (updateGraph() && !run) statusEl.textContent = t('st_done'); wiresDirty = true; mqW = 0; stIdx = -1; requestAnimationFrame(() => { drawClose(); measure(); }); });
+  langHooks.push(() => { madeText(); noteText(); typePrompt(true); applyMode(); fitHero(); sizeGrid(); if (updateGraph() && !run) statusEl.textContent = t('st_done'); wiresDirty = true; mqW = 0; stIdx = -1; requestAnimationFrame(() => { drawClose(); measure(); }); });
   uLayout();
   setLang(lang);
-  fitHero(); sizeGrid(); sizeArc(); drawClose(); measure();
-  ambScene(P.subject);   // the desert render is already in the Save node at load
+  madeText(); fitHero(); sizeGrid(); sizeMade(); drawClose(); measure();
   if (window.ResizeObserver) new ResizeObserver(measure).observe(document.body);
-  // notes draw themselves; the carousel rises in when reached
+  // notes draw themselves
   setTimeout(() => noteHero.classList.add('drawn'), reduce ? 0 : 1500);
-  if (!reduce) arc.classList.add('pre');
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('drawn'); e.target.classList.remove('pre'); io.unobserve(e.target); } }), { threshold: .25 });
-  $$('[data-draw]').forEach(n => io.observe(n)); io.observe(arc);
+  $$('[data-draw]').forEach(n => io.observe(n));
   let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(relayout, 120); });
   desk.addEventListener('change', relayout);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitHero(); sizeGrid(); wiresDirty = true; mqW = 0; drawClose(); measure(); });

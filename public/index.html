@@ -76,6 +76,7 @@
 
 <section class="hero" id="top">
   <div class="stage" id="stage">
+    <div class="bgv" id="bgv" aria-hidden="true"><img class="is-on" src="/media/deserto.jpg" alt="" width="1280" height="704" decoding="async"><img alt="" width="1280" height="704" decoding="async"><video muted loop playsinline preload="none"></video></div>
     <canvas class="grid" id="grid" aria-hidden="true"></canvas>
     <span class="amb" id="amb" aria-hidden="true"><i></i><i></i></span>
     <div class="vignette" aria-hidden="true"></div>
@@ -100,10 +101,10 @@
       <div class="node-io"><ul></ul><ul><li class="io out">conditioning<i class="port out t-cond" data-type="CONDITIONING" data-port="prompt.out"></i></li></ul></div>
       <div class="node-body">
         <div class="seg" role="group" aria-label="Subject" data-i18n-aria="a_subject">
-          <button type="button" data-subject="desert" aria-pressed="true" data-i18n="s_desert">Desert</button>
-          <button type="button" data-subject="silk" aria-pressed="false" data-i18n="s_silk">Silk</button>
-          <button type="button" data-subject="whale" aria-pressed="false" data-i18n="s_whale">Whale</button>
-          <button type="button" data-subject="rain" aria-pressed="false" data-i18n="s_rain">Rain</button>
+          <button type="button" data-subject="desert" aria-pressed="true"><img src="/media/deserto.jpg" alt="" width="1280" height="704" decoding="async"><span data-i18n="s_desert">Desert</span></button>
+          <button type="button" data-subject="silk" aria-pressed="false"><img src="/media/seda.jpg" alt="" width="1280" height="704" decoding="async"><span data-i18n="s_silk">Silk</span></button>
+          <button type="button" data-subject="whale" aria-pressed="false"><img src="/media/baleia.jpg" alt="" width="1280" height="704" decoding="async"><span data-i18n="s_whale">Whale</span></button>
+          <button type="button" data-subject="rain" aria-pressed="false"><img src="/media/chuva.jpg" alt="" width="1280" height="704" decoding="async"><span data-i18n="s_rain">Rain</span></button>
         </div>
         <p class="well prompt-text" id="promptText" role="button" tabindex="0" aria-label="Next scene" data-i18n-aria="a_next"></p>
       </div>
@@ -157,6 +158,7 @@
         <img id="outImg" src="/media/deserto.jpg" alt="Astronaut in the desert, made in FramesUI" width="1280" height="704" decoding="async">
         <video id="outVid" muted loop playsinline preload="none" aria-hidden="true"></video>
         <i class="scan" aria-hidden="true"></i>
+        <span class="shot-tc mono" id="shotTc" aria-hidden="true">F 0000</span>
       </div></div>
       <footer class="node-foot" id="meta">1536 × 864</footer>
     </article>
@@ -176,6 +178,7 @@
 
 <section class="untangle" id="how">
   <div class="untangle-pin">
+    <div class="u-bg" aria-hidden="true"><video class="u-vid" muted loop playsinline preload="none" poster="/media/deserto.jpg"></video></div>
     <div class="u-head">
       <div class="u-state u-a">
         <h2 data-i18n="u_a_h">You know this graph.</h2>
@@ -189,8 +192,12 @@
     </div>
     <div class="u-fit" id="ufit">
       <div class="u-cv" id="ucv" role="img" aria-label="A tangled twelve-node graph untangles into four nodes as you scroll" data-i18n-aria="a_untangle">
+        <i class="u-spot" id="uspot" aria-hidden="true"></i>
         <svg class="u-wires" id="uwires" aria-hidden="true"></svg>
         <div id="unodes" aria-hidden="true"></div>
+        <div class="u-toast" id="utoast" aria-hidden="true"><b data-k="u_t_h"></b><span data-k="u_t_p"></span></div>
+        <i class="u-ring" id="uring" aria-hidden="true"></i>
+        <svg class="u-ghost" id="ughost" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14.5 8.6-6.4 1.5-3.4 6.4z" fill="#fff" stroke="#0a0a0c" stroke-width="1.6" stroke-linejoin="round"/></svg>
       </div>
     </div>
   </div>
@@ -229,10 +236,38 @@
     <h2 data-i18n="v_h">One frame is an image. The next one is video.</h2>
     <p data-i18n="v_p">Text to video and image to video sit next to your images, with Wan 2.2 or, with sound, LTX 2.3. Every frame here is real: pictures made with Z-Image and set in motion with LTX 2.3, all inside FramesUI.</p>
   </div>
-  <div class="arc-wrap">
-    <p class="note note-arc" data-draw><span data-i18n="note_arc">grab it and fling</span><svg viewBox="0 0 68 92" aria-hidden="true"><path pathLength="1" d="M40 4C58 22 54 48 30 60 22 64 16 74 14 86"/><path pathLength="1" d="M4 72l10 15 12-12"/></svg></p>
-    <div class="arc" id="arc" role="group" tabindex="0" aria-label="A curved row of videos made in FramesUI. Drag it, or use the arrow keys." data-i18n-aria="a_arc"></div>
+  <figure class="cine" id="cine">
+    <img class="cine-amb" src="/media/deserto.jpg" alt="" aria-hidden="true" width="1280" height="704" decoding="async">
+    <div class="cine-screen">
+      <img class="cine-still" src="/media/deserto.jpg" alt="" width="1280" height="704" decoding="async">
+      <video class="cine-vid" muted playsinline preload="none" width="1280" height="704" aria-hidden="true"></video>
+      <div class="cine-hud mono" aria-hidden="true"><span class="cine-tc">F 0000</span><span>1280 × 704 · 25 fps</span></div>
+      <button class="cine-play" type="button" hidden data-i18n-aria="a_play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
+      <figcaption class="cine-cap">
+        <div class="cine-pipe" aria-hidden="true">
+          <span class="cine-chip" data-k="img"><i></i><b data-i18n="ci_img">Image</b><span class="mono">Z-Image Turbo · 8 <span data-i18n="w_steps">steps</span></span></span>
+          <span class="cine-wire"><i></i></span>
+          <span class="cine-chip" data-k="mot"><i></i><b data-i18n="ci_mot">Motion</b><span class="mono">LTX 2.3 · 5 s</span></span>
+        </div>
+        <p class="cine-prompt" aria-live="off"></p>
+      </figcaption>
+    </div>
+    <div class="cine-reel" role="group" data-i18n-aria="a_reel" aria-label="Videos made in FramesUI">
+      <button type="button" data-ci="0"><img src="/media/deserto.jpg" alt="" width="1280" height="704" loading="lazy" decoding="async"><span data-i18n="s_desert">Desert</span><i></i></button>
+      <button type="button" data-ci="1"><img src="/media/seda.jpg" alt="" width="1280" height="704" loading="lazy" decoding="async"><span data-i18n="s_silk">Silk</span><i></i></button>
+      <button type="button" data-ci="2"><img src="/media/baleia.jpg" alt="" width="1280" height="704" loading="lazy" decoding="async"><span data-i18n="s_whale">Whale</span><i></i></button>
+      <button type="button" data-ci="3"><img src="/media/chuva.jpg" alt="" width="1280" height="704" loading="lazy" decoding="async"><span data-i18n="s_rain">Rain</span><i></i></button>
+    </div>
+  </figure>
+</section>
+
+<section class="made" id="made" aria-labelledby="madeH">
+  <div class="wrap made-head">
+    <h2 id="madeH" data-i18n="made_h">Everything here came out of FramesUI.</h2>
+    <p data-i18n="made_p">Text to image, a face or a product carried into new scenes, a look borrowed from another picture, and image to video. Point at a frame to read the prompt that made it.</p>
+    <button class="made-pause" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="ic-play" d="M8 5.5v13l10.5-6.5z"/></svg><span data-i18n="w_pause">Pause</span></button>
   </div>
+  <div class="made-rows" id="madeRows"></div>
 </section>
 
 <section class="local" id="local">
