@@ -8,10 +8,11 @@ Category-standard dark tool site, chosen by the owner. The page proves "simpler"
 - Name: FramesUI, "UI" in weight 380 and muted. Mark: the orange F (`#ff6200`) whose middle arm is a loose frame (`brand/frames-mark.svg`). Favicon from `brand/frames-icon-small.svg`.
 
 ## Color
-- Near-black ground `#08080a`. The hero floor follows buzzy.now (owner, 2026-12-15): a lifted field `#0e0e11` masked by `radial-gradient(82% 78% at 50% 48%)`, a 13 px grid of 2 px white dots at 25% that part around the pointer on springs (and ripple out when a render lands), and a vignette `radial-gradient(60% 55% at 50% 46%)` darkening to 66% at the edges.
+- Near-black ground `#0a0a0c`, the app's own `--bg`, on the landing page and the docs alike. The hero floor follows buzzy.now (owner, 2026-12-15): a lifted field `#0e0e11` masked by `radial-gradient(82% 78% at 50% 48%)`, a 13 px grid of 2 px white dots at 25% that part around the pointer on springs (and ripple out when a render lands), and a vignette `radial-gradient(60% 55% at 50% 46%)` darkening to 66% at the edges.
 - Media: the hero and the carousel show only real FramesUI output (four scenes from the app's `assets/vitrine`, Z-Image stills and LTX 2.3 clips, in `media/`). Never put synthetic art where a render is expected.
 - Text `#f4f4f6`, muted `#a6a6ae`, faint `#86868f`. Lines are white at 7%.
-- One accent, orange `#ff6a1a`: focus, progress, filled share of a slider, the output-node dot, wires of the close section and the handwritten notes. It never fills a button.
+- One accent, orange `#ff6a1a`: focus, progress, filled share of a slider, the output-node dot, wires of the close section and the handwritten notes. **Download is the one orange fill** (owner, 2026-12-15, to own a brand colour the way comfy.org owns its yellow): `linear-gradient(180deg, #ff7d33, #ff6a1a)` with ink `#140700` (about 7:1), a 30% top light and an orange-tinted drop shadow, in the bar, the hero and the close, on the site and the docs. Every other button stays graphite or white.
+- Secondary text is the app's `#a6a6ae` and faint `#86868f` on both the landing page and the docs.
 - Wire colours by data type, as the app's Workflow editor draws them: model `#f2a65a`, conditioning `#e8b99a`, latent `#e48fc6`, image `#62b8f0`. Error `#ff7b72`.
 
 ## Materials (from the app)
