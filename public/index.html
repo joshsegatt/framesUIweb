@@ -46,6 +46,7 @@
     <button class="nav-tr" id="pmBtn" type="button" aria-expanded="false" aria-controls="mega"><span data-i18n="nav_product">Product</span><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></button>
     <a href="#how" data-i18n="nav_how">How it works</a>
     <a href="#app" data-i18n="nav_app">The app</a>
+    <a href="#cue" data-i18n="nav_cue">Cue</a>
     <a href="#video" data-i18n="nav_video">Video</a>
     <a href="/guide/" data-i18n="nav_docs">Docs</a>
   </nav>
@@ -208,11 +209,11 @@
     <div class="app-copy">
       <h2 data-i18n="ap_h">A simple screen in front. The graph one click behind.</h2>
       <ol class="app-steps">
-        <li class="is-on"><button type="button" data-step="0" aria-current="step"><span class="app-n mono">01</span><b data-i18n="ap1_h">Write it. Press Generate.</b><span class="app-d" data-i18n="ap1_p">In the recording: Z-Image Turbo, 8 steps, a 1344 × 768 image in 7 seconds.</span></button></li>
+        <li class="is-on"><button type="button" data-step="0" aria-current="step"><span class="app-n mono">01</span><b data-i18n="ap1_h">Write it. Press Generate.</b><span class="app-d" data-i18n="ap1_p">In the recording: Z-Image Turbo, 8 steps, a 1344 × 768 image in 3 seconds.</span></button></li>
         <li><button type="button" data-step="1"><span class="app-n mono">02</span><b data-i18n="ap2_h">Video on the same screen.</b><span class="app-d" data-i18n="ap2_p">Open a ready-made workflow such as LTX 2.3 image to video and you get only its fields: image, format, duration, seed.</span></button></li>
         <li><button type="button" data-step="2"><span class="app-n mono">03</span><b data-i18n="ap3_h">The nodes, when you want them.</b><span class="app-d" data-i18n="ap3_p">The Workflow tab is the full node editor. Drop a ComfyUI workflow in API format and it opens as it is.</span></button></li>
       </ol>
-      <p class="app-src mono" data-i18n="ap_src">Real screens from FramesUI 0.6, on a Radeon RX 9070 with 16 GB.</p>
+      <p class="app-src mono" data-i18n="ap_src">Real screens from FramesUI 0.9, on a GeForce RTX 5070 Ti and a Radeon RX 9070, both with 16 GB.</p>
     </div>
     <figure class="app-win" id="appWin">
       <span class="app-amb" aria-hidden="true"><i style="background-image:url(/media/app/amb-0.png)" class="is-on"></i><i style="background-image:url(/media/app/amb-1.png)"></i><i style="background-image:url(/media/app/amb-2.png)"></i></span>
@@ -228,6 +229,55 @@
         <span class="app-ring" aria-hidden="true"></span>
       </div></div>
     </figure>
+  </div>
+</section>
+
+<section class="cue" id="cue" aria-labelledby="cueH">
+  <div class="cue-in">
+    <header class="cue-head">
+      <div class="cue-title">
+        <p class="cue-k mono" data-i18n="cu_k">New in 0.9 · the agent</p>
+        <h2 id="cueH" data-i18n="cu_h">Meet Cue. Say it your way.</h2>
+      </div>
+      <div class="cue-intro">
+        <p data-i18n="cu_p">Cue reads what you ask, looks at your image and writes a plan. Nothing runs until you say so, and every step is checked when it is done. All of it on your graphics card.</p>
+        <p class="cue-facts"><span data-i18n="cu1_h">Plans first</span><span data-i18n="cu2_h">Sees your image</span><span data-i18n="cu3_h">Typos welcome</span><a href="/guide/agent" data-i18n="cu_more">How Cue works</a></p>
+      </div>
+    </header>
+    <div class="cue-card" id="cueCard">
+      <div class="cue-side">
+        <button class="cue-pet" id="cuePet" type="button" data-i18n-aria="a_cue" aria-label="Cue, the FramesUI agent. Click to say hello.">
+          <span class="cue-hop"><span class="cue-tilt">
+            <img class="is-on" data-m="idle" src="/media/cue/idle.webp" alt="" width="440" height="497" decoding="async">
+            <img data-m="listening" alt="" width="440" height="497" decoding="async">
+            <img data-m="thinking" alt="" width="440" height="497" decoding="async">
+            <img data-m="working" alt="" width="440" height="497" decoding="async">
+            <img data-m="happy" alt="" width="440" height="497" decoding="async">
+          </span></span>
+          <i class="cue-shadow" aria-hidden="true"></i>
+        </button>
+        <span class="cue-state mono" id="cueState" aria-hidden="true"></span>
+      </div>
+      <div class="cue-main" aria-live="off">
+        <div class="cq-ask" id="cqAsk">
+          <img class="cq-ctx" id="cqCtx" alt="" width="768" height="768" hidden>
+          <p class="cq-field" id="cqField"></p>
+          <span class="cq-send" id="cqSend" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 13V3.5M3.8 7.6 8 3.4l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><i></i></span>
+        </div>
+        <p class="cq-note" id="cqNote"></p>
+        <p class="cq-say" id="cqSay"></p>
+        <div class="cq-flow" id="cqFlow"></div>
+        <div class="cq-end" id="cqEnd">
+          <p class="cq-done" id="cqDone"></p>
+          <div class="cq-next" id="cqNext"></div>
+          <button type="button" class="cq-go" id="cqGo" tabindex="-1" aria-hidden="true"></button>
+        </div>
+      </div>
+    </div>
+    <div class="cue-foot">
+      <div class="cue-picks" role="group" data-i18n-aria="a_cuepick" aria-label="Example requests" id="cuePicks"></div>
+      <p class="cue-src mono" id="cueSrc"></p>
+    </div>
   </div>
 </section>
 
@@ -324,6 +374,7 @@
   <nav class="foot-links" aria-label="Sections" data-i18n-aria="a_sections">
     <a href="#how" data-i18n="nav_how">How it works</a>
     <a href="#app" data-i18n="nav_app">The app</a>
+    <a href="#cue" data-i18n="nav_cue">Cue</a>
     <a href="#video" data-i18n="nav_video">Video</a>
     <a href="#local" data-i18n="nav_local">Local</a>
     <a href="#download" data-i18n="nav_dl">Download</a>

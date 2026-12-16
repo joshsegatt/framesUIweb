@@ -59,11 +59,22 @@
       sp6_k: 'Languages', sp7_k: 'Privacy', sp7_d: 'the engine listens only on your computer, and nothing you make leaves it.',
       sp8_k: 'License', sp8_d: 'free and open source. The engine is ComfyUI, unchanged, at a pinned version.',
       nav_app: 'The app', ap_h: 'A simple screen in front. The graph one click behind.',
-      ap1_h: 'Write it. Press Generate.', ap1_p: 'In the recording: Z-Image Turbo, 8 steps, a 1344 × 768 image in 7 seconds.',
+      ap1_h: 'Write it. Press Generate.', ap1_p: 'In the recording: Z-Image Turbo, 8 steps, a 1344 × 768 image in 3 seconds.',
       ap2_h: 'Video on the same screen.', ap2_p: 'Open a ready-made workflow such as LTX 2.3 image to video and you get only its fields: image, format, duration, seed.',
       ap3_h: 'The nodes, when you want them.', ap3_p: 'The Workflow tab is the full node editor. Drop a ComfyUI workflow in API format and it opens as it is.',
-      ap_src: 'Real screens from FramesUI 0.6, on a Radeon RX 9070 with 16 GB.',
+      ap_src: 'Real screens from FramesUI 0.9, on a GeForce RTX 5070 Ti and a Radeon RX 9070, both with 16 GB.',
       ap_a0: 'FramesUI generating an image from one sentence', ap_a1: 'FramesUI Video tab with the LTX 2.3 image to video workflow open as a simple form', ap_a2: 'FramesUI Workflow tab showing the node editor with a ten-node workflow',
+      mi_agent: 'Cue, the agent', mi_agent_d: 'Say what you want. Cue plans the steps, you approve, and it checks the result.',
+      nav_cue: 'Cue', cu_k: 'New in 0.9 · the agent', cu_h: 'Meet Cue. Say it your way.',
+      cu_p: 'Cue reads what you ask, looks at your image and writes a plan. Nothing runs until you say so, and every step is checked when it is done. All of it on your graphics card.',
+      cu1_h: 'Plans first', cu1_p: 'You read the steps, change them or drop one, then run.',
+      cu2_h: 'Sees your image', cu2_p: 'Qwen3-VL 4B looks before it plans and checks after.',
+      cu3_h: 'Typos welcome', cu3_p: 'Slang, haste and mixed languages are fine.',
+      cu_more: 'How Cue works', a_cue: 'Cue, the FramesUI agent. Click to say hello.', a_cuepick: 'Example requests',
+      cu_agent: 'Agent', cu_work: 'Working on', cu_run: 'Run {n} steps', cu_checked: 'Checked the result',
+      cu_open: 'Open image', cu_attach: 'Attach', cu_review: 'Review before running', cu_wiki: 'Wikipedia', cu_ph: 'Describe your idea or add a reference...', cu_ph_open: 'What should the agent do with this image, or make new?',
+      cu_m_idle: 'idle', cu_m_listening: 'listening', cu_m_thinking: 'thinking', cu_m_working: 'working', cu_m_happy: 'done',
+      mc_new: 'New: Cue, the agent', mc_new_d: 'Say it your way. Cue plans, you approve, it checks.', mc_meet: 'Meet Cue',
       title: 'FramesUI: free local AI image and video generator for Windows',
       desc: 'Make AI images and video on your own PC with your NVIDIA or AMD card. Free and open source, no cloud and no subscription. Opens ComfyUI workflows.'
     },
@@ -112,11 +123,22 @@
       sp6_k: 'Idiomas', sp7_k: 'Privacidade', sp7_d: 'o motor só escuta no seu computador, e nada do que você faz sai dele.',
       sp8_k: 'Licença', sp8_d: 'grátis e de código aberto. O motor é o ComfyUI, sem mudanças, numa versão fixa.',
       nav_app: 'O app', ap_h: 'Uma tela simples na frente. O grafo a um clique.',
-      ap1_h: 'Escreva. Aperte Gerar.', ap1_p: 'Pode escrever em português: o FramesUI traduz no seu computador. Na gravação, uma imagem 1344 × 768 em 8 passos e 11 segundos.',
+      ap1_h: 'Escreva. Aperte Gerar.', ap1_p: 'Pode escrever em português: o FramesUI traduz no seu computador. Na gravação, uma imagem 1344 × 768 em 8 passos e 6 segundos.',
       ap2_h: 'Vídeo na mesma tela.', ap2_p: 'Abra um fluxo pronto, como LTX 2.3 imagem para vídeo, e você vê só os campos dele: imagem, formato, duração, seed.',
       ap3_h: 'Os nós, quando você quiser.', ap3_p: 'A aba Fluxo é o editor de nós completo. Solte um workflow do ComfyUI em formato API e ele abre como está.',
-      ap_src: 'Telas reais do FramesUI 0.6, numa Radeon RX 9070 de 16 GB.',
+      ap_src: 'Telas reais do FramesUI 0.9, numa GeForce RTX 5070 Ti e numa Radeon RX 9070, as duas de 16 GB.',
       ap_a0: 'O FramesUI gerando uma imagem a partir de uma frase', ap_a1: 'Aba Vídeo do FramesUI com o fluxo LTX 2.3 imagem para vídeo aberto como um formulário simples', ap_a2: 'Aba Fluxo do FramesUI mostrando o editor de nós com um fluxo de dez nós',
+      mi_agent: 'Cue, o agente', mi_agent_d: 'Diga o que quer. O Cue monta os passos, você aprova e ele confere o resultado.',
+      nav_cue: 'Cue', cu_k: 'Novo na 0.9 · o agente', cu_h: 'Conheça o Cue. Peça do seu jeito.',
+      cu_p: 'O Cue lê o que você pede, olha a sua imagem e monta um plano. Nada roda antes do seu sim, e cada passo é conferido quando termina. Tudo na sua placa de vídeo.',
+      cu1_h: 'Plano primeiro', cu1_p: 'Você lê os passos, muda ou tira um, e só então executa.',
+      cu2_h: 'Enxerga a imagem', cu2_p: 'O Qwen3-VL 4B olha antes de planejar e confere depois.',
+      cu3_h: 'Pode escrever errado', cu3_p: 'Gíria, pressa e idiomas misturados: ele entende.',
+      cu_more: 'Como o Cue funciona (em inglês)', a_cue: 'Cue, o agente do FramesUI. Clique para dar oi.', a_cuepick: 'Pedidos de exemplo',
+      cu_agent: 'Agente', cu_work: 'Trabalhando em', cu_run: 'Executar {n} passos', cu_checked: 'Conferiu o resultado',
+      cu_open: 'Imagem aberta', cu_attach: 'Anexar', cu_review: 'Revisar antes de executar', cu_wiki: 'Wikipédia', cu_ph: 'Descreva sua ideia ou adicione uma referência...', cu_ph_open: 'O que o agente deve fazer com esta imagem, ou o que deve criar?',
+      cu_m_idle: 'em espera', cu_m_listening: 'ouvindo', cu_m_thinking: 'analisando', cu_m_working: 'gerando', cu_m_happy: 'pronto',
+      mc_new: 'Novo: Cue, o agente', mc_new_d: 'Peça do seu jeito. O Cue planeja, você aprova, ele confere.', mc_meet: 'Conhecer o Cue',
       title: 'FramesUI: gerador de imagem e vídeo com IA grátis, no seu PC',
       desc: 'Crie imagens e vídeos com IA no seu próprio PC, com sua placa NVIDIA ou AMD. Grátis e de código aberto, sem nuvem e sem assinatura. Abre workflows do ComfyUI.'
     }
@@ -1041,13 +1063,13 @@
   /* ================= product menu ================= */
   // Every entry is a page of the docs; hovering one shows that screen of the app on the card at the left.
   const MENU = [
-    ['mn_create', [['mi_image', 'first-image', 'result', '2 45% 20%'], ['mi_video', 'video', 'video', '2 45% 20%'], ['mi_styles', 'styles', 'styles', '1.9 45% 56%'], ['mi_prompts', 'prompts', '@seda']]],
+    ['mn_create', [['mi_agent', 'agent', 'A:agent', '1.5 58% 40%'], ['mi_image', 'first-image', 'result', '2 45% 20%'], ['mi_video', 'video', 'video', '2 45% 20%'], ['mi_styles', 'styles', 'styles', '1.9 40% 70%'], ['mi_prompts', 'prompts', '@seda']]],
     ['mn_change', [['mi_edit', 'edit', 'edited', '2 45% 20%'], ['mi_upscale', 'upscale', 'upscale', '1.8 45% 20%'], ['mi_cutout', 'remove-background', 'cutout', '2 45% 22%']]],
     ['mn_build', [['mi_nodes', 'node-editor', 'editor', '1.7 50% 35%'], ['mi_templates', 'templates', 'templates', '1.6 62% 42%'], ['mi_comfy', 'comfyui-workflows', 'simple-mode', '1.7 38% 25%']]],
     ['mn_manage', [['mi_models', 'models', 'models', '1.7 32% 22%'], ['mi_ext', 'extensions', 'extensions', '1.7 38% 24%'], ['mi_card', 'your-card', 'home', '1.6 55% 25%']]],
   ];
-  const PT_SHOTS = new Set(['result', 'video', 'styles', 'upscale', 'editor', 'templates', 'simple-mode', 'models', 'extensions', 'home']);
-  const mShot = s => s[0] === '@' ? `/media/${s.slice(1)}.jpg` : `/media/${lang === 'pt' && PT_SHOTS.has(s) ? 'pt-BR' : 'en'}/${s}.jpg`;
+  const PT_SHOTS = new Set(['result', 'video', 'styles', 'upscale', 'editor', 'templates', 'simple-mode', 'models', 'extensions', 'home', 'settings', 'edit', 'edited']);
+  const mShot = s => s[0] === '@' ? `/media/${s.slice(1)}.jpg` : s.startsWith('A:') ? `/media/app/${lang === 'pt' ? 'pt-BR' : 'en'}/${s.slice(2)}.jpg` : `/media/${lang === 'pt' && PT_SHOTS.has(s) ? 'pt-BR' : 'en'}/${s}.jpg`;
   const GH = 'https://github.com/joshsegatt/FramesUI';
   const UP = '<svg viewBox="0 0 256 256" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg>';
   const mega = $('#mega'), pmBtn = $('#pmBtn'), mnBtn = $('#mnBtn'), scrim = $('#megaScrim'), mCard = $('#megaCard'), mImgs = $$('.mega-media img', mega);
@@ -1055,7 +1077,7 @@
   const wide = () => innerWidth >= 1200;
   function buildMega() {
     let i = 0;
-    $('#megaSec').innerHTML = `<ul>${[['#how', 'nav_how'], ['#app', 'nav_app'], ['#video', 'nav_video'], ['#local', 'nav_local'], ['/guide/', 'nav_docs']].map(([h, k]) => `<li style="--i:${i++}"><a href="${h}">${t(k)}</a></li>`).join('')}</ul>`;
+    $('#megaSec').innerHTML = `<ul>${[['#how', 'nav_how'], ['#app', 'nav_app'], ['#cue', 'nav_cue'], ['#video', 'nav_video'], ['#local', 'nav_local'], ['/guide/', 'nav_docs']].map(([h, k]) => `<li style="--i:${i++}"><a href="${h}">${t(k)}</a></li>`).join('')}</ul>`;
     $('#megaCols').innerHTML = MENU.map(([k, items]) => `<div><p class="mega-k">${t(k)}</p><ul>${items.map(([n, g, s, c = '']) => `<li style="--i:${i++}"><a href="/guide/${g}" data-n="${n}" data-s="${s}" data-c="${c}">${t(n)}</a></li>`).join('')}</ul></div>`).join('');
     $('#megaRes').innerHTML = `<span class="mega-k">${t('mn_res')}</span><a href="/guide/">${t('nav_docs')}</a><a href="/guide/install">${t('mr_install')}</a><a href="/guide/troubleshooting">${t('mr_help')}</a><a href="${GH}/releases/latest">${t('mr_rel')}${UP}</a><a href="${GH}">GitHub${UP}</a>`;
     cardShow(mHot && $(`a[data-n="${mHot}"]`, mega));
@@ -1064,6 +1086,7 @@
   function cardImg(src, crop = '') {
     if (src === mSrc) return; mSrc = src;
     const next = mImgs[1 - mOn], [z = 1, x = '50%', y = '50%'] = crop.split(' ').filter(Boolean);
+    next.classList.toggle('is-sprite', src.includes('/cue/'));
     const go = () => { if (mSrc !== src) return; next.style.transformOrigin = `${x} ${y}`; next.style.transform = `scale(${z})`; mImgs[mOn].classList.remove('is-on'); next.classList.add('is-on'); mOn = 1 - mOn; };
     if (next.getAttribute('src') === src && next.complete) go(); else { next.onload = go; next.src = src; }
   }
@@ -1188,7 +1211,7 @@
   const appAmb = $$('.app-amb i', appWin), appRing = $('.app-ring', appWin), appZoom = $('.app-zoom', appWin), appLis = $$('.app-steps li', appSec);
   const appPin = matchMedia('(min-width: 1024px) and (min-height: 600px)');
   // ring targets in % of the 16:10 screen, measured on the 1440 × 900 captures: prompt box, simple form, Workflow tab
-  const RING = [[16.7, 58.6, 59.2, 15.7], [77.8, 6.7, 21.1, 69.4], [33.9, .9, 8.6, 4.4]];
+  const RING = [[16.6, 58.9, 58.2, 17], [76.7, 9.4, 21.5, 77], [54.4, 1.3, 8.6, 4.1]];
   let appStep = -1, appLoaded = false, appSeen = false, appTapped = false, appAuto = 0, appTf = '';
   function appSrc() {
     if (!appLoaded) return;
@@ -1245,6 +1268,192 @@
       if (appAuto >= dur) appSet((appStep + 1) % 3);
     }
   }
+
+  /* ================= Cue, the agent ================= */
+  // Cue's own 3D renders (app repo: Cue3D, seven moods) follow the pointer and hop when clicked, next to a
+  // conversation that builds itself the way the Agent page shows it: the request, what Cue looked at, the plan,
+  // Run, each step's real output, the check. The boat run is a real one from the app (recorded in Portuguese);
+  // the other two are example requests over real FramesUI renders.
+  const IC = {
+    sun: 'M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z',
+    cut: 'M157.73,113.13A8,8,0,0,1,159.82,102L227.48,55.7a8,8,0,0,1,9,13.21l-67.67,46.3a7.92,7.92,0,0,1-4.51,1.4A8,8,0,0,1,157.730,113.13Zm80.87,85.09a8,8,0,0,1-11.12,2.08L136,137.7,93.49,166.78a36,36,0,1,1-9-13.19L121.83,128,84.44,102.41a35.86,35.86,0,1,1,9-13.19l143,97.87A8,8,0,0,1,238.6,198.22ZM80,180a20,20,0,1,0-5.86,14.14A19.85,19.85,0,0,0,80,180ZM74.14,90.13a20,20,0,1,0-28.28,0A19.85,19.85,0,0,0,74.14,90.13Z',
+    img: 'M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM48,48H208v77.38l-24.69-24.7a16,16,0,0,0-22.62,0L53.37,208H48ZM208,208H76l96-96,36,36v60ZM96,120A24,24,0,1,0,72,96,24,24,0,0,0,96,120Zm0-32a8,8,0,1,1-8,8A8,8,0,0,1,96,88Z',
+    film: 'M216,104H102.09L210,75.51a8,8,0,0,0,5.68-9.84l-8.16-30a15.93,15.93,0,0,0-19.42-11.13L35.81,64.74a15.75,15.75,0,0,0-9.7,7.4,15.51,15.51,0,0,0-1.55,12L32,111.56c0,.14,0,.29,0,.44v88a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V112A8,8,0,0,0,216,104ZM192.16,40l6,22.07-22.62,6L147.42,51.83Zm-66.69,17.6,28.12,16.24-36.94,9.75L88.53,67.37Zm-79.4,44.62-6-22.08,26.5-7L94.69,89.4ZM208,200H48V120H208v80Z'
+  };
+  const svgI = d => `<svg viewBox="0 0 256 256" aria-hidden="true"><path d="${d}"/></svg>`;
+  const CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const CUE = [
+    { k: 'boat', thumb: '/media/cue/boat.webp', real: true,
+      open: { img: '/media/cue/boat.webp', t: 'a red paper boat on a calm lake, morning light' },
+      en: { pick: 'Night, then no background', me: 'make it night, then remove the background', act: ['Looked at the open image'], say: 'I’ll make it night, then remove the background.',
+        steps: ['Relight: Night · from the open image', 'Remove background · from step 1'], done: 'The scene was made night and the background was removed as requested. The paper boat now floats against a black background.',
+        out: ['/media/cue/boat-night-en.webp', '/media/cue/boat-cutout-en.webp'], next: ['Expand', 'Relight', 'Upscale'],
+        src: 'A real Cue run in FramesUI: its words, its plan and the pictures it made.' },
+      pt: { pick: 'Noite e sem fundo', me: 'deixa de noite e depois tira o fundo', act: ['Olhou a imagem aberta'], say: 'Vou mudar a imagem para noite e depois remover o fundo.',
+        steps: ['Trocar a luz: Noite · a partir da imagem aberta', 'Remover fundo · a partir do passo 1'], done: 'A imagem foi ajustada para noite e o fundo foi removido, deixando apenas o barco de papel sobre fundo preto.',
+        next: ['Expandir o barco de papel', 'Reiluminar o barco de papel', 'Adicionar reflexo no fundo preto'],
+        src: 'Uma rodada real do Cue no FramesUI: as palavras dele, o plano e as imagens que ele fez.' },
+      steps: [{ tone: 'change', ic: 'sun', out: '/media/cue/boat-night.webp', ms: 2200 }, { tone: 'finish', ic: 'cut', out: '/media/cue/boat-cutout.webp', cut: true, ms: 900 }] },
+    { k: 'whale', thumb: '/media/baleia.jpg',
+      en: { pick: 'A whale that moves', me: 'a giant whale flying over the clouds at sunrise, then make it move', act: [], say: 'I’ll create the whale above the clouds, then animate it for 5 seconds.',
+        steps: ['Create image · Z-Image Turbo, 16:9', 'Animate · from step 1 · LTX 2.3, 5 s'], done: 'The whale glides through the clouds: 5 seconds at 1280 × 704.',
+        src: 'Example request. The picture and the clip are real FramesUI renders (Z-Image Turbo + LTX 2.3).' },
+      pt: { pick: 'Uma baleia que se mexe', me: 'qero uma baleia gigante voando nas nuvens no nascer do sol e dps faz ela se mexer', act: [], say: 'Vou criar a baleia sobre as nuvens e depois animar por 5 segundos.',
+        steps: ['Criar imagem · Z-Image Turbo, 16:9', 'Animar · a partir do passo 1 · LTX 2.3, 5 s'], done: 'A baleia desliza pelas nuvens: 5 segundos em 1280 × 704.',
+        src: 'Pedido de exemplo. A imagem e o vídeo são renders reais do FramesUI (Z-Image Turbo + LTX 2.3).' },
+      steps: [{ tone: 'create', ic: 'img', out: '/media/baleia.jpg', ms: 1700 }, { tone: 'create', ic: 'film', out: '/media/baleia.mp4', vid: true, ms: 2600 }] },
+    { k: 'rain', thumb: '/media/chuva.jpg',
+      en: { pick: 'Portrait in the rain', me: 'close-up portrait in neon rain, and make her look at the camera slowly', act: [], say: 'I’ll make the portrait, then animate it: rain in slow motion, a slow turn of the eyes.',
+        steps: ['Create image · Z-Image Turbo, 16:9', 'Animate · from step 1 · LTX 2.3, 5 s'], done: 'Done: she turns her eyes to the camera as the rain falls. 5 seconds at 1280 × 704.',
+        src: 'Example request. The picture and the clip are real FramesUI renders (Z-Image Turbo + LTX 2.3).' },
+      pt: { pick: 'Retrato na chuva', me: 'retrato bem de perto na chuva neon, e faz ela olhar pra câmera devagar', act: [], say: 'Vou fazer o retrato e depois animar: chuva em câmera lenta e um olhar devagar para a câmera.',
+        steps: ['Criar imagem · Z-Image Turbo, 16:9', 'Animar · a partir do passo 1 · LTX 2.3, 5 s'], done: 'Pronto: ela vira os olhos para a câmera enquanto a chuva cai. 5 segundos em 1280 × 704.',
+        src: 'Pedido de exemplo. A imagem e o vídeo são renders reais do FramesUI (Z-Image Turbo + LTX 2.3).' },
+      steps: [{ tone: 'create', ic: 'img', out: '/media/chuva.jpg', ms: 1700 }, { tone: 'create', ic: 'film', out: '/media/chuva.mp4', vid: true, ms: 2600 }] }
+  ];
+  const cueSec = $('#cue'), cuePet = $('#cuePet'), cueTilt = $('.cue-tilt', cuePet), cueHop = $('.cue-hop', cuePet), cueImgs = $$('img', cuePet), cueState = $('#cueState');
+  const cueCard = $('#cueCard'), cqAsk = $('#cqAsk'), cqCtx = $('#cqCtx'), cqField = $('#cqField'), cqSend = $('#cqSend'), cqNote = $('#cqNote'), cqSay = $('#cqSay');
+  const cqFlow = $('#cqFlow'), cqEnd = $('#cqEnd'), cqDone = $('#cqDone'), cqNext = $('#cqNext'), cqGo = $('#cqGo'), cuePicks = $('#cuePicks'), cueSrc = $('#cueSrc');
+  let cueI = 0, cueTok = 0, cueVis = false, cueLoaded = false, cueMood = 'idle', cueHold = 0;
+  // the moods of the app; the label under Cue names the one it is in
+  function mood(m) {
+    if (m === cueMood && cueState.textContent) return; cueMood = m;
+    cueImgs.forEach(im => im.classList.toggle('is-on', im.dataset.m === m));
+    cuePet.dataset.mood = m; cueCard.dataset.mood = m; cueState.textContent = t('cu_m_' + m);
+  }
+  function hop(kind = 'nudge') {
+    if (reduce || !cueHop.animate) return;
+    const F = {
+      nudge: [[{ transform: 'translateY(0) scale(1, 1)' }, { transform: 'translateY(0) scale(1.06, .93)', offset: .2 }, { transform: 'translateY(-22px) scale(.97, 1.04)', offset: .5 }, { transform: 'translateY(0) scale(1.02, .98)', offset: .8 }, { transform: 'translateY(0) scale(1, 1)' }], 520],
+      twirl: [[{ transform: 'translateY(0) scale(1, 1)' }, { transform: 'translateY(-34px) scale(-1, 1)', offset: .5 }, { transform: 'translateY(0) scale(1, 1)' }], 720]
+    }[kind];
+    cueHop.animate(F[0], { duration: F[1], easing: kind === 'twirl' ? 'ease-in-out' : 'cubic-bezier(.3,.7,.4,1)' });
+  }
+  // time only runs while the section is on screen; a newer run cancels this one
+  function cw(ms, tok) {
+    return new Promise((res, rej) => {
+      let left = ms, last = performance.now();
+      const tick = () => {
+        if (tok !== cueTok) return rej(0);
+        const n = performance.now(); if (cueVis) left -= n - last; last = n;
+        if (left <= 0) res(); else setTimeout(tick, Math.min(left, 100));
+      };
+      tick();
+    });
+  }
+  const on = (el, v = true) => { if (v) { void el.offsetWidth; el.classList.add('in'); } else el.classList.remove('in'); };
+  const ph = s => t(s.open ? 'cu_ph_open' : 'cu_ph');
+  const split = x => { const i = x.indexOf(' · '); return i < 0 ? [x, ''] : [x.slice(0, i), x.slice(i + 3)]; };
+  // one node per step (and one for the open image), joined by wires
+  function cueNodes(s, L) {
+    const parts = [];
+    if (s.open) parts.push('<div class="cq-node is-src"><span class="cq-th"><img src="' + s.open.img + '" alt=""></span><span class="cq-lb"><b>' + t('cu_open') + '</b><small>' + s.open.t + '</small></span></div>');
+    s.steps.forEach((st, k) => {
+      const [h, sub] = split(L.steps[k]);
+      const wire = parts.length ? '<i class="cq-wire"><i></i></i>' : '';
+      parts.push('<div class="cq-node" data-tone="' + st.tone + '">' + wire + '<span class="cq-th' + (st.cut ? ' is-cut' : '') + '"><i class="cq-noise"></i></span><span class="cq-lb"><span class="cq-ic">' + svgI(IC[st.ic]) + '<svg class="cq-ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16.5"/></svg></span><span><b>' + h + '</b><small>' + sub + '</small></span></span></div>');
+    });
+    cqFlow.innerHTML = parts.join('');
+    cqFlow.dataset.n = s.steps.length + (s.open ? 1 : 0);
+  }
+  function cueOut(node, st, L, k, ms) {
+    const th = $('.cq-th', node);
+    if (L && L.out) st = { ...st, out: L.out[k] };
+    let m;
+    if (st.vid && !reduce) { m = document.createElement('video'); m.muted = true; m.loop = true; m.playsInline = true; m.src = st.out; }
+    else { m = new Image(); m.alt = ''; m.src = st.vid ? st.out.replace('.mp4', '.jpg') : st.out; }
+    m.className = 'cq-out'; m.style.setProperty('--dev', (ms || 0) + 'ms'); th.prepend(m);
+    return m;
+  }
+  function cueReset(s, L) {
+    [cqNote, cqSay, cqDone].forEach(el => { el.textContent = ''; on(el, false); });
+    cqNext.innerHTML = ''; on(cqNext, false); on(cqGo, false); cqGo.classList.remove('is-press'); on(cqEnd, false);
+    cqAsk.classList.remove('is-sent'); cqSend.classList.remove('is-on', 'is-press', 'is-busy');
+    cqCtx.hidden = !s.open; if (s.open) cqCtx.src = s.open.img;
+    cqField.textContent = ph(s); cqField.className = 'cq-field is-ph';
+    cueNodes(s, L); cueSrc.textContent = L.src;
+    $$('button', cuePicks).forEach((b, i) => b.setAttribute('aria-pressed', String(i === cueI)));
+  }
+  const doneHtml = L => '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>' + L.done + '</span>';
+  const nextHtml = L => (L.next || []).map((x, n) => '<span style="--d:' + (n * 70) + 'ms">' + x + '</span>').join('');
+  // reduced motion: the finished run, still
+  function cueStill(s, L) {
+    cueReset(s, L);
+    cqField.textContent = L.me; cqField.className = 'cq-field'; cqAsk.classList.add('is-sent');
+    if (L.act.length) { cqNote.textContent = L.act.join(' · '); on(cqNote); }
+    cqSay.textContent = L.say; on(cqSay);
+    $$('.cq-node, .cq-wire', cqFlow).forEach(n => n.classList.add('in', 'is-done'));
+    $$('.cq-node:not(.is-src)', cqFlow).forEach((n, k) => cueOut(n, s.steps[k], L, k, 0).classList.add('is-sharp'));
+    cqDone.innerHTML = doneHtml(L); on(cqDone); cqNext.innerHTML = nextHtml(L); on(cqNext); on(cqEnd);
+    mood('happy');
+  }
+  async function cueRun(i) {
+    cueI = i; const tok = ++cueTok, s = CUE[i], L = s[lang] || s.en;
+    if (reduce) return cueStill(s, L);
+    try {
+      cueReset(s, L); mood('idle');
+      await cw(650, tok);
+      // the request is typed in the ask bar; Cue listens
+      mood('listening'); cqField.className = 'cq-field is-typing'; cqSend.classList.add('is-on');
+      for (let n = 1; n <= L.me.length; n++) { cqField.textContent = L.me.slice(0, n); await cw(L.me[n - 1] === ' ' ? 38 : 26, tok); }
+      cqField.classList.remove('is-typing');
+      await cw(380, tok); cqSend.classList.add('is-press'); await cw(160, tok);
+      // sent: the bar settles, the send button turns into a spinner while Cue plans
+      cqSend.classList.remove('is-press', 'is-on'); cqSend.classList.add('is-busy'); cqAsk.classList.add('is-sent');
+      mood('thinking'); await cw(420, tok);
+      if (L.act.length) { cqNote.textContent = L.act.join(' · '); on(cqNote); await cw(850, tok); } else await cw(700, tok);
+      on(cqSay);
+      for (let n = 1; n <= L.say.length; n += 2) { cqSay.textContent = L.say.slice(0, n + 1); await cw(15, tok); }
+      cqSay.textContent = L.say; cqSend.classList.remove('is-busy');
+      // the plan lands as nodes, the wires draw between them
+      for (const nd of $$('.cq-node', cqFlow)) { const w = $('.cq-wire', nd); if (w) { on(w); await cw(130, tok); } on(nd); await cw(170, tok); }
+      await cw(250, tok);
+      mood('idle'); cqGo.textContent = t('cu_run').replace('{n}', s.steps.length); on(cqEnd); on(cqGo);
+      await cw(1250, tok); cqGo.classList.add('is-press'); await cw(200, tok); on(cqGo, false);
+      // run: a pulse travels each wire, then the output develops out of noise
+      mood('working');
+      const steps = $$('.cq-node:not(.is-src)', cqFlow);
+      if (s.open) $('.cq-node.is-src', cqFlow).classList.add('is-done');
+      for (let k = 0; k < steps.length; k++) {
+        const node = steps[k], st = s.steps[k], wire = $('.cq-wire', node);
+        if (wire) { wire.classList.add('is-flow'); await cw(520, tok); }
+        node.classList.add('is-run'); node.style.setProperty('--run', st.ms + 'ms');
+        const m = cueOut(node, st, L, k, st.ms); await cw(40, tok); m.classList.add('is-sharp');
+        await cw(st.ms, tok);
+        if (m.tagName === 'VIDEO') { const p = m.play(); if (p) p.catch(() => {}); }
+        node.classList.remove('is-run'); node.classList.add('is-done'); if (wire) wire.classList.add('is-done');
+        await cw(260, tok);
+      }
+      mood('happy'); hop('nudge');
+      cqDone.innerHTML = doneHtml(L); on(cqDone);
+      if (L.next) { await cw(380, tok); cqNext.innerHTML = nextHtml(L); on(cqNext); }
+      await cw(5200, tok);
+      cueCard.classList.add('is-out'); await cw(420, tok); cueCard.classList.remove('is-out');
+      mood('idle');
+      cueRun((i + 1) % CUE.length);
+    } catch (e) { /* a newer run took over */ }
+  }
+  function cuePicksBuild() {
+    cuePicks.innerHTML = CUE.map((s, i) => `<button type="button" aria-pressed="${i === cueI}"><img src="${s.thumb}" alt="" width="40" height="40" loading="lazy">${(s[lang] || s.en).pick}</button>`).join('');
+    $$('button', cuePicks).forEach((b, i) => b.addEventListener('click', () => { hop('nudge'); cueRun(i); }));
+  }
+  cuePet.addEventListener('click', () => { hop(cueMood === 'happy' ? 'twirl' : 'nudge'); if (cueMood === 'idle' || cueMood === 'happy') { const m = cueMood; mood('happy'); clearTimeout(cueHold); cueHold = setTimeout(() => { if (cueMood === 'happy' && m === 'idle') mood('idle'); }, 1400); } });
+  // the 3D head turns toward the pointer, a little, like Cue3D does in the app
+  let cueTx = 0, cueTy = 0;
+  addEventListener('pointermove', e => {
+    if (!cueVis || reduce || e.pointerType === 'touch') return;
+    const r = cuePet.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const nx = clamp((e.clientX - cx) / (innerWidth * .5), -1, 1), ny = clamp((e.clientY - cy) / (innerHeight * .5), -1, 1);
+    if (Math.abs(nx - cueTx) + Math.abs(ny - cueTy) < .01) return; cueTx = nx; cueTy = ny;
+    cueTilt.style.transform = `perspective(700px) rotateY(${(nx * 16).toFixed(2)}deg) rotateX(${(-ny * 10).toFixed(2)}deg) translate(${(nx * 6).toFixed(1)}px, ${(ny * 4).toFixed(1)}px)`;
+  }, { passive: true });
+  new IntersectionObserver(es => es.forEach(e => {
+    cueVis = e.isIntersecting;
+    if (cueVis && !cueLoaded) { cueLoaded = true; cueImgs.forEach(im => { if (!im.getAttribute('src')) im.src = `/media/cue/${im.dataset.m}.webp`; }); cueRun(0); }
+    $$('video', cqFlow).forEach(v => { if (cueVis) { const p = v.play(); if (p) p.catch(() => {}); } else v.pause(); });
+  }), { threshold: .2 }).observe(cueSec);
+  cuePicksBuild();
+  langHooks.push(() => { cuePicksBuild(); if (cueLoaded) cueRun(cueI); });
 
   /* ================= main loop ================= */
   // Section positions are measured once per layout change, so the loop reads scrollY and nothing else.
