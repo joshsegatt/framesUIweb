@@ -32,6 +32,6 @@ This is the best way to control how the video looks: make the picture first, the
 2. In the **Video** tab, click **Choose image** under **First frame**. You can also drag a photo in, or paste it.
 3. Describe only the movement.
 
-<Clip src="/media/seda.mp4" poster="/media/seda.jpg" label="Image made with Z-Image, movement made with LTX 2.3." />
+<Clip src="/media/reel/seda.mp4" poster="/media/reel/seda.jpg" label="Image made with Z-Image, movement made with LTX 2.3." />
 
 Want more control, or sound? See [Video](./video).

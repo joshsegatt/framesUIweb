@@ -23,7 +23,7 @@ Say what you want to see. "An empty street" works better than "a street with no 
 
 The same scene with other words for the light is another picture: *golden hour*, *overcast morning*, *hard rim light on a dark background*, *neon reflections on wet asphalt*, *single beam of light from a high window*.
 
-![A scene lit by one beam of light](/media/seda.jpg)
+![A scene in golden hour, lit from behind](/media/reel/seda.jpg)
 
 ## Text inside the image
 

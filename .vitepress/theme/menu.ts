@@ -70,7 +70,7 @@ export const MENU: [string, Entry[]][] = [
     { page: 'first-image', name: 'Images', desc: 'Write what you want to see and generate. Each result keeps its text and model.', shot: 'en/result', crop: '2 45% 20%' },
     { page: 'video', name: 'Video', desc: 'Text to video or image to video, with Wan 2.2 or, with sound, LTX 2.3.', shot: 'en/video', crop: '2 45% 20%' },
     { page: 'styles', name: 'Studio styles', desc: 'Each style brings an example and adds the light, lens and finish.', shot: 'en/styles', crop: '1.9 40% 70%' },
-    { page: 'prompts', name: 'Write in your language', desc: 'Translated on your computer before generating, in a few seconds.', shot: 'seda' },
+    { page: 'prompts', name: 'Write in your language', desc: 'Translated on your computer before generating, in a few seconds.', shot: 'reel/seda' },
   ]],
   ['Change', [
     { page: 'edit', name: 'Edit', desc: 'Say what to change. Outside the change, the pixels stay the same.', shot: 'en/edited', crop: '2 45% 20%' },
