@@ -21,7 +21,7 @@
       cta: 'Download for Windows', note_play: 'pick a scene, press play', note_drag: 'now drag a node', note_tap: 'it is live, pick a scene', a_next: 'Next scene', a_lang: 'Language', a_sections: 'Sections', a_subject: 'Scene', a_untangle: 'A tangled twelve-node graph untangles into four nodes as you scroll', a_reel: 'Videos made in FramesUI', a_play: 'Play', ci_img: 'Image', ci_mot: 'Motion', w_steps: 'steps', w_pause: 'Pause', w_play: 'Play', mk_t2i: 'Text to image', mk_ref: 'From a reference', mk_style: 'In the look of a reference', mk_i2v: 'Image to video',
       made_h: 'Everything here came out of FramesUI.', made_p: 'Text to image, a face or a product carried into new scenes, a look borrowed from another picture, and image to video. Point at a frame to read the prompt that made it.', note_dl: 'starts here',
       n_prompt: 'Prompt', n_look: 'Latent', n_sample: 'Sample', n_frame: 'Frame', n_model: 'Model',
-      s_desert: 'Desert', s_silk: 'Silk', s_whale: 'Whale', s_rain: 'Rain', a_model: 'Model',
+      s_desert: 'Desert', s_silk: 'Silk', s_whale: 'Whale', s_rain: 'Rain', r_road: 'Road', r_jelly: 'Jellyfish', r_perfume: 'Perfume', a_model: 'Model',
       t_desert: 'Astronaut in the desert', t_silk: 'Silk in motion', t_whale: 'Whale above the clouds', t_rain: 'Portrait in the rain',
       f_steps: 'Steps', f_len: 'Length', f_size: 'Size', f_run: 'Run', made: 'Made in FramesUI', h_latent: 'Empty latent', h_frame_v: 'Save video', a_made: 'made in FramesUI',
       st_step: 'step', st_done: 'done', steps_w: 'steps', st_need: 'connect', st_noout: 'no output', st_wait: 'waiting for input',
@@ -85,7 +85,7 @@
       cta: 'Baixar para Windows', note_play: 'escolhe e dá play', note_drag: 'agora arrasta um nó', note_tap: 'tá vivo, escolhe uma cena', a_next: 'Próxima cena', a_lang: 'Idioma', a_sections: 'Seções', a_subject: 'Cena', a_untangle: 'Um grafo emaranhado de doze nós se desfaz em quatro conforme você rola', a_reel: 'Vídeos feitos no FramesUI', a_play: 'Reproduzir', ci_img: 'Imagem', ci_mot: 'Movimento', w_steps: 'passos', w_pause: 'Pausar', w_play: 'Continuar', mk_t2i: 'Texto para imagem', mk_ref: 'Com uma referência', mk_style: 'No visual de uma referência', mk_i2v: 'Imagem para vídeo',
       made_h: 'Tudo aqui saiu do FramesUI.', made_p: 'Texto para imagem, um rosto ou um produto levado para outras cenas, o visual emprestado de outra foto, e imagem para vídeo. Aponte para um quadro para ler o prompt que o criou.', note_dl: 'começa aqui',
       n_prompt: 'Prompt', n_look: 'Latente', n_sample: 'Amostra', n_frame: 'Frame', n_model: 'Modelo',
-      s_desert: 'Deserto', s_silk: 'Seda', s_whale: 'Baleia', s_rain: 'Chuva', a_model: 'Modelo',
+      s_desert: 'Deserto', s_silk: 'Seda', s_whale: 'Baleia', s_rain: 'Chuva', r_road: 'Estrada', r_jelly: 'Água-viva', r_perfume: 'Perfume', a_model: 'Modelo',
       t_desert: 'Astronauta no deserto', t_silk: 'Seda em movimento', t_whale: 'Baleia sobre as nuvens', t_rain: 'Retrato na chuva',
       f_steps: 'Passos', f_len: 'Duração', f_size: 'Tamanho', f_run: 'Gerar', made: 'Feito no FramesUI', h_latent: 'Latente vazia', h_frame_v: 'Salvar vídeo', a_made: 'feito no FramesUI',
       st_step: 'passo', st_done: 'pronto', steps_w: 'passos', st_need: 'conecte', st_noout: 'sem saída', st_wait: 'aguardando entrada',
@@ -888,8 +888,18 @@
   }
 
   /* ================= cinema stage ================= */
-  // The four LTX 2.3 clips, each opened on the Z-Image still it was made from: the still sits, the motion prompt
-  // runs down the wire, and the same frame starts to move. Clips play through and cut to the next.
+  // Five LTX 2.3 clips made in FramesUI on 2026-12-17 (app repo: src/renderer/assets/vitrine/origem.json): a Z-Image
+  // Turbo still (1344 × 768, 8 steps), image to video at 1280 × 704 for 5.8 s, upscaled 1.5× with SeedVR2, served at
+  // 1600 × 880. Each opens on its first frame: the still sits, the motion prompt runs down the wire, the frame moves.
+  const REEL = [
+    { f: 'estrada', m: 'The silver coupe drives forward along the coastal road toward the camera and through the curve, wheels turning, road motion blur, the camera tracks smoothly alongside at a low angle, sun flare sliding across the lens, car commercial' },
+    { f: 'seda', m: 'Slow cinematic orbit around the model as a warm wind lifts her long burnt-orange silk gown in slow motion, the fabric ripples and flows, her hair blows softly, golden grass sways, backlight flickers through the fabric, elegant natural motion' },
+    { f: 'medusa', m: 'The glowing jellyfish pulses gently and glides upward through the dark water, its long tentacles trailing and swaying gracefully, tiny particles drift, light rays shimmer, the camera slowly drifts along with it, calm and majestic' },
+    { f: 'perfume', m: 'Slow macro push in toward the perfume bottle, golden droplets fall in slow motion and splash softly on the wet black stone, light refractions dance through the amber glass, luxury commercial, smooth' },
+    { f: 'chuva', m: 'Heavy rain falls in slow motion, water runs down her face, she slowly lifts her eyes to look straight into the camera and blinks, neon bokeh shimmers behind her, very slow push in, subtle natural motion' }
+  ];
+  for (const r of REEL) { r.img = `/media/reel/${r.f}.jpg`; r.vid = `/media/reel/${r.f}.mp4`; }
+  // the earlier four clips (1280 × 704, 5 s) still play on the wall below
   const MOTION = {
     desert: 'The astronaut walks steadily away from the camera toward the glowing portal, footsteps pressing into the sand, dust drifting in the wind, the portal light gently pulsing, slow cinematic dolly forward, smooth natural motion',
     silk: 'The dancer lands softly and spins, the long orange silk billows and flows through the beam of light in slow motion, dust particles float in the air, slow orbiting camera, elegant continuous motion',
@@ -899,17 +909,17 @@
   const cine = $('#cine'), cAmb = $('.cine-amb', cine), cStill = $('.cine-still', cine), cVid = $('.cine-vid', cine), cTc = $('.cine-tc', cine), cPrompt = $('.cine-prompt', cine), cPlay = $('.cine-play', cine);
   const cReel = $$('.cine-reel button', cine), cBars = cReel.map(b => $('i', b));
   let cI = 0, cPhase = 'idle', cT0 = 0, cSeen = false, cFr = -1, cTyped = -1;
-  cVid.addEventListener('ended', () => cineGo((cI + 1) % SKEYS.length));
+  cVid.addEventListener('ended', () => cineGo((cI + 1) % REEL.length));
   cVid.addEventListener('playing', () => {
     cine.classList.add('is-live'); cPhase = 'play';
-    fetch(SCENES[SKEYS[(cI + 1) % SKEYS.length]].vid).catch(() => {}); // warm the next cut so it rolls at once
+    fetch(REEL[(cI + 1) % REEL.length].vid).catch(() => {}); // warm the next cut so it rolls at once
   });
   function cineGo(i, now = performance.now()) {
-    cI = i; const k = SKEYS[i];
+    cI = i; const s = REEL[i];
     cReel.forEach((b, n) => { b.setAttribute('aria-pressed', n === i); cBars[n].style.transform = 'scaleX(' + (n < i ? 1 : 0) + ')'; });
     cine.classList.remove('is-live', 'is-run', 'is-cut'); void cStill.offsetWidth;
-    cStill.src = SCENES[k].img; cAmb.src = SCENES[k].img; cine.classList.add('is-cut');
-    cVid.pause(); cVid.preload = 'auto'; cVid.src = SCENES[k].vid;
+    cStill.src = s.img; cAmb.src = s.img; cine.classList.add('is-cut');
+    cVid.pause(); cVid.preload = 'auto'; cVid.src = s.vid;
     cPrompt.textContent = ''; cTyped = -1; cFr = -1; cTc.textContent = 'F 0000';
     cPhase = reduce ? 'wait' : 'still'; cT0 = now;
     cPlay.hidden = !reduce;
@@ -925,7 +935,7 @@
       else if (cPhase === 'play' && cVid.paused && !cVid.ended) cinePlay();
     }
     if (!visible) return;
-    const tt = now - cT0, m = MOTION[SKEYS[cI]];
+    const tt = now - cT0, m = REEL[cI].m;
     // every clip rolls the moment it is cut to; the motion prompt types itself over the moving frame
     if (cPhase === 'still') { cPhase = 'start'; cT0 = now; cine.classList.add('is-run'); cinePlay(); }
     else if ((cPhase === 'start' || cPhase === 'play') && cTyped < m.length) {
@@ -938,7 +948,7 @@
       if (tt > 1700) { cPhase = 'start'; cPrompt.textContent = m; cine.classList.add('is-run'); cinePlay(); }
     }
     if (cPhase === 'play') {
-      const d = cVid.duration || 4.84, ct = cVid.currentTime, fr = Math.floor(ct * 25);
+      const d = cVid.duration || 5.8, ct = cVid.currentTime, fr = Math.floor(ct * 25);
       if (fr !== cFr) { cFr = fr; cTc.textContent = 'F ' + String(fr).padStart(4, '0'); cBars[cI].style.transform = 'scaleX(' + (ct / d).toFixed(4) + ')'; }
     }
   }

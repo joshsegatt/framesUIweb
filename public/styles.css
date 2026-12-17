@@ -524,12 +524,13 @@ h1 .line:nth-child(2) > span { animation-delay: .27s; color: var(--muted); }
 @keyframes cine-wire { to { transform: none; } }
 .cine-prompt { max-width: 62ch; min-height: 2.8em; font-size: clamp(.82rem, 1.1vw, .98rem); line-height: 1.4; color: rgb(255 255 255 / .9); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .cine.is-run:not(.is-live) .cine-prompt::after { content: ''; display: inline-block; width: .5ch; height: 1em; margin-left: 2px; vertical-align: -.15em; background: var(--signal); animation: cine-pulse .8s steps(1) infinite; }
-.cine-reel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.5rem, 1.2vw, 1rem); margin-top: 1rem; }
+.cine-reel { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(.5rem, 1.2vw, 1rem); margin-top: 1rem; }
 .cine-reel button { position: relative; display: grid; gap: .55rem; padding: 0 0 .7rem; text-align: left; color: var(--muted); font-size: .9rem; background: linear-gradient(rgb(255 255 255 / .1), rgb(255 255 255 / .1)) bottom / 100% 2px no-repeat; transition: color .3s; }
 .cine-reel img { width: 100%; height: auto; aspect-ratio: 16 / 8.8; object-fit: cover; border-radius: 10px; opacity: .45; transition: opacity .3s, transform .5s var(--ease); }
 .cine-reel button:hover img, .cine-reel button[aria-pressed='true'] img { opacity: 1; }
 .cine-reel button:hover, .cine-reel button[aria-pressed='true'] { color: var(--text); }
 .cine-reel button:active img { transform: scale(.97); }
+.cine-reel span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cine-reel button > i { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--signal); transform: scaleX(0); transform-origin: left; }
 @media (max-width: 640px) {
   .cine-screen { border-radius: 12px; }
