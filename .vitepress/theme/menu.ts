@@ -12,6 +12,7 @@ export const PAGES: Record<string, Page> = {
   'first-video': { title: 'Your first video', icon: 'FilmStrip', desc: 'From text or from an image, with Wan 2.2 or LTX 2.3.' },
   'your-card': { title: 'What runs on your card', icon: 'GraphicsCard', desc: 'How to read the labels, and what to do with 6 to 12 GB.' },
   agent: { title: 'Agent', icon: 'Sparkle', desc: 'Ask Cue in your own words: it plans the steps, you approve, it checks the result.' },
+  carousel: { title: 'Carousel', icon: 'Slideshow', desc: 'An Instagram carousel from a topic: the slides planned, the images in one look, the text set by FramesUI.' },
   compare: { title: 'Compare models', icon: 'Columns', desc: 'The same prompt in two to four models, side by side.' },
   references: { title: 'References', icon: 'UserFocus', desc: 'Keep a person, a style or a product from up to three photos.' },
   expand: { title: 'Expand', icon: 'FrameCorners', desc: 'More scene around an image, in a new format.' },
@@ -30,6 +31,7 @@ export const PAGES: Record<string, Page> = {
   extensions: { title: 'Extensions', icon: 'PuzzlePiece', desc: 'Reviewed node packs, and how they are checked.' },
   data: { title: 'Updates and your data', icon: 'ClockCounterClockwise', desc: 'Where things live, and what leaves your computer.' },
   'frames-engine': { title: 'Frames Engine', icon: 'Engine', desc: 'The engine FramesUI runs on, and what happens when you update.' },
+  cli: { title: 'Command line (CLI)', icon: 'TerminalWindow', desc: 'Generate, upscale and cut out from a terminal or a script.' },
   troubleshooting: { title: 'Troubleshooting', icon: 'Lifebuoy', desc: 'Each message the app can show, and the way out.' },
 }
 
@@ -37,9 +39,9 @@ type Group = { text?: string; pages: string[] }
 export type Tab = { key: string; text: string; groups: Group[]; links?: [string, string][] }
 export const TABS: Tab[] = [
   { key: 'start', text: 'Get started', groups: [{ text: 'Start here', pages: ['index', 'install', 'first-image', 'first-video', 'your-card'] }] },
-  { key: 'create', text: 'Create', groups: [{ text: 'Ask', pages: ['agent'] }, { text: 'Write', pages: ['prompts', 'styles', 'compare', 'references'] }, { text: 'Change an image', pages: ['edit', 'upscale', 'remove-background', 'expand', 'relight'] }, { text: 'Move', pages: ['video'] }] },
+  { key: 'create', text: 'Create', groups: [{ text: 'Ask', pages: ['agent', 'carousel'] }, { text: 'Write', pages: ['prompts', 'styles', 'compare', 'references'] }, { text: 'Change an image', pages: ['edit', 'upscale', 'remove-background', 'expand', 'relight'] }, { text: 'Move', pages: ['video'] }] },
   { key: 'workflows', text: 'Workflows', groups: [{ text: 'Workflows', pages: ['templates', 'node-editor', 'comfyui-workflows'] }] },
-  { key: 'manage', text: 'Manage', groups: [{ text: 'On your disk', pages: ['models', 'extensions', 'data', 'frames-engine'] }, { text: 'Connect', pages: ['agents'] }] },
+  { key: 'manage', text: 'Manage', groups: [{ text: 'On your disk', pages: ['models', 'extensions', 'data', 'frames-engine'] }, { text: 'Connect', pages: ['agents', 'cli'] }] },
   {
     key: 'help', text: 'Help', groups: [{ text: 'Help', pages: ['troubleshooting'] }],
     links: [['Tell us how your card ran', `${GH}/issues/new?template=tested-on-my-card.yml`], ['Report a problem', `${GH}/issues`], ['Releases', `${GH}/releases`]],
@@ -68,6 +70,7 @@ export type Entry = { page: string; name: string; desc: string; shot: string; cr
 export const MENU: [string, Entry[]][] = [
   ['Create', [
     { page: 'agent', name: 'Cue, the agent', desc: 'Say what you want. Cue plans the steps, you approve, and it checks the result.', shot: 'app/en/agent', crop: '1.5 58% 40%' },
+    { page: 'carousel', name: 'Carousel', desc: 'An Instagram carousel from a topic, with the slides in one look and the text set for you.', shot: 'en/carousel', crop: '1.5 78% 38%' },
     { page: 'first-image', name: 'Images', desc: 'Write what you want to see and generate. Each result keeps its text and model.', shot: 'en/result', crop: '2 45% 20%' },
     { page: 'video', name: 'Video', desc: 'Text to video or image to video, with Wan 2.2 or, with sound, LTX 2.3.', shot: 'en/video', crop: '2 45% 20%' },
     { page: 'styles', name: 'Studio styles', desc: 'Each style brings an example and adds the light, lens and finish.', shot: 'en/styles', crop: '1.9 40% 70%' },
