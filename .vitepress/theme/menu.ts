@@ -29,6 +29,7 @@ export const PAGES: Record<string, Page> = {
   models: { title: 'Models', icon: 'Cube', desc: 'What each file is for, and freeing up space safely.' },
   extensions: { title: 'Extensions', icon: 'PuzzlePiece', desc: 'Reviewed node packs, and how they are checked.' },
   data: { title: 'Updates and your data', icon: 'ClockCounterClockwise', desc: 'Where things live, and what leaves your computer.' },
+  'frames-engine': { title: 'Frames Engine', icon: 'Engine', desc: 'The engine FramesUI runs on, and what happens when you update.' },
   troubleshooting: { title: 'Troubleshooting', icon: 'Lifebuoy', desc: 'Each message the app can show, and the way out.' },
 }
 
@@ -38,7 +39,7 @@ export const TABS: Tab[] = [
   { key: 'start', text: 'Get started', groups: [{ text: 'Start here', pages: ['index', 'install', 'first-image', 'first-video', 'your-card'] }] },
   { key: 'create', text: 'Create', groups: [{ text: 'Ask', pages: ['agent'] }, { text: 'Write', pages: ['prompts', 'styles', 'compare', 'references'] }, { text: 'Change an image', pages: ['edit', 'upscale', 'remove-background', 'expand', 'relight'] }, { text: 'Move', pages: ['video'] }] },
   { key: 'workflows', text: 'Workflows', groups: [{ text: 'Workflows', pages: ['templates', 'node-editor', 'comfyui-workflows'] }] },
-  { key: 'manage', text: 'Manage', groups: [{ text: 'On your disk', pages: ['models', 'extensions', 'data'] }, { text: 'Connect', pages: ['agents'] }] },
+  { key: 'manage', text: 'Manage', groups: [{ text: 'On your disk', pages: ['models', 'extensions', 'data', 'frames-engine'] }, { text: 'Connect', pages: ['agents'] }] },
   {
     key: 'help', text: 'Help', groups: [{ text: 'Help', pages: ['troubleshooting'] }],
     links: [['Tell us how your card ran', `${GH}/issues/new?template=tested-on-my-card.yml`], ['Report a problem', `${GH}/issues`], ['Releases', `${GH}/releases`]],
