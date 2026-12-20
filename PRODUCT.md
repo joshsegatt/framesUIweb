@@ -1,6 +1,6 @@
 # Product
 
-FramesUI — a desktop app for AI images and video on your own computer. It runs ComfyUI, unchanged, as its engine, and wraps it in its own interface: a composer (Image and Video tabs) for most people, and a node editor (Workflow tab) for those who want to build their own graph.
+FramesUI — a desktop app for AI images and video on your own computer. It runs Frames Engine, its own engine built on ComfyUI and kept in step with it, and wraps it in its own interface: a composer (Image and Video tabs) for most people, and a node editor (Workflow tab) for those who want to build their own graph.
 
 Source of truth for every claim on this site: the app repo (`https://github.com/joshsegatt/FramesUI`: `README.md`, `README.pt-BR.md`, `PRODUCT.md`) and the guides in `guide/` here. Releases: `https://github.com/joshsegatt/FramesUI/releases/latest`.
 

@@ -29,7 +29,7 @@ Choose a file you have in the node's list, or download the one the workflow asks
 
 ## Use the models you already have
 
-If you have another installation with models, you do not need to copy them. Create a file called `extra_model_paths.yaml` in the `Frames` folder (the one with `engine` and `data` inside, such as `D:\Frames`), in the same format ComfyUI uses:
+If you have another installation with models, you do not need to copy them. Create a file called `extra_model_paths.yaml` in the `Frames` folder (the one with `engine-frames` and `data` inside, such as `D:\Frames`), in the same format ComfyUI uses:
 
 ```yaml
 my_models:

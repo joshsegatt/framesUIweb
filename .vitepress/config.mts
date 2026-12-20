@@ -89,6 +89,6 @@ export default defineConfig({
     outline: [2, 3],
     socialLinks: [{ icon: 'github', link: REPO }],
     editLink: { pattern: `${WEB}/edit/main/:path`, text: 'Suggest a change to this page' },
-    footer: { message: 'Free software under the GPL-3.0. The engine is ComfyUI, used with no changes.' },
+    footer: { message: 'Free software under the GPL-3.0. The engine is Frames Engine, built on ComfyUI.' },
   },
 })

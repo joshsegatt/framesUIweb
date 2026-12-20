@@ -29,6 +29,7 @@ The steps go to the queue like any other generation. While a step runs, it shows
 - Put a new background behind the subject, keeping the subject exactly ("white background on this", "put this product on a beach"), with **New background** of [Remove background](./remove-background). It cuts the subject out first when needed.
 - Make a GIF or an animated WebP from an open video ("make a GIF of this").
 - Undo by asking: "undo", "go back to the original" opens the earlier version of the image again.
+- Start an [Instagram carousel](./carousel): "a carousel about 5 tips to sleep better" opens the Carousel page with the topic filled in.
 - Use more than one image in a new one: "this person in the style of the second one" keeps the person of the open image and takes the style of an earlier result.
 - Chain these: each step can start from the result of the step before. When that step made several images, you choose which one goes on (or click **Let the agent choose**); with **Run plans without asking** on, the Agent picks the best one and says why.
 - Answer questions about the open image ("what is in this image?") without running anything.
