@@ -108,7 +108,7 @@ const home = (hash = '') => withBase(`/${hash}`)
       <div class="fx-search"><VPNavBarSearch /></div>
       <div class="fx-end">
         <a class="fx-gh" :href="GH" aria-label="FramesUI on GitHub" v-html="icon('GithubLogo')" />
-        <a class="fx-dl" :href="`${GH}/releases/latest`">Download</a>
+        <a class="fx-dl" :href="`${GH}/releases/latest/download/FramesUI-Setup.exe`">Download</a>
         <button ref="burger" class="fx-burger" type="button" :aria-expanded="open" aria-controls="fx-mega" aria-label="Menu" @click="setOpen(!open)"
           v-html="icon(open ? 'X' : 'List')" />
       </div>
