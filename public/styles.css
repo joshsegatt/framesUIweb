@@ -226,6 +226,10 @@ h1 .line:nth-child(2) > span { animation-delay: .27s; color: var(--muted); }
 .lede { margin: 1.4rem auto 0; max-width: 36rem; font-size: 1.15rem; color: rgb(255 255 255 / .74); animation: fade .9s .45s var(--ease) backwards; }
 .cta-meta > span { display: block; white-space: nowrap; }
 .cta-meta { font-size: .8125rem; line-height: 1.45; color: rgb(255 255 255 / .55); text-align: center; font-variant-numeric: tabular-nums; }
+/* Linux (beta): links discretos abaixo do botão do Windows, que continua sendo o principal. */
+.cta-meta a { color: rgb(255 255 255 / .82); text-decoration: underline; text-decoration-color: rgb(255 255 255 / .3); text-underline-offset: 3px; transition: color .2s var(--ease), text-decoration-color .2s var(--ease); }
+.cta-meta a:hover, .cta-meta a:focus-visible { color: #fff; text-decoration-color: currentColor; }
+.cta-meta-close { margin-top: 1.1rem; }
 @media (max-width: 767px) { .cta-meta { max-width: none; flex-basis: 100%; } }
 .actions { margin-top: 1.9rem; display: flex; flex-direction: column; align-items: center; gap: .85rem; animation: fade .9s .58s var(--ease) backwards; }
 @keyframes fade { from { opacity: 0; transform: translateY(10px); } }
