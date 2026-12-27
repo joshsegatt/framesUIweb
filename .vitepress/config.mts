@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { defineConfig } from 'vitepress'
 import { renderPt } from './landing-pt'
@@ -6,6 +6,19 @@ import { sidebar } from './theme/menu'
 
 /** O app (downloads, issues). */
 const REPO = 'https://github.com/joshsegatt/FramesUI'
+/** A página mostra a versão do app: o build troca a que está escrita nos arquivos pela última lançada. Sem resposta do GitHub, fica a escrita. */
+async function stampVersion(out: string) {
+  try {
+    const r = await fetch('https://api.github.com/repos/joshsegatt/FramesUI/releases/latest', { signal: AbortSignal.timeout(8000), headers: { Accept: 'application/vnd.github+json' } })
+    const v = /^v(\d+)\.(\d+)\.(\d+)$/.exec(((await r.json()) as { tag_name?: string }).tag_name ?? '')
+    if (!v) throw new Error(`resposta ${r.status}`)
+    for (const f of ['index.html', 'textos.js', 'pt-BR/index.html']) {
+      const p = resolve(out, f)
+      writeFileSync(p, readFileSync(p, 'utf8').replace(/Beta \d+\.\d+/g, `Beta ${v[1]}.${v[2]}`).replace(/"softwareVersion":"[\d.]+"/g, `"softwareVersion":"${v[1]}.${v[2]}.${v[3]}"`))
+    }
+    console.log(`versão do app na página: ${v[0]}`)
+  } catch (e) { console.warn(`versão do app: mantida a dos arquivos (${(e as Error).message})`) }
+}
 /** Este repositório: o site e a documentação. */
 const WEB = 'https://github.com/joshsegatt/framesUIweb'
 /** Endereço no ar (o domínio também está em public/CNAME e nas Pages do GitHub). */
@@ -30,9 +43,10 @@ export default defineConfig({
   // the landing page (public/index.html) is the home of the site; the docs live under /guide/
   sitemap: { hostname: SITE, transformItems: items => [{ url: '', links: LANGS }, { url: 'pt-BR/', links: LANGS }, ...items] },
   // the Portuguese landing page is written next to the English one
-  buildEnd(site) {
+  async buildEnd(site) {
     mkdirSync(resolve(site.outDir, 'pt-BR'), { recursive: true })
     writeFileSync(resolve(site.outDir, 'pt-BR', 'index.html'), renderPt(PUBLIC))
+    await stampVersion(site.outDir)
   },
   vite: {
     plugins: [{
