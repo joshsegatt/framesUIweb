@@ -738,19 +738,11 @@ h1 .line:nth-child(2) > span { animation-delay: .27s; color: var(--muted); }
 .cue-card::before { content: ""; position: absolute; inset: -30% auto -30% -10%; width: 45%; background: radial-gradient(closest-side, rgb(255 106 26 / .16), transparent); z-index: -1; opacity: .55; transition: opacity .8s var(--spring); pointer-events: none; }
 .cue-card[data-mood="working"]::before, .cue-card[data-mood="happy"]::before { opacity: 1; }
 .cue-side { position: relative; display: grid; place-items: center; align-content: center; gap: .9rem; padding: 1.5rem 1rem; border-right: 1px solid var(--cl); }
-.cue-pet { position: relative; width: min(100%, 8.75rem); aspect-ratio: 440 / 497; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 22px; }
+.cue-pet { position: relative; width: 122%; max-width: 13.5rem; margin-inline: -11%; aspect-ratio: 1 / .62; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 22px; }
+/* the frame of the clips is a square: he stands in the middle of it, and the hop goes over the top */
+.cue-pet canvas { position: absolute; left: 0; top: -32.26%; width: 100%; aspect-ratio: 1; opacity: 0; transition: opacity .5s ease; mask-image: radial-gradient(64% 56% at 50% 40%, #000 76%, transparent 96%); pointer-events: none; }
+.cue-pet canvas[data-ready] { opacity: 1; }
 .cue-pet:focus-visible { outline-offset: 8px; }
-.cue-hop, .cue-tilt { position: absolute; inset: 0; display: block; transform-origin: 50% 90%; }
-.cue-tilt { transition: transform .6s var(--spring); will-change: transform; }
-.cue-tilt img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .22s ease; }
-.cue-tilt img.is-on { opacity: 1; }
-.cue-pet[data-mood="thinking"] .cue-hop { animation: cue-think 1.6s ease-in-out infinite; }
-.cue-pet[data-mood="working"] .cue-hop { animation: cue-work .48s ease-in-out infinite; }
-.cue-pet[data-mood="listening"] .cue-hop { animation: cue-lean 1.3s ease-in-out infinite; }
-@keyframes cue-think { 50% { transform: translateY(-5px) rotate(-2.5deg); } }
-@keyframes cue-work { 50% { transform: translateY(-3px) scale(1.02, .98); } }
-@keyframes cue-lean { 50% { transform: rotate(3deg) translateY(-2px); } }
-.cue-shadow { position: absolute; left: 20%; right: 16%; bottom: -5%; height: 9%; border-radius: 50%; background: radial-gradient(closest-side, rgb(0 0 0 / .65), transparent); z-index: -1; }
 .cue-state { display: inline-flex; align-items: center; gap: .45rem; height: 24px; padding-inline: .65rem; border-radius: 99px; box-shadow: inset 0 0 0 1px var(--cl); color: var(--muted); font-size: .7rem; white-space: nowrap; }
 .cue-state::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--text-3); transition: background .3s; }
 .cue-card[data-mood="listening"] .cue-state::before, .cue-card[data-mood="thinking"] .cue-state::before { background: var(--create); animation: cq-blink 1s ease-in-out infinite; }
@@ -865,7 +857,7 @@ h1 .line:nth-child(2) > span { animation-delay: .27s; color: var(--muted); }
 @media (max-width: 700px) {
   .cue-card { grid-template-columns: minmax(0, 1fr); }
   .cue-side { grid-template-columns: auto auto; justify-content: start; gap: .8rem; padding: .9rem 1.1rem; border-right: 0; border-bottom: 1px solid var(--cl); }
-  .cue-pet { width: 3.6rem; }
+  .cue-pet { width: 7rem; margin: -.35rem 0 -.35rem -.9rem; }
   .cq-flow { grid-auto-columns: minmax(0, 1fr); column-gap: 1.1rem; }
   .cq-wire { width: 1.1rem; }
   .cq-lb small { display: none; }
@@ -874,6 +866,6 @@ h1 .line:nth-child(2) > span { animation-delay: .27s; color: var(--muted); }
   .cq-ring { width: 32px; height: 32px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cue-hop, .cue-tilt, .cq-noise, .cq-go, .cq-send i, .cue-state::before, .cq-wire > i { animation: none !important; }
+  .cq-noise, .cq-go, .cq-send i, .cue-state::before, .cq-wire > i { animation: none !important; }
   .cue-main > *, .cq-node, .cq-wire, .cq-out { transition: none !important; }
 }

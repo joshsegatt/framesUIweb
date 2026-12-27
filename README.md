@@ -5,6 +5,7 @@ The website of [FramesUI](https://github.com/joshsegatt/FramesUI), AI images and
 - **Landing page:** `public/index.html`, `public/styles.css`, `public/main.js`. Static, in English and Portuguese, with no build step of its own.
 - **Documentation:** `guide/*.md`, built with [VitePress](https://vitepress.dev). One page per thing the app does; when the app changes, the page changes with it.
 - **Shared bar and Product menu:** `.vitepress/theme/SiteHeader.vue` and `menu.ts` (the landing page carries the same menu in `public/main.js`).
+- **Cue, the mascot:** `public/cue.js` is built from the mascot of the app with `node scripts/cue/build.mjs <app>/src/renderer`; the clips are in `public/media/cue`.
 - **Design and claims:** `DESIGN.md` and `PRODUCT.md`.
 
 ```powershell

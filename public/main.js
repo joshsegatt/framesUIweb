@@ -1100,7 +1100,6 @@
   function cardImg(src, crop = '') {
     if (src === mSrc) return; mSrc = src;
     const next = mImgs[1 - mOn], [z = 1, x = '50%', y = '50%'] = crop.split(' ').filter(Boolean);
-    next.classList.toggle('is-sprite', src.includes('/cue/'));
     const go = () => { if (mSrc !== src) return; next.style.transformOrigin = `${x} ${y}`; next.style.transform = `scale(${z})`; mImgs[mOn].classList.remove('is-on'); next.classList.add('is-on'); mOn = 1 - mOn; };
     if (next.getAttribute('src') === src && next.complete) go(); else { next.onload = go; next.src = src; }
   }
@@ -1284,7 +1283,7 @@
   }
 
   /* ================= Cue, the agent ================= */
-  // Cue's own 3D renders (app repo: Cue3D, seven moods) follow the pointer and hop when clicked, next to a
+  // Cue is the app's own mascot (cue.js: filmed body, live eyes). He watches the pointer and what the demo does, next to a
   // conversation that builds itself the way the Agent page shows it: the request, what Cue looked at, the plan,
   // Run, each step's real output, the check. The boat run is a real one from the app (recorded in Portuguese);
   // the other two are example requests over real FramesUI renders.
@@ -1325,23 +1324,20 @@
         src: 'Pedido de exemplo. A imagem e o vídeo são renders reais do FramesUI (Z-Image Turbo + LTX 2.3).' },
       steps: [{ tone: 'create', ic: 'img', out: '/media/reel/chuva.jpg', ms: 1700 }, { tone: 'create', ic: 'film', out: '/media/reel/chuva.mp4', vid: true, ms: 2600 }] }
   ];
-  const cueSec = $('#cue'), cuePet = $('#cuePet'), cueTilt = $('.cue-tilt', cuePet), cueHop = $('.cue-hop', cuePet), cueImgs = $$('img', cuePet), cueState = $('#cueState');
+  const cueSec = $('#cue'), cuePet = $('#cuePet'), cueState = $('#cueState');
   const cueCard = $('#cueCard'), cqAsk = $('#cqAsk'), cqCtx = $('#cqCtx'), cqField = $('#cqField'), cqSend = $('#cqSend'), cqNote = $('#cqNote'), cqSay = $('#cqSay');
   const cqFlow = $('#cqFlow'), cqEnd = $('#cqEnd'), cqDone = $('#cqDone'), cqNext = $('#cqNext'), cqGo = $('#cqGo'), cuePicks = $('#cuePicks'), cueSrc = $('#cueSrc');
-  let cueI = 0, cueTok = 0, cueVis = false, cueLoaded = false, cueMood = 'idle', cueHold = 0;
+  let cueI = 0, cueTok = 0, cueVis = false, cueLoaded = false, cueMood = 'idle', cueHold = 0, pet = null;
   // the moods of the app; the label under Cue names the one it is in
   function mood(m) {
     if (m === cueMood && cueState.textContent) return; cueMood = m;
-    cueImgs.forEach(im => im.classList.toggle('is-on', im.dataset.m === m));
-    cuePet.dataset.mood = m; cueCard.dataset.mood = m; cueState.textContent = t('cu_m_' + m);
+    if (pet) pet.mood(m);
+    cueCard.dataset.mood = m; cueState.textContent = t('cu_m_' + m);
   }
-  function hop(kind = 'nudge') {
-    if (reduce || !cueHop.animate) return;
-    const F = {
-      nudge: [[{ transform: 'translateY(0) scale(1, 1)' }, { transform: 'translateY(0) scale(1.06, .93)', offset: .2 }, { transform: 'translateY(-22px) scale(.97, 1.04)', offset: .5 }, { transform: 'translateY(0) scale(1.02, .98)', offset: .8 }, { transform: 'translateY(0) scale(1, 1)' }], 520],
-      twirl: [[{ transform: 'translateY(0) scale(1, 1)' }, { transform: 'translateY(-34px) scale(-1, 1)', offset: .5 }, { transform: 'translateY(0) scale(1, 1)' }], 720]
-    }[kind];
-    cueHop.animate(F[0], { duration: F[1], easing: kind === 'twirl' ? 'ease-in-out' : 'cubic-bezier(.3,.7,.4,1)' });
+  // he looks at the middle of an element, or at a point along it (0 to 1)
+  function eye(el, at = .5) {
+    if (!pet) return;
+    const r = el.getBoundingClientRect(); pet.watch(r.left + r.width * at, r.top + r.height / 2);
   }
   // time only runs while the section is on screen; a newer run cancels this one
   function cw(ms, tok) {
@@ -1409,7 +1405,7 @@
       await cw(650, tok);
       // the request is typed in the ask bar; Cue listens
       mood('listening'); cqField.className = 'cq-field is-typing'; cqSend.classList.add('is-on');
-      for (let n = 1; n <= L.me.length; n++) { cqField.textContent = L.me.slice(0, n); await cw(L.me[n - 1] === ' ' ? 38 : 26, tok); }
+      for (let n = 1; n <= L.me.length; n++) { cqField.textContent = L.me.slice(0, n); eye(cqField, Math.min(.9, n / 70)); await cw(L.me[n - 1] === ' ' ? 38 : 26, tok); }
       cqField.classList.remove('is-typing');
       await cw(380, tok); cqSend.classList.add('is-press'); await cw(160, tok);
       // sent: the bar settles, the send button turns into a spinner while Cue plans
@@ -1420,9 +1416,9 @@
       for (let n = 1; n <= L.say.length; n += 2) { cqSay.textContent = L.say.slice(0, n + 1); await cw(15, tok); }
       cqSay.textContent = L.say; cqSend.classList.remove('is-busy');
       // the plan lands as nodes, the wires draw between them
-      for (const nd of $$('.cq-node', cqFlow)) { const w = $('.cq-wire', nd); if (w) { on(w); await cw(130, tok); } on(nd); await cw(170, tok); }
+      for (const nd of $$('.cq-node', cqFlow)) { const w = $('.cq-wire', nd); if (w) { on(w); await cw(130, tok); } on(nd); eye(nd); await cw(170, tok); }
       await cw(250, tok);
-      mood('idle'); cqGo.textContent = t('cu_run').replace('{n}', s.steps.length); on(cqEnd); on(cqGo);
+      mood('idle'); cqGo.textContent = t('cu_run').replace('{n}', s.steps.length); on(cqEnd); on(cqGo); eye(cqGo);
       await cw(1250, tok); cqGo.classList.add('is-press'); await cw(200, tok); on(cqGo, false);
       // run: a pulse travels each wire, then the output develops out of noise
       mood('working');
@@ -1431,14 +1427,14 @@
       for (let k = 0; k < steps.length; k++) {
         const node = steps[k], st = s.steps[k], wire = $('.cq-wire', node);
         if (wire) { wire.classList.add('is-flow'); await cw(520, tok); }
-        node.classList.add('is-run'); node.style.setProperty('--run', st.ms + 'ms');
+        eye(node); node.classList.add('is-run'); node.style.setProperty('--run', st.ms + 'ms');
         const m = cueOut(node, st, L, k, st.ms); await cw(40, tok); m.classList.add('is-sharp');
         await cw(st.ms, tok);
         if (m.tagName === 'VIDEO') { const p = m.play(); if (p) p.catch(() => {}); }
         node.classList.remove('is-run'); node.classList.add('is-done'); if (wire) wire.classList.add('is-done');
         await cw(260, tok);
       }
-      mood('happy'); hop('nudge');
+      mood('happy');
       cqDone.innerHTML = doneHtml(L); on(cqDone);
       if (L.next) { await cw(380, tok); cqNext.innerHTML = nextHtml(L); on(cqNext); }
       await cw(5200, tok);
@@ -1449,21 +1445,18 @@
   }
   function cuePicksBuild() {
     cuePicks.innerHTML = CUE.map((s, i) => `<button type="button" aria-pressed="${i === cueI}"><img src="${s.thumb}" alt="" width="40" height="40" loading="lazy">${(s[lang] || s.en).pick}</button>`).join('');
-    $$('button', cuePicks).forEach((b, i) => b.addEventListener('click', () => { hop('nudge'); cueRun(i); }));
+    $$('button', cuePicks).forEach((b, i) => b.addEventListener('click', () => cueRun(i)));
   }
-  cuePet.addEventListener('click', () => { hop(cueMood === 'happy' ? 'twirl' : 'nudge'); if (cueMood === 'idle' || cueMood === 'happy') { const m = cueMood; mood('happy'); clearTimeout(cueHold); cueHold = setTimeout(() => { if (cueMood === 'happy' && m === 'idle') mood('idle'); }, 1400); } });
-  // the 3D head turns toward the pointer, a little, like Cue3D does in the app
-  let cueTx = 0, cueTy = 0;
-  addEventListener('pointermove', e => {
-    if (!cueVis || reduce || e.pointerType === 'touch') return;
-    const r = cuePet.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-    const nx = clamp((e.clientX - cx) / (innerWidth * .5), -1, 1), ny = clamp((e.clientY - cy) / (innerHeight * .5), -1, 1);
-    if (Math.abs(nx - cueTx) + Math.abs(ny - cueTy) < .01) return; cueTx = nx; cueTy = ny;
-    cueTilt.style.transform = `perspective(700px) rotateY(${(nx * 16).toFixed(2)}deg) rotateX(${(-ny * 10).toFixed(2)}deg) translate(${(nx * 6).toFixed(1)}px, ${(ny * 4).toFixed(1)}px)`;
-  }, { passive: true });
+  cuePet.addEventListener('click', () => {
+    if (pet) pet.hop();
+    if (cueMood !== 'idle') return;
+    cueState.textContent = t('cu_m_happy'); clearTimeout(cueHold);
+    cueHold = setTimeout(() => { if (cueMood === 'idle') cueState.textContent = t('cu_m_idle'); }, 1800);
+  });
+  addEventListener('pointermove', e => { if (pet && cueVis && e.pointerType !== 'touch') pet.point(e.clientX, e.clientY); }, { passive: true });
   new IntersectionObserver(es => es.forEach(e => {
     cueVis = e.isIntersecting;
-    if (cueVis && !cueLoaded) { cueLoaded = true; cueImgs.forEach(im => { if (!im.getAttribute('src')) im.src = `/media/cue/${im.dataset.m}.webp`; }); cueRun(0); }
+    if (cueVis && !cueLoaded) { cueLoaded = true; import('/cue.js').then(m => { pet = m.cue(cuePet); pet.mood(cueMood); }).catch(() => {}); cueRun(0); }
     $$('video', cqFlow).forEach(v => { if (cueVis) { const p = v.play(); if (p) p.catch(() => {}); } else v.pause(); });
   }), { threshold: .2 }).observe(cueSec);
   cuePicksBuild();
