@@ -507,10 +507,22 @@ h1 .line:nth-child(2) > span { animation-delay: .27s; color: var(--muted); }
 .cine-hud > span { display: inline-flex; align-items: center; gap: .45rem; height: 1.6rem; padding-inline: .6rem; border-radius: 7px; background: rgb(0 0 0 / .5); color: rgb(255 255 255 / .9); letter-spacing: .04em; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 .cine-tc::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: rgb(255 255 255 / .35); transition: background .3s; }
 .cine.is-live .cine-tc::before { background: var(--signal); box-shadow: 0 0 10px var(--signal); }
-.cine-play, .cine-reel button, .made-pause { border: 0; font: inherit; cursor: pointer; }
+.cine-play, .cine-snd, .cine-reel button, .made-pause { border: 0; font: inherit; cursor: pointer; }
 .cine-play { position: absolute; inset: 0; margin: auto; width: 4.5rem; height: 4.5rem; border-radius: 50%; display: grid; place-items: center; background: var(--signal); color: var(--signal-ink); z-index: 3; box-shadow: 0 12px 30px -10px rgb(255 106 26 / .7); }
 .cine-play[hidden] { display: none; }
 .cine-play svg { width: 1.8rem; height: 1.8rem; fill: currentColor; translate: 2px 0; }
+/* the film's sound switch takes the place of the size label */
+.cine.is-film .cine-dim { display: none; }
+.cine-cap { transition: opacity .7s var(--ease); }
+.cine.is-clean .cine-cap { opacity: 0; }
+.cine-snd { position: absolute; top: 1rem; right: 1rem; z-index: 3; display: inline-flex; align-items: center; gap: .45rem; height: 2.5rem; padding-inline: .8rem 1rem; border-radius: 99px; background: rgb(0 0 0 / .6); color: rgb(255 255 255 / .92); font-size: .88rem; font-weight: 600; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background .2s, color .2s; }
+.cine-snd[hidden] { display: none; }
+.cine-snd:hover { background: rgb(0 0 0 / .8); }
+.cine-snd[aria-pressed='true'] { background: var(--signal); color: var(--signal-ink); }
+.cine-snd svg { width: 1.2rem; height: 1.2rem; fill: currentColor; }
+.cine-snd .ic-on, .cine-snd .ic-off { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.cine-snd .ic-on, .cine-snd[aria-pressed='true'] .ic-off { display: none; }
+.cine-snd[aria-pressed='true'] .ic-on { display: inline; }
 .cine-cap { position: absolute; inset: auto 0 0; z-index: 2; padding: 4.5rem clamp(1rem, 2.4vw, 1.75rem) clamp(1rem, 2.2vw, 1.6rem); background: linear-gradient(180deg, transparent, rgb(0 0 0 / .55) 45%, rgb(0 0 0 / .8)); display: grid; gap: .75rem; pointer-events: none; }
 .cine-pipe { display: flex; align-items: center; gap: 0; flex-wrap: wrap; row-gap: .5rem; }
 .cine-chip { display: inline-flex; align-items: center; gap: .5rem; height: 2rem; padding-inline: .7rem .8rem; border-radius: 99px; background: rgb(17 17 20 / .72); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1); font-size: .82rem; color: var(--text); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
@@ -540,6 +552,7 @@ h1 .line:nth-child(2) > span { animation-delay: .27s; color: var(--muted); }
   .cine-screen { border-radius: 12px; }
   .cine-amb { filter: blur(40px) saturate(1.3); opacity: .28; }
   .cine-hud { inset: .6rem .6rem auto; }
+  .cine-snd { top: .6rem; right: .6rem; height: 2.75rem; }
   .cine-hud > span:last-child { display: none; }
   .cine-cap { padding: 3rem .8rem .8rem; }
   .cine-chip .mono, .cine-prompt { display: none; }

@@ -18,10 +18,10 @@
       skip: 'Skip to content', nav_how: 'How it works', nav_video: 'Video', nav_local: 'Local', nav_dl: 'Download',
       h1a: 'AI images and video.', h1b: 'On your own computer.',
       lede: 'Local by default, no subscription, no server queue: your graphics card does the work. Write a sentence and generate; open the nodes in the Workflow tab when you want to change how it is made.', cta_meta1: 'Windows 10 and 11 · NVIDIA and AMD', cta_meta2: 'Free and open source, GPL-3.0 · Beta 0.27', nav_docs: 'Docs',
-      cta: 'Download for Windows', note_play: 'pick a scene, press play', note_drag: 'now drag a node', note_tap: 'it is live, pick a scene', a_next: 'Next scene', a_lang: 'Language', a_sections: 'Sections', a_subject: 'Scene', a_untangle: 'A tangled twelve-node graph untangles into four nodes as you scroll', a_reel: 'Videos made in FramesUI', a_play: 'Play', ci_img: 'Image', ci_mot: 'Motion', w_steps: 'steps', w_pause: 'Pause', w_play: 'Play', mk_t2i: 'Text to image', mk_ref: 'From a reference', mk_style: 'In the look of a reference', mk_i2v: 'Image to video',
+      cta: 'Download for Windows', note_play: 'pick a scene, press play', note_drag: 'now drag a node', note_tap: 'it is live, pick a scene', a_next: 'Next scene', a_lang: 'Language', a_sections: 'Sections', a_subject: 'Scene', a_untangle: 'A tangled twelve-node graph untangles into four nodes as you scroll', a_reel: 'Videos made with FramesUI', a_play: 'Play', a_snd: 'Film sound', w_snd: 'Sound', ci_img: 'Image', ci_mot: 'Motion', w_steps: 'steps', w_pause: 'Pause', w_play: 'Play', mk_t2i: 'Text to image', mk_ref: 'From a reference', mk_style: 'In the look of a reference', mk_i2v: 'Image to video',
       made_h: 'Everything here came out of FramesUI.', made_p: 'Text to image, a face or a product carried into new scenes, a look borrowed from another picture, and image to video. Point at a frame to read the prompt that made it.', note_dl: 'starts here',
       n_prompt: 'Prompt', n_look: 'Latent', n_sample: 'Sample', n_frame: 'Frame', n_model: 'Model',
-      s_desert: 'Desert', s_silk: 'Silk', s_whale: 'Whale', s_rain: 'Rain', r_road: 'Road', r_jelly: 'Jellyfish', r_perfume: 'Perfume', a_model: 'Model',
+      s_desert: 'Desert', s_silk: 'Silk', s_whale: 'Whale', s_rain: 'Rain', r_film: 'Film', r_jelly: 'Jellyfish', r_perfume: 'Perfume', a_model: 'Model',
       t_desert: 'Astronaut in the desert', t_silk: 'Silk in motion', t_whale: 'Whale above the clouds', t_rain: 'Portrait in the rain',
       f_steps: 'Steps', f_len: 'Length', f_size: 'Size', f_run: 'Run', made: 'Made in FramesUI', h_latent: 'Empty latent', h_frame_v: 'Save video', a_made: 'made in FramesUI',
       st_step: 'step', st_done: 'done', steps_w: 'steps', st_need: 'connect', st_noout: 'no output', st_wait: 'waiting for input',
@@ -29,7 +29,8 @@
       u_b_h: 'Same idea. Only what matters.', u_b_p: 'FramesUI installs the engine, picks what fits your card and turns any workflow into a simple screen. The nodes stay one click away.',
       u_nodes: 'nodes', u_missing: 'missing', u_t_h: 'Missing node type', u_t_p: 'LoRA Loader is not installed. Install it, restart, then queue again.', h_prompt: 'Prompt text', h_model: 'Load model', h_sample: 'Sampler', h_frame: 'Save image', f_seed: 'Seed',
       v_h: 'One frame is an image. The next one is video.',
-      v_p: 'Text to video and image to video sit next to your images, with Wan 2.2 or, with sound, LTX 2.3. Every frame here is real: pictures made with Z-Image and set in motion with LTX 2.3, all inside FramesUI.',
+      v_p: 'Text to video and image to video sit next to your images, with Wan 2.2 or, with sound, LTX 2.3. The clips are pictures made with Z-Image and set in motion with LTX 2.3, all inside FramesUI. The film uses the app’s models too, then was cut and mixed in an editor.',
+      v_film: '25 shots, one car, one driver and one giant Cue. Cut, retouched and mixed outside the app, with recordings of real engines.',
       statement: 'Your GPU. Your files. Your graph. Everything runs on your computer, and what you make stays on your PC unless you choose a paid model.',
       keys: ['GPU.', 'files.', 'graph.'],
       c_h: 'Start with one sentence.', c_p: 'Free and open source. Windows 10 and 11 or Linux (beta), NVIDIA and AMD cards, about 25 GB free.', cta_linux: 'Linux (beta):',
@@ -83,10 +84,10 @@
       skip: 'Pular para o conteúdo', nav_how: 'Como funciona', nav_video: 'Vídeo', nav_local: 'Local', nav_dl: 'Baixar',
       h1a: 'Imagem e vídeo com IA.', h1b: 'No seu computador.',
       lede: 'Local por padrão, sem assinatura e sem fila de servidor: a sua placa de vídeo faz o trabalho. Escreva uma frase e gere; abra os nós na aba Fluxo quando quiser mudar como é feito.', cta_meta1: 'Windows 10 e 11 · NVIDIA e AMD', cta_meta2: 'Grátis e de código aberto, GPL-3.0 · Beta 0.27', nav_docs: 'Documentação',
-      cta: 'Baixar para Windows', note_play: 'escolhe e dá play', note_drag: 'agora arrasta um nó', note_tap: 'tá vivo, escolhe uma cena', a_next: 'Próxima cena', a_lang: 'Idioma', a_sections: 'Seções', a_subject: 'Cena', a_untangle: 'Um grafo emaranhado de doze nós se desfaz em quatro conforme você rola', a_reel: 'Vídeos feitos no FramesUI', a_play: 'Reproduzir', ci_img: 'Imagem', ci_mot: 'Movimento', w_steps: 'passos', w_pause: 'Pausar', w_play: 'Continuar', mk_t2i: 'Texto para imagem', mk_ref: 'Com uma referência', mk_style: 'No visual de uma referência', mk_i2v: 'Imagem para vídeo',
+      cta: 'Baixar para Windows', note_play: 'escolhe e dá play', note_drag: 'agora arrasta um nó', note_tap: 'tá vivo, escolhe uma cena', a_next: 'Próxima cena', a_lang: 'Idioma', a_sections: 'Seções', a_subject: 'Cena', a_untangle: 'Um grafo emaranhado de doze nós se desfaz em quatro conforme você rola', a_reel: 'Vídeos feitos com o FramesUI', a_play: 'Reproduzir', a_snd: 'Som do filme', w_snd: 'Som', ci_img: 'Imagem', ci_mot: 'Movimento', w_steps: 'passos', w_pause: 'Pausar', w_play: 'Continuar', mk_t2i: 'Texto para imagem', mk_ref: 'Com uma referência', mk_style: 'No visual de uma referência', mk_i2v: 'Imagem para vídeo',
       made_h: 'Tudo aqui saiu do FramesUI.', made_p: 'Texto para imagem, um rosto ou um produto levado para outras cenas, o visual emprestado de outra foto, e imagem para vídeo. Aponte para um quadro para ler o prompt que o criou.', note_dl: 'começa aqui',
       n_prompt: 'Prompt', n_look: 'Latente', n_sample: 'Amostra', n_frame: 'Frame', n_model: 'Modelo',
-      s_desert: 'Deserto', s_silk: 'Seda', s_whale: 'Baleia', s_rain: 'Chuva', r_road: 'Estrada', r_jelly: 'Água-viva', r_perfume: 'Perfume', a_model: 'Modelo',
+      s_desert: 'Deserto', s_silk: 'Seda', s_whale: 'Baleia', s_rain: 'Chuva', r_film: 'Filme', r_jelly: 'Água-viva', r_perfume: 'Perfume', a_model: 'Modelo',
       t_desert: 'Astronauta no deserto', t_silk: 'Seda em movimento', t_whale: 'Baleia sobre as nuvens', t_rain: 'Retrato na chuva',
       f_steps: 'Passos', f_len: 'Duração', f_size: 'Tamanho', f_run: 'Gerar', made: 'Feito no FramesUI', h_latent: 'Latente vazia', h_frame_v: 'Salvar vídeo', a_made: 'feito no FramesUI',
       st_step: 'passo', st_done: 'pronto', steps_w: 'passos', st_need: 'conecte', st_noout: 'sem saída', st_wait: 'aguardando entrada',
@@ -94,7 +95,8 @@
       u_b_h: 'A mesma ideia. Só o que importa.', u_b_p: 'O FramesUI instala o motor, escolhe o que cabe na sua placa e transforma qualquer fluxo numa tela simples. Os nós ficam a um clique.',
       u_nodes: 'nós', u_missing: 'faltando', u_t_h: 'Tipo de nó ausente', u_t_p: 'O LoRA Loader não está instalado. Instale, reinicie e mande de novo.', h_prompt: 'Texto do prompt', h_model: 'Carregar modelo', h_sample: 'Amostrador', h_frame: 'Salvar imagem', f_seed: 'Seed',
       v_h: 'Um frame é uma imagem. O próximo já é vídeo.',
-      v_p: 'Texto para vídeo e imagem para vídeo ficam ao lado das suas imagens, com Wan 2.2 ou, com som, LTX 2.3. Todo frame aqui é real: imagens feitas com Z-Image e postas em movimento com LTX 2.3, tudo dentro do FramesUI.',
+      v_p: 'Texto para vídeo e imagem para vídeo ficam ao lado das suas imagens, com Wan 2.2 ou, com som, LTX 2.3. Os clipes são imagens feitas com Z-Image e postas em movimento com LTX 2.3, tudo dentro do FramesUI. O filme também usa os modelos do app e depois foi montado e mixado num editor.',
+      v_film: '25 cenas, um carro, um motorista e um Cue gigante. Montagem, retoque e som foram feitos fora do app, com motores reais gravados.',
       statement: 'Sua GPU. Seus arquivos. Seu grafo. Tudo roda no seu computador, e o que você cria fica no seu PC, a não ser que você escolha um modelo pago.',
       keys: ['GPU.', 'arquivos.', 'grafo.'],
       c_h: 'Comece com uma frase.', c_p: 'Grátis e de código aberto. Windows 10 e 11 ou Linux (beta), placas NVIDIA e AMD, cerca de 25 GB livres.', cta_linux: 'Linux (beta):',
@@ -905,11 +907,12 @@
   }
 
   /* ================= cinema stage ================= */
-  // Five LTX 2.3 clips made in FramesUI on 2026-12-17 (app repo: src/renderer/assets/vitrine/origem.json): a Z-Image
+  // First, the orange car film (2026-12-27): 25 shots from Z-Image, FLUX.2 Klein, LTX 2.3 and PAN2, cut, retouched and
+  // mixed outside the app; the only one with sound, 24 fps, 20 s. Then four LTX 2.3 clips made in FramesUI on 2026-12-17 (app repo: src/renderer/assets/vitrine/origem.json): a Z-Image
   // Turbo still (1344 × 768, 8 steps), image to video at 1280 × 704 for 5.8 s, upscaled 1.5× with SeedVR2, served at
   // 1600 × 880. Each opens on its first frame: the still sits, the motion prompt runs down the wire, the frame moves.
   const REEL = [
-    { f: 'estrada', m: 'The silver coupe drives forward along the coastal road toward the camera and through the curve, wheels turning, road motion blur, the camera tracks smoothly alongside at a low angle, sun flare sliding across the lens, car commercial' },
+    { f: 'filme', film: true, get m() { return t('v_film'); } },
     { f: 'seda', m: 'Slow cinematic orbit around the model as a warm wind lifts her long burnt-orange silk gown in slow motion, the fabric ripples and flows, her hair blows softly, golden grass sways, backlight flickers through the fabric, elegant natural motion' },
     { f: 'medusa', m: 'The glowing jellyfish pulses gently and glides upward through the dark water, its long tentacles trailing and swaying gracefully, tiny particles drift, light rays shimmer, the camera slowly drifts along with it, calm and majestic' },
     { f: 'perfume', m: 'Slow macro push in toward the perfume bottle, golden droplets fall in slow motion and splash softly on the wet black stone, light refractions dance through the amber glass, luxury commercial, smooth' },
@@ -923,13 +926,13 @@
     whale: 'The giant whale glides slowly forward through the clouds, its tail and fins moving gracefully, clouds drifting, birds flying, sunlight rays shifting, slow aerial camera move, majestic',
     rain: REEL[4].m
   };
-  const cine = $('#cine'), cAmb = $('.cine-amb', cine), cStill = $('.cine-still', cine), cVid = $('.cine-vid', cine), cTc = $('.cine-tc', cine), cDim = $('.cine-dim', cine), cPrompt = $('.cine-prompt', cine), cPlay = $('.cine-play', cine);
+  const cine = $('#cine'), cAmb = $('.cine-amb', cine), cStill = $('.cine-still', cine), cVid = $('.cine-vid', cine), cTc = $('.cine-tc', cine), cDim = $('.cine-dim', cine), cPrompt = $('.cine-prompt', cine), cPlay = $('.cine-play', cine), cSnd = $('.cine-snd', cine), cMade = $$('.cine-chip .mono', cine);
   const cReel = $$('.cine-reel button', cine), cBars = cReel.map(b => $('i', b));
-  let cI = 0, cPhase = 'idle', cT0 = 0, cSeen = false, cFr = -1, cTyped = -1;
+  let cI = 0, cPhase = 'idle', cT0 = 0, cSeen = false, cFr = -1, cTyped = -1, cLang = lang;
   cVid.addEventListener('ended', () => cineGo((cI + 1) % REEL.length));
   cVid.addEventListener('playing', () => {
     cine.classList.add('is-live'); cPhase = 'play';
-    cDim.textContent = `${cVid.videoWidth} × ${cVid.videoHeight} · 25 fps`;
+    cDim.textContent = `${cVid.videoWidth} × ${cVid.videoHeight} · ${REEL[cI].film ? 24 : 25} fps`;
     // warm the next cut, once, so it rolls at once
     const nx = REEL[(cI + 1) % REEL.length];
     if (!nx.warm && !thrifty) { nx.warm = true; new Image().src = nx.img; fetch(nx.vid).catch(() => {}); }
@@ -937,13 +940,24 @@
   function cineGo(i, now = performance.now()) {
     cI = i; const s = REEL[i];
     cReel.forEach((b, n) => { b.setAttribute('aria-pressed', n === i); cBars[n].style.transform = 'scaleX(' + (n < i ? 1 : 0) + ')'; });
-    cine.classList.remove('is-live', 'is-run', 'is-cut'); void cStill.offsetWidth;
+    cine.classList.remove('is-live', 'is-run', 'is-cut', 'is-clean'); void cStill.offsetWidth;
     cStill.src = s.img; cAmb.src = s.img; cine.classList.add('is-cut');
-    cVid.pause(); cVid.preload = 'auto'; cVid.src = s.vid;
+    cVid.pause(); cSound(false); cSnd.hidden = !s.film; cine.classList.toggle('is-film', !!s.film);
+    cMade.forEach(e => { e.hidden = ('film' in e.dataset) !== !!s.film; });
+    cVid.preload = 'auto'; cVid.src = s.vid;
     cPrompt.textContent = ''; cTyped = -1; cFr = -1; cTc.textContent = 'F 0000';
     cPhase = reduce ? 'wait' : 'still'; cT0 = now;
     cPlay.hidden = !reduce;
   }
+  // the film always opens silent; asking for the sound starts it over, so the quiet before the engine is heard too
+  function cSound(on) { cVid.muted = !on; cSnd.setAttribute('aria-pressed', on); }
+  cSnd.addEventListener('click', () => {
+    const on = cVid.muted; cSound(on); if (!on) return;
+    cVid.currentTime = 0;
+    if (cPhase !== 'play') { cPlay.hidden = true; cPhase = 'start'; cT0 = performance.now(); cine.classList.add('is-run'); }
+    cinePlay();
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) cVid.pause(); });
   function cinePlay() { const p = cVid.play(); if (p) p.catch(() => { cPhase = 'wait'; cPlay.hidden = false; }); }
   cReel.forEach((b, n) => b.addEventListener('click', () => cineGo(n)));
   cPlay.addEventListener('click', () => { cPlay.hidden = true; cPhase = 'run'; cT0 = performance.now() - 1e4; });
@@ -956,6 +970,7 @@
     }
     if (!visible) return;
     const tt = now - cT0, m = REEL[cI].m;
+    if (cLang !== lang) { cLang = lang; if (cTyped >= 0) cTyped = 0; }
     // every clip rolls the moment it is cut to; the motion prompt types itself over the moving frame
     if (cPhase === 'still') { cPhase = 'start'; cT0 = now; cine.classList.add('is-run'); cinePlay(); }
     else if ((cPhase === 'start' || cPhase === 'play') && cTyped < m.length) {
@@ -968,7 +983,9 @@
       if (tt > 1700) { cPhase = 'start'; cPrompt.textContent = m; cine.classList.add('is-run'); cinePlay(); }
     }
     if (cPhase === 'play') {
-      const d = cVid.duration || 5.8, ct = cVid.currentTime, fr = Math.floor(ct * 25);
+      const d = cVid.duration || 5.8, ct = cVid.currentTime, fr = Math.floor(ct * (REEL[cI].film ? 24 : 25));
+      // once it is read, the caption leaves the film alone: its title sits where the words were
+      cine.classList.toggle('is-clean', !!REEL[cI].film && ct > 6);
       if (fr !== cFr) { cFr = fr; cTc.textContent = 'F ' + String(fr).padStart(4, '0'); cBars[cI].style.transform = 'scaleX(' + (ct / d).toFixed(4) + ')'; }
     }
   }
