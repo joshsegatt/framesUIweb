@@ -77,7 +77,7 @@
 
 <section class="hero" id="top">
   <div class="stage" id="stage">
-    <div class="bgv" id="bgv" aria-hidden="true"><img class="is-on" src="/media/deserto.jpg" alt="" width="1280" height="704" decoding="async"><img alt="" width="1280" height="704" decoding="async"><video muted loop playsinline preload="auto" src="/media/deserto.mp4"></video></div>
+    <div class="bgv" id="bgv" aria-hidden="true"><img class="is-on" src="/media/deserto.jpg" alt="" width="1280" height="704" decoding="async"><img alt="" width="1280" height="704" decoding="async"><video muted loop playsinline preload="auto"><source src="/media/deserto.av1.mp4" type='video/mp4; codecs="av01.0.08M.10"'><source src="/media/deserto.mp4" type="video/mp4"></video></div>
     <canvas class="grid" id="grid" aria-hidden="true"></canvas>
     <span class="amb" id="amb" aria-hidden="true"><i></i><i></i></span>
     <div class="vignette" aria-hidden="true"></div>
@@ -102,10 +102,10 @@
       <div class="node-io"><ul></ul><ul><li class="io out">conditioning<i class="port out t-cond" data-type="CONDITIONING" data-port="prompt.out"></i></li></ul></div>
       <div class="node-body">
         <div class="seg" role="group" aria-label="Subject" data-i18n-aria="a_subject">
-          <button type="button" data-subject="desert" aria-pressed="true"><img src="/media/deserto.jpg" alt="" width="1280" height="704" decoding="async"><span data-i18n="s_desert">Desert</span></button>
-          <button type="button" data-subject="silk" aria-pressed="false"><img src="/media/reel/seda.jpg" alt="" width="1280" height="704" decoding="async"><span data-i18n="s_silk">Silk</span></button>
-          <button type="button" data-subject="whale" aria-pressed="false"><img src="/media/baleia.jpg" alt="" width="1280" height="704" decoding="async"><span data-i18n="s_whale">Whale</span></button>
-          <button type="button" data-subject="rain" aria-pressed="false"><img src="/media/reel/chuva.jpg" alt="" width="1280" height="704" decoding="async"><span data-i18n="s_rain">Rain</span></button>
+          <button type="button" data-subject="desert" aria-pressed="true"><img src="/media/deserto-t.webp" alt="" width="400" height="220" decoding="async"><span data-i18n="s_desert">Desert</span></button>
+          <button type="button" data-subject="silk" aria-pressed="false"><img src="/media/reel/seda-t.webp" alt="" width="400" height="220" decoding="async"><span data-i18n="s_silk">Silk</span></button>
+          <button type="button" data-subject="whale" aria-pressed="false"><img src="/media/baleia-t.webp" alt="" width="400" height="220" decoding="async"><span data-i18n="s_whale">Whale</span></button>
+          <button type="button" data-subject="rain" aria-pressed="false"><img src="/media/reel/chuva-t.webp" alt="" width="400" height="220" decoding="async"><span data-i18n="s_rain">Rain</span></button>
         </div>
         <p class="well prompt-text" id="promptText" role="button" tabindex="0" aria-label="Next scene" data-i18n-aria="a_next"></p>
       </div>
@@ -157,7 +157,7 @@
       <div class="node-img"><div class="shot" id="shot">
         <canvas id="out" width="768" height="432" aria-hidden="true"></canvas>
         <img id="outImg" src="/media/deserto.jpg" alt="Astronaut in the desert, made in FramesUI" width="1280" height="704" decoding="async">
-        <video id="outVid" muted loop playsinline preload="auto" src="/media/deserto.mp4" aria-hidden="true"></video>
+        <video id="outVid" muted loop playsinline preload="auto" aria-hidden="true"><source src="/media/deserto.av1.mp4" type='video/mp4; codecs="av01.0.08M.10"'><source src="/media/deserto.mp4" type="video/mp4"></video>
         <i class="scan" aria-hidden="true"></i>
         <span class="shot-tc mono" id="shotTc" aria-hidden="true">F 0000</span>
       </div></div>
@@ -284,7 +284,7 @@
     <div class="cine-screen">
       <img class="cine-still" src="/media/reel/estrada.jpg" alt="" width="1280" height="704" decoding="async">
       <video class="cine-vid" muted playsinline preload="none" width="1600" height="880" aria-hidden="true"></video>
-      <div class="cine-hud mono" aria-hidden="true"><span class="cine-tc">F 0000</span><span>1600 × 880 · 25 fps</span></div>
+      <div class="cine-hud mono" aria-hidden="true"><span class="cine-tc">F 0000</span><span class="cine-dim">1600 × 880 · 25 fps</span></div>
       <button class="cine-play" type="button" hidden data-i18n-aria="a_play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
       <figcaption class="cine-cap">
         <div class="cine-pipe" aria-hidden="true">
@@ -296,11 +296,11 @@
       </figcaption>
     </div>
     <div class="cine-reel" role="group" data-i18n-aria="a_reel" aria-label="Videos made in FramesUI">
-      <button type="button" data-ci="0"><img src="/media/reel/estrada.jpg" alt="" width="1280" height="704" loading="lazy" decoding="async"><span data-i18n="r_road">Road</span><i></i></button>
-      <button type="button" data-ci="1"><img src="/media/reel/seda.jpg" alt="" width="1280" height="704" loading="lazy" decoding="async"><span data-i18n="s_silk">Silk</span><i></i></button>
-      <button type="button" data-ci="2"><img src="/media/reel/medusa.jpg" alt="" width="1280" height="704" loading="lazy" decoding="async"><span data-i18n="r_jelly">Jellyfish</span><i></i></button>
-      <button type="button" data-ci="3"><img src="/media/reel/perfume.jpg" alt="" width="1280" height="704" loading="lazy" decoding="async"><span data-i18n="r_perfume">Perfume</span><i></i></button>
-      <button type="button" data-ci="4"><img src="/media/reel/chuva.jpg" alt="" width="1280" height="704" loading="lazy" decoding="async"><span data-i18n="s_rain">Rain</span><i></i></button>
+      <button type="button" data-ci="0"><img src="/media/reel/estrada-t.webp" alt="" width="400" height="220" loading="lazy" decoding="async"><span data-i18n="r_road">Road</span><i></i></button>
+      <button type="button" data-ci="1"><img src="/media/reel/seda-t.webp" alt="" width="400" height="220" loading="lazy" decoding="async"><span data-i18n="s_silk">Silk</span><i></i></button>
+      <button type="button" data-ci="2"><img src="/media/reel/medusa-t.webp" alt="" width="400" height="220" loading="lazy" decoding="async"><span data-i18n="r_jelly">Jellyfish</span><i></i></button>
+      <button type="button" data-ci="3"><img src="/media/reel/perfume-t.webp" alt="" width="400" height="220" loading="lazy" decoding="async"><span data-i18n="r_perfume">Perfume</span><i></i></button>
+      <button type="button" data-ci="4"><img src="/media/reel/chuva-t.webp" alt="" width="400" height="220" loading="lazy" decoding="async"><span data-i18n="s_rain">Rain</span><i></i></button>
     </div>
   </figure>
 </section>

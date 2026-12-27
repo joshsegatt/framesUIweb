@@ -183,8 +183,20 @@
     whale: { f: 'baleia', seed: 21, w: 1536, h: 864, vs: 11, dur: '5', prompt: 'Cinematic surreal wide shot, a gigantic humpback whale gliding through golden clouds above a misty mountain valley with a tiny village at sunrise, god rays, birds flying beside it, awe, volumetric light, matte film color grade, photorealistic, IMAX' },
     rain: { f: 'chuva', dir: 'reel/', seed: 404, w: 1344, h: 768, vs: 22, dur: '5.8', prompt: 'Extreme cinematic close-up of a young woman in heavy night rain in a neon-lit city, water running down her face, amber and teal neon reflections in her eyes, anamorphic oval bokeh, skin texture, moody, 85mm lens, shot on 35mm film, cinematic color grade' }
   };
+  // Every clip ships as AV1 and, for browsers without it, H.264. The reel's five also have a small cut (1120 × 616, "-s")
+  // for the wall, the hero, the Cue demo and phones; only the cinema stage on a large screen plays the 1600 × 880 one.
+  const AV1 = document.createElement('video').canPlayType('video/mp4; codecs="av01.0.08M.10"') !== '';
+  const thrifty = !!(navigator.connection && navigator.connection.saveData), small = thrifty || matchMedia('(max-width: 820px)').matches;
+  const clip = p => p + (AV1 ? '.av1.mp4' : '.mp4');
+  const plays = (v, src) => (v.currentSrc || v.src).endsWith(src);
+  // a browser that says it plays AV1 and then can't gets the H.264 file
+  document.addEventListener('error', e => {
+    const v = e.target;
+    if (v.tagName !== 'VIDEO' || !v.error || v.error.code < 3 || !v.src.includes('.av1.mp4')) return;
+    v.src = v.src.replace('.av1.mp4', '.mp4'); const p = v.play(); if (p) p.catch(() => {});
+  }, true);
   const SKEYS = Object.keys(SCENES);
-  for (const k of SKEYS) { const s = SCENES[k]; s.img = `/media/${s.dir || ''}${s.f}.jpg`; s.vid = `/media/${s.dir || ''}${s.f}.mp4`; s.dim = s.w + ' × ' + s.h; }
+  for (const k of SKEYS) { const s = SCENES[k], b = `/media/${s.dir || ''}${s.f}`; s.img = b + '.jpg'; s.thumb = b + '-t.webp'; s.vid = clip(s.dir ? b + '-s' : b); s.dim = s.w + ' × ' + s.h; }
   const still = k => { const s = SCENES[k]; if (!s.im) { s.im = new Image(); s.im.decoding = 'async'; s.im.src = s.img; s.ready = s.im.decode().catch(() => {}); } return s; };
   still('desert');
   addEventListener('load', () => (window.requestIdleCallback || setTimeout)(() => SKEYS.forEach(still)), { once: true });
@@ -421,7 +433,7 @@
     if (auto) { clearTimeout(autoT); autoT = setTimeout(director, vidMode() ? 6200 : 1600); }
     nodes.frame.el.classList.remove('is-rendering');
     if (vidMode() && !reduce) {
-      if (!outVid.src.endsWith(s.vid)) outVid.src = s.vid;
+      if (!plays(outVid, s.vid)) outVid.src = s.vid;
       outVid.currentTime = 0;
       const p = outVid.play(); if (p) p.catch(() => {});
     }
@@ -902,7 +914,7 @@
     { f: 'perfume', m: 'Slow macro push in toward the perfume bottle, golden droplets fall in slow motion and splash softly on the wet black stone, light refractions dance through the amber glass, luxury commercial, smooth' },
     { f: 'chuva', m: 'Heavy rain falls in slow motion, water runs down her face, she slowly lifts her eyes to look straight into the camera and blinks, neon bokeh shimmers behind her, very slow push in, subtle natural motion' }
   ];
-  for (const r of REEL) { r.img = `/media/reel/${r.f}.jpg`; r.vid = `/media/reel/${r.f}.mp4`; }
+  for (const r of REEL) { r.img = `/media/reel/${r.f}.jpg`; r.vid = clip(`/media/reel/${r.f}${small ? '-s' : ''}`); }
   // motion prompts for the wall's video tiles (silk and rain are the same clips as the reel)
   const MOTION = {
     desert: 'The astronaut walks steadily away from the camera toward the glowing portal, footsteps pressing into the sand, dust drifting in the wind, the portal light gently pulsing, slow cinematic dolly forward, smooth natural motion',
@@ -910,13 +922,16 @@
     whale: 'The giant whale glides slowly forward through the clouds, its tail and fins moving gracefully, clouds drifting, birds flying, sunlight rays shifting, slow aerial camera move, majestic',
     rain: REEL[4].m
   };
-  const cine = $('#cine'), cAmb = $('.cine-amb', cine), cStill = $('.cine-still', cine), cVid = $('.cine-vid', cine), cTc = $('.cine-tc', cine), cPrompt = $('.cine-prompt', cine), cPlay = $('.cine-play', cine);
+  const cine = $('#cine'), cAmb = $('.cine-amb', cine), cStill = $('.cine-still', cine), cVid = $('.cine-vid', cine), cTc = $('.cine-tc', cine), cDim = $('.cine-dim', cine), cPrompt = $('.cine-prompt', cine), cPlay = $('.cine-play', cine);
   const cReel = $$('.cine-reel button', cine), cBars = cReel.map(b => $('i', b));
   let cI = 0, cPhase = 'idle', cT0 = 0, cSeen = false, cFr = -1, cTyped = -1;
   cVid.addEventListener('ended', () => cineGo((cI + 1) % REEL.length));
   cVid.addEventListener('playing', () => {
     cine.classList.add('is-live'); cPhase = 'play';
-    fetch(REEL[(cI + 1) % REEL.length].vid).catch(() => {}); // warm the next cut so it rolls at once
+    cDim.textContent = `${cVid.videoWidth} × ${cVid.videoHeight} · 25 fps`;
+    // warm the next cut, once, so it rolls at once
+    const nx = REEL[(cI + 1) % REEL.length];
+    if (!nx.warm && !thrifty) { nx.warm = true; new Image().src = nx.img; fetch(nx.vid).catch(() => {}); }
   });
   function cineGo(i, now = performance.now()) {
     cI = i; const s = REEL[i];
@@ -1033,13 +1048,16 @@
       T.fig.classList.toggle('is-open', o); ROWS.forEach(Q => { Q.hover = false; }); R.hover = o;
     }));
   });
+  // a tile's clip loads when it is about to enter and plays only while it is on screen
+  function tileVid(T) {
+    if (!T.vid) return;
+    if (!madeOn || madePaused || !T.shown) { T.vid.pause(); return; }
+    if (!T.vid.getAttribute('src')) T.vid.src = T.vid.dataset.src;
+    const p = T.vid.play(); if (p) p.catch(() => {});
+  }
   function madeVids(on) {
     madeOn = on;
-    ROWS.forEach(R => R.tiles.forEach(T => {
-      if (!T.vid) return;
-      if (on && !madePaused) { if (!T.vid.getAttribute('src')) T.vid.src = T.vid.dataset.src; const p = T.vid.play(); if (p) p.catch(() => {}); }
-      else T.vid.pause();
-    }));
+    ROWS.forEach(R => R.tiles.forEach(tileVid));
   }
   madeBtn.addEventListener('click', () => {
     madePaused = !madePaused; madeBtn.setAttribute('aria-pressed', madePaused);
@@ -1047,7 +1065,7 @@
     madeVids(madeOn);
   });
   function stepMade(dt, visible) {
-    if (visible !== madeOn) madeVids(visible);
+    if (visible !== madeOn && (!visible || reduce)) madeVids(visible);
     if (!visible || reduce) return;
     const vw = innerWidth, s = dt / 1000, boost = 1 + Math.min(4, Math.abs(vel) * .12);
     ROWS.forEach(R => {
@@ -1056,10 +1074,12 @@
       R.tiles.forEach(T => {
         const x = ((T.x + R.s) % R.total + R.total) % R.total - R.lead;
         const show = x < vw + 20 && x + T.w > -20;
-        if (show !== T.shown) { T.fig.style.visibility = show ? '' : 'hidden'; T.shown = show; }
+        if (show !== T.shown) { T.fig.style.visibility = show ? '' : 'hidden'; T.shown = show; if (madeOn) tileVid(T); }
+        if (T.vid && !show && !madePaused && x < vw + 500 && x + T.w > -500 && !T.vid.getAttribute('src')) { T.vid.preload = 'auto'; T.vid.src = T.vid.dataset.src; }
         if (show) T.fig.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)';
       });
     });
+    if (!madeOn) madeVids(true);
   }
 
   /* ================= statement ================= */
@@ -1307,22 +1327,22 @@
         next: ['Expandir o barco de papel', 'Reiluminar o barco de papel', 'Adicionar reflexo no fundo preto'],
         src: 'Uma rodada real do Cue no FramesUI: as palavras dele, o plano e as imagens que ele fez.' },
       steps: [{ tone: 'change', ic: 'sun', out: '/media/cue/boat-night.webp', ms: 2200 }, { tone: 'finish', ic: 'cut', out: '/media/cue/boat-cutout.webp', cut: true, ms: 900 }] },
-    { k: 'whale', thumb: '/media/baleia.jpg',
+    { k: 'whale', thumb: SCENES.whale.thumb,
       en: { pick: 'A whale that moves', me: 'a giant whale flying over the clouds at sunrise, then make it move', act: [], say: 'I’ll create the whale above the clouds, then animate it for 5 seconds.',
         steps: ['Create image · Z-Image Turbo, 16:9', 'Animate · from step 1 · LTX 2.3, 5 s'], done: 'The whale glides through the clouds: 5 seconds at 1280 × 704.',
         src: 'Example request. The picture and the clip are real FramesUI renders (Z-Image Turbo + LTX 2.3).' },
       pt: { pick: 'Uma baleia que se mexe', me: 'qero uma baleia gigante voando nas nuvens no nascer do sol e dps faz ela se mexer', act: [], say: 'Vou criar a baleia sobre as nuvens e depois animar por 5 segundos.',
         steps: ['Criar imagem · Z-Image Turbo, 16:9', 'Animar · a partir do passo 1 · LTX 2.3, 5 s'], done: 'A baleia desliza pelas nuvens: 5 segundos em 1280 × 704.',
         src: 'Pedido de exemplo. A imagem e o vídeo são renders reais do FramesUI (Z-Image Turbo + LTX 2.3).' },
-      steps: [{ tone: 'create', ic: 'img', out: '/media/baleia.jpg', ms: 1700 }, { tone: 'create', ic: 'film', out: '/media/baleia.mp4', vid: true, ms: 2600 }] },
-    { k: 'rain', thumb: '/media/reel/chuva.jpg',
+      steps: [{ tone: 'create', ic: 'img', out: '/media/baleia.jpg', ms: 1700 }, { tone: 'create', ic: 'film', out: SCENES.whale.vid, img: SCENES.whale.img, vid: true, ms: 2600 }] },
+    { k: 'rain', thumb: SCENES.rain.thumb,
       en: { pick: 'Portrait in the rain', me: 'close-up portrait in neon rain, and make her look at the camera slowly', act: [], say: 'I’ll make the portrait, then animate it: rain in slow motion, a slow turn of the eyes.',
         steps: ['Create image · Z-Image Turbo, 16:9', 'Animate · from step 1 · LTX 2.3, 5.8 s'], done: 'Done: she turns her eyes to the camera as the rain falls. 5.8 seconds at 1280 × 704.',
         src: 'Example request. The picture and the clip are real FramesUI renders (Z-Image Turbo + LTX 2.3).' },
       pt: { pick: 'Retrato na chuva', me: 'retrato bem de perto na chuva neon, e faz ela olhar pra câmera devagar', act: [], say: 'Vou fazer o retrato e depois animar: chuva em câmera lenta e um olhar devagar para a câmera.',
         steps: ['Criar imagem · Z-Image Turbo, 16:9', 'Animar · a partir do passo 1 · LTX 2.3, 5,8 s'], done: 'Pronto: ela vira os olhos para a câmera enquanto a chuva cai. 5,8 segundos em 1280 × 704.',
         src: 'Pedido de exemplo. A imagem e o vídeo são renders reais do FramesUI (Z-Image Turbo + LTX 2.3).' },
-      steps: [{ tone: 'create', ic: 'img', out: '/media/reel/chuva.jpg', ms: 1700 }, { tone: 'create', ic: 'film', out: '/media/reel/chuva.mp4', vid: true, ms: 2600 }] }
+      steps: [{ tone: 'create', ic: 'img', out: '/media/reel/chuva.jpg', ms: 1700 }, { tone: 'create', ic: 'film', out: SCENES.rain.vid, img: SCENES.rain.img, vid: true, ms: 2600 }] }
   ];
   const cueSec = $('#cue'), cuePet = $('#cuePet'), cueState = $('#cueState');
   const cueCard = $('#cueCard'), cqAsk = $('#cqAsk'), cqCtx = $('#cqCtx'), cqField = $('#cqField'), cqSend = $('#cqSend'), cqNote = $('#cqNote'), cqSay = $('#cqSay');
@@ -1371,7 +1391,7 @@
     if (L && L.out) st = { ...st, out: L.out[k] };
     let m;
     if (st.vid && !reduce) { m = document.createElement('video'); m.muted = true; m.loop = true; m.playsInline = true; m.src = st.out; }
-    else { m = new Image(); m.alt = ''; m.src = st.vid ? st.out.replace('.mp4', '.jpg') : st.out; }
+    else { m = new Image(); m.alt = ''; m.src = st.vid ? st.img : st.out; }
     m.className = 'cq-out'; m.style.setProperty('--dev', (ms || 0) + 'ms'); th.prepend(m);
     return m;
   }
