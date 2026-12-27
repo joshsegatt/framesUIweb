@@ -17,7 +17,7 @@
     en: {
       skip: 'Skip to content', nav_how: 'How it works', nav_video: 'Video', nav_local: 'Local', nav_dl: 'Download',
       h1a: 'AI images and video.', h1b: 'On your own computer.',
-      lede: 'No cloud, no subscription, no server queue: your graphics card does the work. Write a sentence and generate; open the nodes in the Workflow tab when you want to change how it is made.', cta_meta1: 'Windows 10 and 11 · NVIDIA and AMD', cta_meta2: 'Free and open source, GPL-3.0 · Beta', nav_docs: 'Docs',
+      lede: 'Local by default, no subscription, no server queue: your graphics card does the work. Write a sentence and generate; open the nodes in the Workflow tab when you want to change how it is made.', cta_meta1: 'Windows 10 and 11 · NVIDIA and AMD', cta_meta2: 'Free and open source, GPL-3.0 · Beta 0.27', nav_docs: 'Docs',
       cta: 'Download for Windows', note_play: 'pick a scene, press play', note_drag: 'now drag a node', note_tap: 'it is live, pick a scene', a_next: 'Next scene', a_lang: 'Language', a_sections: 'Sections', a_subject: 'Scene', a_untangle: 'A tangled twelve-node graph untangles into four nodes as you scroll', a_reel: 'Videos made in FramesUI', a_play: 'Play', ci_img: 'Image', ci_mot: 'Motion', w_steps: 'steps', w_pause: 'Pause', w_play: 'Play', mk_t2i: 'Text to image', mk_ref: 'From a reference', mk_style: 'In the look of a reference', mk_i2v: 'Image to video',
       made_h: 'Everything here came out of FramesUI.', made_p: 'Text to image, a face or a product carried into new scenes, a look borrowed from another picture, and image to video. Point at a frame to read the prompt that made it.', note_dl: 'starts here',
       n_prompt: 'Prompt', n_look: 'Latent', n_sample: 'Sample', n_frame: 'Frame', n_model: 'Model',
@@ -30,7 +30,7 @@
       u_nodes: 'nodes', u_missing: 'missing', u_t_h: 'Missing node type', u_t_p: 'LoRA Loader is not installed. Install it, restart, then queue again.', h_prompt: 'Prompt text', h_model: 'Load model', h_sample: 'Sampler', h_frame: 'Save image', f_seed: 'Seed',
       v_h: 'One frame is an image. The next one is video.',
       v_p: 'Text to video and image to video sit next to your images, with Wan 2.2 or, with sound, LTX 2.3. Every frame here is real: pictures made with Z-Image and set in motion with LTX 2.3, all inside FramesUI.',
-      statement: 'Your GPU. Your files. Your graph. Everything runs on your computer, and your images, videos and texts never leave the PC.',
+      statement: 'Your GPU. Your files. Your graph. Everything runs on your computer, and what you make stays on your PC unless you choose a paid model.',
       keys: ['GPU.', 'files.', 'graph.'],
       c_h: 'Start with one sentence.', c_p: 'Free and open source. Windows 10 and 11 or Linux (beta), NVIDIA and AMD cards, about 25 GB free.', cta_linux: 'Linux (beta):',
       foot_note: 'The graph runs in your browser. The images and videos were made in FramesUI.',
@@ -52,21 +52,21 @@
       mr_install: 'Install', mr_help: 'Troubleshooting', mr_rel: 'Releases',
       sp_h: 'The details.', sp_p: 'Tested on an AMD Radeon RX 9070 and an NVIDIA GeForce RTX 5070 Ti, both with 16 GB.',
       sp1_k: 'Cards', sp1_d: 'GeForce RTX or GTX, Radeon RX 7000 or 9000, on Windows 10 and 11 (64-bit) or Linux (beta).',
-      sp2_k: 'Disk', sp2_d: 'free: the engine takes close to 10 GB, and each image model 6 to 12 GB.',
+      sp2_k: 'Disk', sp2_d: 'free: the engine takes close to 10 GB, and each image model 5 to 20 GB.',
       sp3_k: 'Models', sp3_d: 'and Krea-2 for images, FLUX.2 Klein 4B to edit, Wan 2.2 and LTX 2.3 for video.',
       sp4_k: 'Templates', sp4_d: 'ready-made workflows from the engine, each marked fits, slow or does not fit on your card.',
       sp5_d: 'workflows open in the node editor, including the ones inside .png images.',
-      sp6_k: 'Languages', sp7_k: 'Privacy', sp7_d: 'the engine listens only on your computer, and nothing you make leaves it.',
+      sp6_k: 'Languages', sp7_k: 'Privacy', sp7_d: 'the engine listens only on your computer, and what you make stays there unless you choose a paid model.',
       sp8_k: 'License', sp8_d: 'free and open source. The engine is Frames Engine, built on ComfyUI and kept in step with it.',
       nav_app: 'The app', ap_h: 'A simple screen in front. The graph one click behind.',
       ap1_h: 'Write it. Press Generate.', ap1_p: 'In the recording: Z-Image Turbo, 8 steps, a 1344 × 768 image in 3 seconds.',
       ap2_h: 'Video on the same screen.', ap2_p: 'Open a ready-made workflow such as LTX 2.3 image to video and you get only its fields: image, format, duration, seed.',
-      ap3_h: 'The nodes, when you want them.', ap3_p: 'The Workflow tab is the full node editor. Drop a ComfyUI workflow in API format and it opens as it is.',
-      ap_src: 'Real screens from FramesUI 0.9, on a GeForce RTX 5070 Ti and a Radeon RX 9070, both with 16 GB.',
+      ap3_h: 'The nodes, when you want them.', ap3_p: 'The Workflow tab is the full node editor. Drop a ComfyUI workflow, a .json or a .png, and it opens there.',
+      ap_src: 'Real screens from FramesUI, on a GeForce RTX 5070 Ti and a Radeon RX 9070, both with 16 GB.',
       ap_a0: 'FramesUI generating an image from one sentence', ap_a1: 'FramesUI Video tab with the LTX 2.3 image to video workflow open as a simple form', ap_a2: 'FramesUI Workflow tab showing the node editor with a ten-node workflow',
       mi_carousel: 'Carousel', mi_carousel_d: 'An Instagram carousel from a topic, with the slides in one look and the text set for you.',
       mi_agent: 'Cue, the agent', mi_agent_d: 'Say what you want. Cue plans the steps, you approve, and it checks the result.',
-      nav_cue: 'Cue', cu_k: 'New in 0.9 · the agent', cu_h: 'Meet Cue. Say it your way.',
+      nav_cue: 'Cue', cu_k: 'The agent in FramesUI', cu_h: 'Meet Cue. Say it your way.',
       cu_p: 'Cue reads what you ask, looks at your image and writes a plan. Nothing runs until you say so, and every step is checked when it is done. All of it on your graphics card.',
       cu1_h: 'Plans first', cu1_p: 'You read the steps, change them or drop one, then run.',
       cu2_h: 'Sees your image', cu2_p: 'Qwen3-VL 4B looks before it plans and checks after.',
@@ -76,13 +76,13 @@
       cu_open: 'Open image', cu_attach: 'Attach', cu_review: 'Review before running', cu_wiki: 'Wikipedia', cu_ph: 'Describe your idea or add a reference...', cu_ph_open: 'What should the agent do with this image, or make new?',
       cu_m_idle: 'idle', cu_m_listening: 'listening', cu_m_thinking: 'thinking', cu_m_working: 'working', cu_m_happy: 'done',
       mc_new: 'New: Cue, the agent', mc_new_d: 'Say it your way. Cue plans, you approve, it checks.', mc_meet: 'Meet Cue',
-      title: 'FramesUI: free local AI image and video generator for Windows',
-      desc: 'Make AI images and video on your own PC with your NVIDIA or AMD card. Free and open source, no cloud and no subscription. Opens ComfyUI workflows.'
+      title: 'FramesUI: free local AI image and video generator for Windows and Linux',
+      desc: 'Make AI images and video on your own PC with your NVIDIA or AMD card. Free and open source, local by default, no subscription. Opens ComfyUI workflows.'
     },
     pt: {
       skip: 'Pular para o conteúdo', nav_how: 'Como funciona', nav_video: 'Vídeo', nav_local: 'Local', nav_dl: 'Baixar',
       h1a: 'Imagem e vídeo com IA.', h1b: 'No seu computador.',
-      lede: 'Sem nuvem, sem assinatura e sem fila de servidor: a sua placa de vídeo faz o trabalho. Escreva uma frase e gere; abra os nós na aba Fluxo quando quiser mudar como é feito.', cta_meta1: 'Windows 10 e 11 · NVIDIA e AMD', cta_meta2: 'Grátis e de código aberto, GPL-3.0 · Beta', nav_docs: 'Documentação',
+      lede: 'Local por padrão, sem assinatura e sem fila de servidor: a sua placa de vídeo faz o trabalho. Escreva uma frase e gere; abra os nós na aba Fluxo quando quiser mudar como é feito.', cta_meta1: 'Windows 10 e 11 · NVIDIA e AMD', cta_meta2: 'Grátis e de código aberto, GPL-3.0 · Beta 0.27', nav_docs: 'Documentação',
       cta: 'Baixar para Windows', note_play: 'escolhe e dá play', note_drag: 'agora arrasta um nó', note_tap: 'tá vivo, escolhe uma cena', a_next: 'Próxima cena', a_lang: 'Idioma', a_sections: 'Seções', a_subject: 'Cena', a_untangle: 'Um grafo emaranhado de doze nós se desfaz em quatro conforme você rola', a_reel: 'Vídeos feitos no FramesUI', a_play: 'Reproduzir', ci_img: 'Imagem', ci_mot: 'Movimento', w_steps: 'passos', w_pause: 'Pausar', w_play: 'Continuar', mk_t2i: 'Texto para imagem', mk_ref: 'Com uma referência', mk_style: 'No visual de uma referência', mk_i2v: 'Imagem para vídeo',
       made_h: 'Tudo aqui saiu do FramesUI.', made_p: 'Texto para imagem, um rosto ou um produto levado para outras cenas, o visual emprestado de outra foto, e imagem para vídeo. Aponte para um quadro para ler o prompt que o criou.', note_dl: 'começa aqui',
       n_prompt: 'Prompt', n_look: 'Latente', n_sample: 'Amostra', n_frame: 'Frame', n_model: 'Modelo',
@@ -95,7 +95,7 @@
       u_nodes: 'nós', u_missing: 'faltando', u_t_h: 'Tipo de nó ausente', u_t_p: 'O LoRA Loader não está instalado. Instale, reinicie e mande de novo.', h_prompt: 'Texto do prompt', h_model: 'Carregar modelo', h_sample: 'Amostrador', h_frame: 'Salvar imagem', f_seed: 'Seed',
       v_h: 'Um frame é uma imagem. O próximo já é vídeo.',
       v_p: 'Texto para vídeo e imagem para vídeo ficam ao lado das suas imagens, com Wan 2.2 ou, com som, LTX 2.3. Todo frame aqui é real: imagens feitas com Z-Image e postas em movimento com LTX 2.3, tudo dentro do FramesUI.',
-      statement: 'Sua GPU. Seus arquivos. Seu grafo. Tudo roda no seu computador, e suas imagens, vídeos e textos nunca saem do PC.',
+      statement: 'Sua GPU. Seus arquivos. Seu grafo. Tudo roda no seu computador, e o que você cria fica no seu PC, a não ser que você escolha um modelo pago.',
       keys: ['GPU.', 'arquivos.', 'grafo.'],
       c_h: 'Comece com uma frase.', c_p: 'Grátis e de código aberto. Windows 10 e 11 ou Linux (beta), placas NVIDIA e AMD, cerca de 25 GB livres.', cta_linux: 'Linux (beta):',
       foot_note: 'O grafo roda no seu navegador. As imagens e os vídeos foram feitos no FramesUI.',
@@ -117,21 +117,21 @@
       mr_install: 'Instalar', mr_help: 'Solução de problemas', mr_rel: 'Versões',
       sp_h: 'Os detalhes.', sp_p: 'Testado numa AMD Radeon RX 9070 e numa NVIDIA GeForce RTX 5070 Ti, as duas de 16 GB.',
       sp1_k: 'Placas', sp1_d: 'GeForce RTX ou GTX, Radeon RX 7000 ou 9000, no Windows 10 e 11 (64 bits) ou no Linux (beta).',
-      sp2_k: 'Disco', sp2_d: 'livres: o motor ocupa perto de 10 GB, e cada modelo de imagem, de 6 a 12 GB.',
+      sp2_k: 'Disco', sp2_d: 'livres: o motor ocupa perto de 10 GB, e cada modelo de imagem, de 5 a 20 GB.',
       sp3_k: 'Modelos', sp3_d: 'e Krea-2 para imagem, FLUX.2 Klein 4B para editar, Wan 2.2 e LTX 2.3 para vídeo.',
       sp4_k: 'Fluxos prontos', sp4_d: 'do motor, cada um marcado: cabe, fica lento ou não cabe na sua placa.',
       sp5_d: 'os fluxos abrem no editor de nós, inclusive os que vêm dentro de imagens .png.',
-      sp6_k: 'Idiomas', sp7_k: 'Privacidade', sp7_d: 'o motor só escuta no seu computador, e nada do que você faz sai dele.',
+      sp6_k: 'Idiomas', sp7_k: 'Privacidade', sp7_d: 'o motor só escuta no seu computador, e o que você cria fica nele, a não ser que você escolha um modelo pago.',
       sp8_k: 'Licença', sp8_d: 'grátis e de código aberto. O motor é o Frames Engine, feito sobre o ComfyUI e acompanhando as versões dele.',
       nav_app: 'O app', ap_h: 'Uma tela simples na frente. O grafo a um clique.',
       ap1_h: 'Escreva. Aperte Gerar.', ap1_p: 'Pode escrever em português: o FramesUI traduz no seu computador. Na gravação, uma imagem 1344 × 768 em 8 passos e 6 segundos.',
       ap2_h: 'Vídeo na mesma tela.', ap2_p: 'Abra um fluxo pronto, como LTX 2.3 imagem para vídeo, e você vê só os campos dele: imagem, formato, duração, seed.',
-      ap3_h: 'Os nós, quando você quiser.', ap3_p: 'A aba Fluxo é o editor de nós completo. Solte um workflow do ComfyUI em formato API e ele abre como está.',
-      ap_src: 'Telas reais do FramesUI 0.9, numa GeForce RTX 5070 Ti e numa Radeon RX 9070, as duas de 16 GB.',
+      ap3_h: 'Os nós, quando você quiser.', ap3_p: 'A aba Fluxo é o editor de nós completo. Solte um workflow do ComfyUI, em .json ou .png, e ele abre ali.',
+      ap_src: 'Telas reais do FramesUI, numa GeForce RTX 5070 Ti e numa Radeon RX 9070, as duas de 16 GB.',
       ap_a0: 'O FramesUI gerando uma imagem a partir de uma frase', ap_a1: 'Aba Vídeo do FramesUI com o fluxo LTX 2.3 imagem para vídeo aberto como um formulário simples', ap_a2: 'Aba Fluxo do FramesUI mostrando o editor de nós com um fluxo de dez nós',
       mi_carousel: 'Carrossel', mi_carousel_d: 'Um carrossel do Instagram a partir de um tema, com os slides no mesmo visual e o texto já diagramado.',
       mi_agent: 'Cue, o agente', mi_agent_d: 'Diga o que quer. O Cue monta os passos, você aprova e ele confere o resultado.',
-      nav_cue: 'Cue', cu_k: 'Novo na 0.9 · o agente', cu_h: 'Conheça o Cue. Peça do seu jeito.',
+      nav_cue: 'Cue', cu_k: 'O agente do FramesUI', cu_h: 'Conheça o Cue. Peça do seu jeito.',
       cu_p: 'O Cue lê o que você pede, olha a sua imagem e monta um plano. Nada roda antes do seu sim, e cada passo é conferido quando termina. Tudo na sua placa de vídeo.',
       cu1_h: 'Plano primeiro', cu1_p: 'Você lê os passos, muda ou tira um, e só então executa.',
       cu2_h: 'Enxerga a imagem', cu2_p: 'O Qwen3-VL 4B olha antes de planejar e confere depois.',
@@ -142,7 +142,7 @@
       cu_m_idle: 'em espera', cu_m_listening: 'ouvindo', cu_m_thinking: 'analisando', cu_m_working: 'gerando', cu_m_happy: 'pronto',
       mc_new: 'Novo: Cue, o agente', mc_new_d: 'Peça do seu jeito. O Cue planeja, você aprova, ele confere.', mc_meet: 'Conhecer o Cue',
       title: 'FramesUI: gerador de imagem e vídeo com IA grátis, no seu PC',
-      desc: 'Crie imagens e vídeos com IA no seu próprio PC, com sua placa NVIDIA ou AMD. Grátis e de código aberto, sem nuvem e sem assinatura. Abre workflows do ComfyUI.'
+      desc: 'Crie imagens e vídeos com IA no seu próprio PC, com sua placa NVIDIA ou AMD. Grátis e de código aberto, local por padrão e sem assinatura. Abre workflows do ComfyUI.'
     }
   };
   let lang = 'en';
@@ -1077,13 +1077,13 @@
   /* ================= product menu ================= */
   // Every entry is a page of the docs; hovering one shows that screen of the app on the card at the left.
   const MENU = [
-    ['mn_create', [['mi_agent', 'agent', 'A:agent', '1.5 58% 40%'], ['mi_carousel', 'carousel', 'carousel', '1.5 78% 38%'], ['mi_image', 'first-image', 'result', '2 45% 20%'], ['mi_video', 'video', 'video', '2 45% 20%'], ['mi_styles', 'styles', 'styles', '1.9 40% 70%'], ['mi_prompts', 'prompts', '@reel/seda']]],
-    ['mn_change', [['mi_edit', 'edit', 'edited', '2 45% 20%'], ['mi_upscale', 'upscale', 'upscale', '1.8 45% 20%'], ['mi_cutout', 'remove-background', 'cutout', '2 45% 22%']]],
-    ['mn_build', [['mi_nodes', 'node-editor', 'editor', '1.7 50% 35%'], ['mi_templates', 'templates', 'templates', '1.6 62% 42%'], ['mi_comfy', 'comfyui-workflows', 'simple-mode', '1.7 38% 25%']]],
-    ['mn_manage', [['mi_models', 'models', 'models', '1.7 32% 22%'], ['mi_ext', 'extensions', 'extensions', '1.7 38% 24%'], ['mi_card', 'your-card', 'home', '1.6 55% 25%']]],
+    ['mn_create', [['mi_agent', 'agent', 'agent', '1.5 58% 40%'], ['mi_carousel', 'carousel', 'carousel', '1.5 100% 30%'], ['mi_image', 'first-image', 'result', '1.75 29% 14%'], ['mi_video', 'video', 'video', '1.7 28% 12%'], ['mi_styles', 'styles', 'styles', '1.9 40% 70%'], ['mi_prompts', 'prompts', '@reel/seda']]],
+    ['mn_change', [['mi_edit', 'edit', 'edited', '2 32% 12%'], ['mi_upscale', 'upscale', 'upscale', '1.5 24% 10%'], ['mi_cutout', 'remove-background', 'cutout', '2 32% 12%']]],
+    ['mn_build', [['mi_nodes', 'node-editor', 'editor', '1.7 50% 35%'], ['mi_templates', 'templates', 'templates', '1.6 62% 42%'], ['mi_comfy', 'comfyui-workflows', 'simple-mode', '1.5 18% 12%']]],
+    ['mn_manage', [['mi_models', 'models', 'models', '1.7 15% 8%'], ['mi_ext', 'extensions', 'extensions', '1.6 57% 22%'], ['mi_card', 'your-card', 'home', '1.25 35% 10%']]],
   ];
-  const PT_SHOTS = new Set(['result', 'video', 'styles', 'upscale', 'editor', 'templates', 'simple-mode', 'models', 'extensions', 'home', 'settings', 'edit', 'edited']);
-  const mShot = s => s[0] === '@' ? `/media/${s.slice(1)}.jpg` : s.startsWith('A:') ? `/media/app/${lang === 'pt' ? 'pt-BR' : 'en'}/${s.slice(2)}.jpg` : `/media/${lang === 'pt' && PT_SHOTS.has(s) ? 'pt-BR' : 'en'}/${s}.jpg`;
+  const PT_SHOTS = new Set(['agent', 'carousel', 'cutout', 'result', 'video', 'styles', 'upscale', 'editor', 'templates', 'simple-mode', 'models', 'extensions', 'home', 'settings', 'edit', 'edited']);
+  const mShot = s => s[0] === '@' ? `/media/${s.slice(1)}.jpg` : `/media/${lang === 'pt' && PT_SHOTS.has(s) ? 'pt-BR' : 'en'}/${s}.jpg`;
   const GH = 'https://github.com/joshsegatt/FramesUI';
   const UP = '<svg viewBox="0 0 256 256" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg>';
   const mega = $('#mega'), pmBtn = $('#pmBtn'), mnBtn = $('#mnBtn'), scrim = $('#megaScrim'), mCard = $('#megaCard'), mImgs = $$('.mega-media img', mega);

@@ -15,11 +15,23 @@ Drag it into the **Workflow** tab, or press <kbd>Ctrl</kbd> + <kbd>O</kbd>. Thes
 - a `.png` image made in ComfyUI, with the workflow inside;
 - a `.frames` file.
 
-Subgraphs open as normal nodes. Notes, reroutes and skipped or muted nodes open as they were.
+Subgraphs open as normal nodes. Notes, reroutes, Set and Get nodes and skipped or muted nodes open as they were, and so do the names and colors you gave to nodes, collapsed nodes and seeds set to `randomize`.
+
+An update can add, move or remove fields of a node. When the file says which field each value belongs to, as the ones saved by recent ComfyUI versions do, every value goes to its own field, and a field that did not exist yet starts at its default.
+
+If the open workflow has changes, the file opens in a new tab.
 
 ## If nodes are missing
 
 Some workflows use nodes that do not come with the engine. FramesUI says which ones. When they are in the reviewed list, it offers **See extension**, and you install it from there. See [Extensions](./extensions).
+
+Three nodes of rgthree need no extension. **Seed** opens as a normal number, **Power Lora Loader** as one LoRA node per line (the ones that were off open skipped), and **Any Switch** as **First available**.
+
+The nodes of mxToolkit need no extension either. **Seed** and the **Slider** nodes open as normal numbers (**Slider 2D** as two, X and Y), and **mxReroute** as a reroute. **Stop** becomes a plain connection: FramesUI tells you, and the workflow runs to the end without pausing there.
+
+Use Everywhere needs no extension either. Its nodes send a value to other nodes with no visible wire, and FramesUI draws those connections when it opens the workflow, following the same rules (title, input, group, color and priority). The nodes that only send are gone after that, so a node you add later is connected by hand. When two of them send to the same input with the same priority, nothing is connected, as in the original: FramesUI marks the input as missing when you run.
+
+A node the engine does not have keeps its values and connections. Saving the workflow does not lose them, and they fill in when you install the extension and open the workflow again.
 
 FramesUI does not install packs outside that list, because they are programs that run on your computer. If a workflow needs one, look for a version of it without that node, or swap the node for one from the engine.
 

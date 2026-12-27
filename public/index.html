@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FramesUI: free local AI image and video generator for Windows</title>
-<meta name="description" content="Make AI images and video on your own PC with your NVIDIA or AMD card. Free and open source, no cloud and no subscription. Opens ComfyUI workflows.">
+<title>FramesUI: free local AI image and video generator for Windows and Linux</title>
+<meta name="description" content="Make AI images and video on your own PC with your NVIDIA or AMD card. Free and open source, local by default, no subscription. Opens ComfyUI workflows.">
 <link rel="canonical" href="https://framesui.org/">
 <link rel="alternate" hreflang="en" href="https://framesui.org/">
 <link rel="alternate" hreflang="pt-BR" href="https://framesui.org/pt-BR/">
@@ -14,15 +14,15 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="pt_BR">
 <meta property="og:url" content="https://framesui.org/">
-<meta property="og:title" content="FramesUI: free local AI image and video generator for Windows">
-<meta property="og:description" content="Make AI images and video on your own PC with your NVIDIA or AMD card. Free and open source, no cloud and no subscription. Opens ComfyUI workflows.">
+<meta property="og:title" content="FramesUI: free local AI image and video generator for Windows and Linux">
+<meta property="og:description" content="Make AI images and video on your own PC with your NVIDIA or AMD card. Free and open source, local by default, no subscription. Opens ComfyUI workflows.">
 <meta property="og:image" content="https://framesui.org/media/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="An astronaut walking toward a glowing portal in the desert, made in FramesUI">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="FramesUI: free local AI image and video generator for Windows">
-<meta name="twitter:description" content="Make AI images and video on your own PC with your NVIDIA or AMD card. Free and open source, no cloud and no subscription. Opens ComfyUI workflows.">
+<meta name="twitter:title" content="FramesUI: free local AI image and video generator for Windows and Linux">
+<meta name="twitter:description" content="Make AI images and video on your own PC with your NVIDIA or AMD card. Free and open source, local by default, no subscription. Opens ComfyUI workflows.">
 <meta name="twitter:image" content="https://framesui.org/media/og.jpg">
 <meta name="theme-color" content="#0a0a0c">
 <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
@@ -32,7 +32,7 @@
 <link rel="apple-touch-icon" href="/icon.png">
 <link rel="preload" as="image" href="/media/deserto.jpg">
 <link rel="stylesheet" href="/styles.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://framesui.org/#app","name":"FramesUI","url":"https://framesui.org/","description":"A free, open-source Windows app that makes AI images and video on your own graphics card, with a simple screen in front and a node editor behind it.","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11, Linux","softwareRequirements":"NVIDIA or AMD graphics card","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://www.gnu.org/licenses/gpl-3.0.html","downloadUrl":"https://github.com/joshsegatt/FramesUI/releases/latest/download/FramesUI-Setup.exe","screenshot":"https://framesui.org/media/en/home.jpg","image":"https://framesui.org/media/og.jpg","sameAs":["https://github.com/joshsegatt/FramesUI"]},{"@type":"WebSite","@id":"https://framesui.org/#site","name":"FramesUI","url":"https://framesui.org/","inLanguage":["en","pt-BR"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://framesui.org/#app","name":"FramesUI","url":"https://framesui.org/","description":"A free, open-source app for Windows and Linux that makes AI images and video on your own graphics card, with a simple screen in front and a node editor behind it.","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11, Linux","softwareVersion":"0.27.0","releaseNotes":"https://github.com/joshsegatt/FramesUI/releases/latest","softwareRequirements":"NVIDIA or AMD graphics card","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://www.gnu.org/licenses/gpl-3.0.html","downloadUrl":"https://github.com/joshsegatt/FramesUI/releases/latest/download/FramesUI-Setup.exe","screenshot":"https://framesui.org/media/en/home.jpg","image":"https://framesui.org/media/og.jpg","sameAs":["https://github.com/joshsegatt/FramesUI"]},{"@type":"WebSite","@id":"https://framesui.org/#site","name":"FramesUI","url":"https://framesui.org/","inLanguage":["en","pt-BR"]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -85,13 +85,13 @@
 
     <div class="hero-copy">
       <h1><span class="line"><span data-i18n="h1a">AI images and video.</span></span><span class="line"><span data-i18n="h1b">On your own computer.</span></span></h1>
-      <p class="lede" data-i18n="lede">No cloud, no subscription, no server queue: your graphics card does the work. Write a sentence and generate; open the nodes in the Workflow tab when you want to change how it is made.</p>
+      <p class="lede" data-i18n="lede">Local by default, no subscription, no server queue: your graphics card does the work. Write a sentence and generate; open the nodes in the Workflow tab when you want to change how it is made.</p>
       <div class="actions">
         <a class="btn btn-primary magnetic" href="https://github.com/joshsegatt/FramesUI/releases/latest/download/FramesUI-Setup.exe">
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0 4-4m-4 4-4-4M4 16.5h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span data-i18n="cta">Download for Windows</span>
         </a>
-        <p class="cta-meta"><span data-i18n="cta_meta1">Windows 10 and 11 · NVIDIA and AMD</span><span data-i18n="cta_meta2">Free and open source, GPL-3.0 · Beta</span><span class="cta-linux"><span data-i18n="cta_linux">Linux (beta):</span> <a href="https://github.com/joshsegatt/FramesUI/releases/latest/download/FramesUI.AppImage">AppImage</a> · <a href="https://github.com/joshsegatt/FramesUI/releases/latest">.deb</a></span></p>
+        <p class="cta-meta"><span data-i18n="cta_meta1">Windows 10 and 11 · NVIDIA and AMD</span><span data-i18n="cta_meta2">Free and open source, GPL-3.0 · Beta 0.27</span><span class="cta-linux"><span data-i18n="cta_linux">Linux (beta):</span> <a href="https://github.com/joshsegatt/FramesUI/releases/latest/download/FramesUI.AppImage">AppImage</a> · <a href="https://github.com/joshsegatt/FramesUI/releases/latest">.deb</a></span></p>
       </div>
     </div>
 
@@ -211,9 +211,9 @@
       <ol class="app-steps">
         <li class="is-on"><button type="button" data-step="0" aria-current="step"><span class="app-n mono">01</span><b data-i18n="ap1_h">Write it. Press Generate.</b><span class="app-d" data-i18n="ap1_p">In the recording: Z-Image Turbo, 8 steps, a 1344 × 768 image in 3 seconds.</span></button></li>
         <li><button type="button" data-step="1"><span class="app-n mono">02</span><b data-i18n="ap2_h">Video on the same screen.</b><span class="app-d" data-i18n="ap2_p">Open a ready-made workflow such as LTX 2.3 image to video and you get only its fields: image, format, duration, seed.</span></button></li>
-        <li><button type="button" data-step="2"><span class="app-n mono">03</span><b data-i18n="ap3_h">The nodes, when you want them.</b><span class="app-d" data-i18n="ap3_p">The Workflow tab is the full node editor. Drop a ComfyUI workflow in API format and it opens as it is.</span></button></li>
+        <li><button type="button" data-step="2"><span class="app-n mono">03</span><b data-i18n="ap3_h">The nodes, when you want them.</b><span class="app-d" data-i18n="ap3_p">The Workflow tab is the full node editor. Drop a ComfyUI workflow, a .json or a .png, and it opens there.</span></button></li>
       </ol>
-      <p class="app-src mono" data-i18n="ap_src">Real screens from FramesUI 0.9, on a GeForce RTX 5070 Ti and a Radeon RX 9070, both with 16 GB.</p>
+      <p class="app-src mono" data-i18n="ap_src">Real screens from FramesUI, on a GeForce RTX 5070 Ti and a Radeon RX 9070, both with 16 GB.</p>
     </div>
     <figure class="app-win" id="appWin">
       <span class="app-amb" aria-hidden="true"><i style="background-image:url(/media/app/amb-0.png)" class="is-on"></i><i style="background-image:url(/media/app/amb-1.png)"></i><i style="background-image:url(/media/app/amb-2.png)"></i></span>
@@ -236,7 +236,7 @@
   <div class="cue-in">
     <header class="cue-head">
       <div class="cue-title">
-        <p class="cue-k mono" data-i18n="cu_k">New in 0.9 · the agent</p>
+        <p class="cue-k mono" data-i18n="cu_k">The agent in FramesUI</p>
         <h2 id="cueH" data-i18n="cu_h">Meet Cue. Say it your way.</h2>
       </div>
       <div class="cue-intro">
@@ -327,7 +327,7 @@
   </div>
   <p class="local-cap mono" id="localCap">Whale above the clouds · Z-Image Turbo + LTX 2.3 · made in FramesUI</p>
   <div class="wrap">
-    <p class="statement" id="statement" data-i18n="statement">Your GPU. Your files. Your graph. Everything runs on your computer, and your images, videos and texts never leave the PC.</p>
+    <p class="statement" id="statement" data-i18n="statement">Your GPU. Your files. Your graph. Everything runs on your computer, and what you make stays on your PC unless you choose a paid model.</p>
   </div>
 </section>
 
@@ -339,12 +339,12 @@
     </div>
     <dl class="specs-grid">
       <div class="spec"><dt class="mono"><span data-i18n="sp1_k">Cards</span></dt><dd><b>NVIDIA · AMD</b><span data-i18n="sp1_d">GeForce RTX or GTX, Radeon RX 7000 or 9000, on Windows 10 and 11 (64-bit) or Linux (beta).</span></dd></div>
-      <div class="spec"><dt class="mono"><span data-i18n="sp2_k">Disk</span></dt><dd><b data-n="25" data-s=" GB">25 GB</b><span data-i18n="sp2_d">free: the engine takes close to 10 GB, and each image model 6 to 12 GB.</span></dd></div>
+      <div class="spec"><dt class="mono"><span data-i18n="sp2_k">Disk</span></dt><dd><b data-n="25" data-s=" GB">25 GB</b><span data-i18n="sp2_d">free: the engine takes close to 10 GB, and each image model 5 to 20 GB.</span></dd></div>
       <div class="spec"><dt class="mono"><span data-i18n="sp3_k">Models</span></dt><dd><b>Z-Image Turbo</b><span data-i18n="sp3_d">and Krea-2 for images, FLUX.2 Klein 4B to edit, Wan 2.2 and LTX 2.3 for video.</span></dd></div>
       <div class="spec"><dt class="mono"><span data-i18n="sp4_k">Templates</span></dt><dd><b data-n="270" data-s="+">270+</b><span data-i18n="sp4_d">ready-made workflows from the engine, each marked fits, slow or does not fit on your card.</span></dd></div>
       <div class="spec"><dt class="mono"><span>ComfyUI</span></dt><dd><b class="is-mono">.json</b><span data-i18n="sp5_d">workflows open in the node editor, including the ones inside .png images.</span></dd></div>
       <div class="spec"><dt class="mono"><span data-i18n="sp6_k">Languages</span></dt><dd><b data-n="8">8</b><span lang="mul">English, Português (Brasil), Español, Français, Deutsch, Русский, 简体中文, 日本語.</span></dd></div>
-      <div class="spec"><dt class="mono"><span data-i18n="sp7_k">Privacy</span></dt><dd><b class="is-mono">127.0.0.1</b><span data-i18n="sp7_d">the engine listens only on your computer, and nothing you make leaves it.</span></dd></div>
+      <div class="spec"><dt class="mono"><span data-i18n="sp7_k">Privacy</span></dt><dd><b class="is-mono">127.0.0.1</b><span data-i18n="sp7_d">the engine listens only on your computer, and what you make stays there unless you choose a paid model.</span></dd></div>
       <div class="spec"><dt class="mono"><span data-i18n="sp8_k">License</span></dt><dd><b>GPL-3.0</b><span data-i18n="sp8_d">free and open source. The engine is Frames Engine, built on ComfyUI and kept in step with it.</span></dd></div>
     </dl>
   </div>

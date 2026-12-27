@@ -18,7 +18,7 @@ People who want to make AI images and video on their own graphics card without t
 
 ## Positioning
 
-Owner, 2026-12-15: align with the app's own line. "AI images and video, on your own computer. No cloud, no subscription, no server queue: your graphics card does the work." Simpler than ComfyUI; the nodes stay one click away.
+Owner, 2026-12-15, updated 2026-12-27 (the app has optional paid models since 0.21, so "no cloud" is no longer true): align with the app's own line. "AI images and video, on your own computer. Local by default, no subscription, no server queue: your graphics card does the work." Simpler than ComfyUI; the nodes stay one click away.
 
 ## Claims we can make (from the app's README and docs)
 
@@ -27,7 +27,7 @@ Owner, 2026-12-15: align with the app's own line. "AI images and video, on your 
 - Installs the engine on first run; suggests a model that fits the card.
 - Video: text to video and image to video with Wan 2.2, or with sound LTX 2.3.
 - Any workflow can open as a simple screen; the node editor opens ComfyUI `.json` workflows and saves `.frames`.
-- Privacy: the engine only listens on 127.0.0.1; images, videos and texts never leave the PC.
+- Privacy: the engine only listens on 127.0.0.1; what you make stays on the PC unless you choose a paid model (OpenRouter, your own account).
 - 8 interface languages.
 
 Do not claim beyond these: no performance numbers, users, testimonials or a cloud version.

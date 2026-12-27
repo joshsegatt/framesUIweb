@@ -15,7 +15,7 @@ const PUBLIC = resolve(__dirname, '../public')
 const OG = `${SITE}media/og.jpg`
 /** The landing page in its two languages, for the sitemap. */
 const LANGS = [{ lang: 'en', url: SITE }, { lang: 'pt-BR', url: `${SITE}pt-BR/` }, { lang: 'x-default', url: SITE }]
-const ABOUT = 'AI images and video on your own computer. No cloud, no subscription: your graphics card does the work.'
+const ABOUT = 'AI images and video on your own computer. Local by default, no subscription: your graphics card does the work.'
 
 export default defineConfig({
   base,
@@ -64,18 +64,19 @@ export default defineConfig({
   transformPageData(page) {
     const url = `${SITE}${page.relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')}`
     const home = page.relativePath === 'guide/index.md'
+    const guide = page.relativePath.startsWith('guide/')
     const title = page.title && page.title !== 'FramesUI' ? page.title : 'Documentation'
     // structured data: every page is a step under Docs; a guide is an article with its date
-    const crumbs = [{ name: 'FramesUI', item: SITE }, { name: 'Docs', item: `${SITE}guide/` }, ...(home ? [] : [{ name: title, item: url }])]
+    const crumbs = [{ name: 'FramesUI', item: SITE }, ...(guide ? [{ name: 'Docs', item: `${SITE}guide/` }] : []), ...(home ? [] : [{ name: title, item: url }])]
     const graph: object[] = [{ '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, ...c })) }]
-    if (!home) graph.push({
+    if (guide && !home) graph.push({
       '@type': 'TechArticle', headline: title, description: page.description || ABOUT, url, image: OG, inLanguage: 'en',
       ...(page.lastUpdated ? { dateModified: new Date(page.lastUpdated).toISOString() } : {}),
       author: { '@type': 'Organization', name: 'FramesUI', url: SITE }, about: { '@id': `${SITE}#app` },
     })
     page.frontmatter.head ??= []
     page.frontmatter.head.push(
-      ['meta', { property: 'og:type', content: home ? 'website' : 'article' }],
+      ['meta', { property: 'og:type', content: guide && !home ? 'article' : 'website' }],
       ['meta', { property: 'og:url', content: url }],
       ['meta', { property: 'og:title', content: `${title} · FramesUI` }],
       ['meta', { property: 'og:description', content: page.description || ABOUT }],

@@ -12,7 +12,7 @@ Three models: **Wan 2.2 5B** for everyday video, **LTX 2.3** when you want sound
 | LTX 2.3 | 44 GB | Text or image to video, **with sound** |
 | Causal Forcing | 12.7 GB | Image to video at 480p, up to 5 seconds, no sound. About twice as fast as LTX 2.3 (24 s against 46 s for 5 seconds on an RTX 5070 Ti), but it follows the description less: good to try a movement before the final video |
 
-Choose it in **Video model**, in the panel. LTX and Causal Forcing open as a [template](./templates), with their own controls.
+Choose it in **Video model**, in **Fine settings**. LTX and Causal Forcing open as a [template](./templates), with their own controls.
 
 ## Settings
 
@@ -35,6 +35,32 @@ The scenes that open the app were made this way, and you can do the same:
 <Clip src="/media/deserto.mp4" poster="/media/deserto.jpg" label="Five seconds, 1280 × 704. About three minutes on an RX 9070." />
 
 In the app, **Recreate** on the opening screen puts these descriptions in the field for you.
+
+## Make a video longer
+
+1. Under the video, open **More actions** (the three dots) and click **Extend**.
+2. Write what happens next and choose how many seconds to add, from 2 to 5.
+3. Click **Extend**. The new part starts at the last frame, and both come out as one new video in **History**. The original stays.
+
+The new part is made with Wan 2.2 5B, whatever made the first one, and has no sound. You can extend the result again. The new part can come out a little darker, and small things in the background can change. The more times you extend, the more this adds up.
+
+## Make the motion smoother
+
+1. Under the video, open **More actions** (the three dots) and click **Smoother motion**. The **Video** tab opens the ready-made workflow with your video in place.
+2. The first time, click **Download all** (69 MB).
+3. Click **Generate video**. A frame is made between every two, so the video has twice as many per second, the same length and its sound. The original stays.
+
+The new frames are guesses between two real ones: fast motion can look smeared. In a video with cuts, the frame made at each cut mixes the two scenes for an instant, so the finished films of **Studio** do not have this action: use it on each shot instead. The engine opens every frame in your PC's memory, so FramesUI tells you when a video is too long for it.
+
+## Continue from the last frame
+
+A video can start where another one ended:
+
+1. Under the video, open **More actions** (the three dots) and click **Save last frame**. It becomes an image in **History**, in the size of the video.
+2. On that image, open **More actions** and click **Use as first frame**. The **Video** tab opens with it in place.
+3. Describe what happens next and click **Generate video**.
+
+**Use as first frame** works on any image in **History**.
 
 ## Make a GIF
 

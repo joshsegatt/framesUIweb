@@ -5,9 +5,9 @@ import { PAGES, TABS } from './menu'
 import { icon } from './icons'
 
 const START = [
-  { page: 'install', shot: 'en/home', crop: '1.6 46% 24%' },
-  { page: 'first-image', shot: 'en/result', crop: '1.9 45% 20%' },
-  { page: 'first-video', shot: 'en/video', crop: '1.9 45% 20%' },
+  { page: 'install', shot: 'en/home', crop: '1.25 35% 10%' },
+  { page: 'first-image', shot: 'en/result', crop: '1.75 29% 14%' },
+  { page: 'first-video', shot: 'en/video', crop: '1.7 28% 12%' },
 ]
 const crop = (c: string) => { const [z, x, y] = c.split(' '); return { transform: `scale(${z})`, transformOrigin: `${x} ${y}` } }
 const rest = TABS.filter(t => t.key !== 'start')
@@ -19,7 +19,7 @@ const search = () => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k
   <div class="dh">
     <header class="dh-head">
       <h1>Learn FramesUI</h1>
-      <p>Install it, make your first image and video, and get the most out of your card. Everything here runs on your own computer.</p>
+      <p>Install it, make your first image and video, and get the most out of your card. It all runs on your own computer, unless you choose a paid model.</p>
       <button class="dh-search" type="button" @click="search">
         <span v-html="icon('MagnifyingGlass')" />
         <span>Search the docs</span>

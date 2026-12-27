@@ -6,7 +6,7 @@ description: Change part of an image by saying what you want in FramesUI, with o
 
 Open a result or a photo of yours, say what should change, and only that changes.
 
-<Clip src="/media/en/edit.mp4" poster="/media/en/edited.jpg" label="Painting the place and asking for a sign, in real time, on an RX 9070." />
+<Clip src="/media/en/edit.mp4" poster="/media/en/edited.jpg" label="Painting the place and asking for a scarf, in real time, on an RTX 5070 Ti." />
 
 ## How to do it
 
@@ -33,6 +33,8 @@ Each edit remembers which image it came from. Under the result, a strip shows th
 ## With paint or without
 
 **Paint** when the place matters: adding an object, removing one person out of three, changing one sign. You do not need to be precise, but cover the whole object, including its shadow. Outside the change, the pixels stay exactly as they were.
+
+Without paint, the model redraws the whole image at about 1 megapixel and FramesUI brings it back to its size. The fine detail of a large photo returns when the drawing is still the same, as in a black and white version. When the model draws the scene again (a painting, an anime, snow everywhere), or the image has transparency, the result looks softer than your photo. Paint the place to keep the rest exactly as it was.
 
 **Do not paint** when the change is about the whole picture:
 

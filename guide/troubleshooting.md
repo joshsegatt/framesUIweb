@@ -20,6 +20,10 @@ The first installation needs about 25 GB free. Free up space or connect another 
 
 FramesUI needs an NVIDIA GeForce RTX or GTX, or an AMD Radeon RX 7000 or 9000. **Install anyway** runs on the processor, which takes minutes per image.
 
+### Update your graphics card driver
+
+The NVIDIA driver is older than the engine needs. Update it in the NVIDIA app or at [nvidia.com/drivers](https://www.nvidia.com/drivers), restart the computer and choose **Try again**. **Install anyway** goes ahead, but the engine only starts after the update.
+
 ### The installation stopped halfway
 
 Click **Try again**, or open the app again. It continues from the step that was missing.
@@ -87,6 +91,12 @@ Not an error. After 10 idle minutes the engine closes to give the memory back, a
 ### The engine started without an extension
 
 The extension stopped it from starting, so FramesUI turned it off. The notice leads to the reason, on the **Extensions** page. Remove it and install it again.
+
+## The window
+
+### This screen stopped working
+
+Click **Reload**. Your images and chats are saved, and what was being generated continues and shows up in the History. If it happens again, open an issue with [Copy diagnostics](#copy-diagnostics): the error is in there.
 
 ## Copy diagnostics
 

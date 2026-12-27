@@ -270,6 +270,8 @@ html.fx-locked { overflow: hidden; }
 .VPSidebarItem.is-active > .item { background: rgb(255 106 26 / 0.12) !important; }
 .VPSidebarItem.is-active > .item .text { color: #ff8a3d; }
 .VPSidebarItem .indicator { display: none; }
+/* the previous and next links reuse the sidebar text, icon included: there the name is enough */
+.VPDocFooter .fx-i { display: none; }
 .VPSidebarItem.level-0 > .item > .text, .VPSidebarItem.level-0 > .item h2.text { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--fx-text-3); }
 .VPSidebarItem.level-0 > .item:has(a) > .text, .VPSidebarItem.level-0 > .item > a > .text { font-size: 14px; letter-spacing: 0; text-transform: none; }
 .VPSidebar .group + .group { border-top: 0; padding-top: 8px; }

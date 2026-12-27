@@ -9,7 +9,7 @@ FramesUI installs like any app on Windows, and on Linux as an AppImage or a .deb
 ## What you need
 
 - **Windows 10 or 11**, 64-bit, or **Linux** on a 64-bit PC (see [Linux](#linux) below).
-- A graphics card: **NVIDIA** GeForce RTX or GTX, or **AMD** Radeon RX 7000 or 9000.
+- A graphics card: **NVIDIA** GeForce RTX or GTX, or **AMD** Radeon RX 7000 or 9000. On NVIDIA, the driver must be version 580 or newer (525 for the GTX 900 and 1000 series). We have not been able to test on a GTX 900 or 1000 yet.
 - About **25 GB of free space**. The engine takes close to 10 GB, and each image model takes 5 to 20 GB more.
 
 You do not need Python, Git or anything else. FramesUI brings what it uses.
@@ -39,7 +39,7 @@ What the card needs on Linux:
 - **NVIDIA**: the proprietary driver, so that `nvidia-smi` works in a terminal.
 - **AMD** Radeon RX 7000 or 9000: the driver that comes with the system. FramesUI installs PyTorch with ROCm for you.
 
-Without a supported card, the engine runs on the processor, and the bottom of the sidebar shows **Processor** and the computer's memory instead of the card.
+Without a supported card, the engine runs on the processor, and the top bar shows **Processor** instead of the card.
 
 The engine, the models and everything you make go to `~/Frames`. To use another place, set `FRAMES_HOME` before opening FramesUI.
 
@@ -51,6 +51,8 @@ FramesUI checks your disk space and your card before downloading anything, and t
 2. **Preparing Python**
 3. **Installing PyTorch for your graphics card**, the largest one: up to 2 GB
 4. **Installing the engine's libraries**
+
+The screen shows how much is done, in GB and by step, and says when it is downloading and when it is writing to the disk. A scene made in FramesUI takes shape while you wait.
 
 If the internet drops, it waits and goes on by itself. If you close the app in the middle, open it again and it continues from there.
 

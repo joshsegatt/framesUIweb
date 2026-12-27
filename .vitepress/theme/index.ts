@@ -3,6 +3,7 @@ import type { Theme } from 'vitepress'
 import Clip from './Clip.vue'
 import DocsHome from './DocsHome.vue'
 import Layout from './Layout.vue'
+import OpenLink from './OpenLink.vue'
 import './style.css'
 
 export default {
@@ -11,5 +12,6 @@ export default {
   enhanceApp({ app }) {
     app.component('Clip', Clip)
     app.component('DocsHome', DocsHome)
+    app.component('OpenLink', OpenLink)
   },
 } satisfies Theme
