@@ -405,7 +405,8 @@
   let auto = !reduce, autoT = 0;
   const stopAuto = () => { if (!auto) return; auto = false; clearTimeout(autoT); stage.classList.remove('is-auto'); };
   const pick = (attr, v) => $$('[data-' + attr + ']').forEach(x => x.setAttribute('aria-pressed', String(x.dataset[attr] === v)));
-  const heroSeen = () => !M.stage || (M.stage.top + M.stage.h > scrollY && M.stage.top < scrollY + innerHeight && !document.hidden);
+  const heroIn = () => !M.stage || (M.stage.top + M.stage.h > scrollY && M.stage.top < scrollY + innerHeight);
+  const heroSeen = () => heroIn() && !document.hidden;
   function director() {
     if (!auto) return;
     if (!heroSeen() || run) { autoT = setTimeout(director, 900); return; }
@@ -426,7 +427,7 @@
   function bgScene(k) {
     const s = SCENES[k];
     if (k !== bgK) { bgK = k; bgOn ^= 1; bgI[bgOn].src = s.img; bgI.forEach((im, i) => im.classList.toggle('is-on', i === bgOn)); bgV.classList.remove('is-on'); bgV.src = s.vid; }
-    if (!reduce && bgV.paused) { const p = bgV.play(); if (p) p.catch(() => {}); }
+    if (!reduce && bgV.paused && heroIn()) { const p = bgV.play(); if (p) p.catch(() => {}); }
   }
   function finish() {
     const s = SCENES[P.subject];
@@ -435,7 +436,7 @@
     if (vidMode() && !reduce) {
       if (!plays(outVid, s.vid)) outVid.src = s.vid;
       outVid.currentTime = 0;
-      const p = outVid.play(); if (p) p.catch(() => {});
+      if (heroIn()) { const p = outVid.play(); if (p) p.catch(() => {}); }   // scrolled away: it starts when the hero is back
     }
     if (!outImg.src.endsWith(s.img)) outImg.src = s.img;
     shot.classList.add('is-img'); bgScene(P.subject);
@@ -1503,7 +1504,7 @@
     if (cur !== spyA) { if (spyA) spyA.removeAttribute('aria-current'); if (cur) cur.setAttribute('aria-current', 'location'); spyA = cur; }
 
     const hv = vis(M.stage);
-    if (hv !== heroV) { heroV = hv; [bgV, outVid].forEach(v => { if (!hv) v.pause(); else if (!reduce && (v === bgV || shot.classList.contains('is-vid'))) { const p = v.play(); if (p) p.catch(() => {}); } }); }
+    if (hv !== heroV) { heroV = hv; [bgV, outVid].forEach(v => { if (!hv) v.pause(); else if (!reduce && (v === bgV || (vidMode() && shot.classList.contains('is-img')))) { const p = v.play(); if (p) p.catch(() => {}); } }); }
     if (hv) {
       stepNodes(steps); stepRun(now);
       if (shot.classList.contains('is-vid')) { const fr = Math.floor(outVid.currentTime * 25); if (fr !== shotFr) { shotFr = fr; shotTc.textContent = 'F ' + String(fr).padStart(4, '0'); } }
