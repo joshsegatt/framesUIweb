@@ -15,7 +15,7 @@ const current = computed(() => tabOf(route.path.replace(/^.*\/guide\/?/, '').rep
     <template #layout-top><SiteHeader /></template>
     <!-- on phones the tabs leave the bar and open the sidebar instead -->
     <template #sidebar-nav-before>
-      <nav class="fx-side-tabs" aria-label="Documentation">
+      <nav class="fx-side-tabs" aria-label="Guide">
         <a v-for="t in TABS" :key="t.key" :href="withBase(tabLink(t))" :class="{ on: t.key === current }">{{ t.text }}</a>
       </nav>
     </template>

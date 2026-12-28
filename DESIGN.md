@@ -2,7 +2,7 @@
 
 The landing page is one continuous shot. A picture the visitor changes becomes a film, the film turns out to be the face of Cue, and inside that face are the pictures the app made. Every movement says something the product does; nothing moves only to move. Chosen by the owner on 2026-12-27, from references studied for principle, not copied.
 
-The docs under `/guide/` keep their own dark, quiet look (`.vitepress/theme`) and share the brand, the bar and the fonts.
+The guide under `/guide/` wears the same look, made for reading (see The guide).
 
 ## Brand
 - Name: FramesUI, "UI" in weight 380. Mark: the F whose middle arm is a loose frame, in the text colour on the page, orange `#ff6200` in the icon.
@@ -28,6 +28,13 @@ Colour owns whole sections, so the scroll has a rhythm: picture, orange, black, 
 5. **Ask Cue** (`#ask`): the request types itself, the plan lands, each result comes out of a blur. The paper boat is a real run; the other two say they are examples.
 6. **Every shot is a graph** (`#how`, 260svh): the film fills the screen and shrinks into the last node of the workflow that made it.
 7. **The app** (`#app`): real screens, per language. **Will it run?** (`#local`), **Download** (`#download`) with what happens after the click, including the Windows warning.
+
+## The guide
+`.vitepress/theme/style.css`, over VitePress. Paper by default, ink brown with the button in the bar; both are the page's own reading colours.
+- Bar: brand, the five parts as black pills on `#dcd6cc`, search, light or dark, download. The open page is a black pill in the side menu too.
+- Front page: orange with Cue, three real screens, Cue's plan on ink brown, then every page as a ruled list under an Anton heading.
+- Articles: `h1` and `h2` in Anton, `h3` in Geist, step numbers in Anton orange. Links `#a83600` on paper and `#ff9152` on ink. Tables are lines only; code is always dark.
+- Pictures of the app are real screens. The Agent's come from a real run in version 0.30 (`agent`, `agent-plan`, `agent-done`).
 
 ## Motion
 - One loop in `main.js`; it reads `scrollY` and runs only the section on screen. No libraries.

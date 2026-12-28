@@ -35,7 +35,9 @@ export default defineConfig({
   lang: 'en',
   title: 'FramesUI',
   description: ABOUT,
-  appearance: 'force-dark',
+  // paper first, like the site's own reading sections; the button in the bar keeps the reader's choice
+  appearance: { initialValue: 'light' } as never,
+  markdown: { theme: 'vesper' },
   cleanUrls: true,
   // only guide/ is the docs; the repo's own notes are not pages
   srcExclude: ['README.md', 'DESIGN.md', 'PRODUCT.md'],
@@ -66,8 +68,9 @@ export default defineConfig({
   },
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}favicon.svg` }],
+    ['link', { rel: 'preload', as: 'font', type: 'font/ttf', href: `${base}fonts/anton.ttf`, crossorigin: '' }],
     ['link', { rel: 'apple-touch-icon', href: `${base}icon.png` }],
-    ['meta', { name: 'theme-color', content: '#0a0a0c' }],
+    ['meta', { name: 'theme-color', content: '#efece6' }],
     ['meta', { property: 'og:site_name', content: 'FramesUI' }],
     ['meta', { property: 'og:image', content: OG }],
     ['meta', { property: 'og:image:width', content: '1200' }],
@@ -99,11 +102,12 @@ export default defineConfig({
     )
   },
   themeConfig: {
-    search: { provider: 'local', options: { translations: { button: { buttonText: 'Search the docs', buttonAriaLabel: 'Search the docs' } } } },
+    search: { provider: 'local', options: { translations: { button: { buttonText: 'Search', buttonAriaLabel: 'Search the guide' } } } },
     sidebar: sidebar(),
     outline: [2, 3],
+    notFound: { title: 'This page does not exist', quote: 'The address may have changed. The guide has everything, and the search finds it by name.', link: '/guide/', linkLabel: 'Open the guide', linkText: 'Open the guide' },
     socialLinks: [{ icon: 'github', link: REPO }],
     editLink: { pattern: `${WEB}/edit/main/:path`, text: 'Suggest a change to this page' },
-    footer: { message: 'Free software under the GPL-3.0. The engine is Frames Engine, built on ComfyUI.' },
+    footer: { message: 'Free software under the GPL-3.0. The engine is Frames Engine, built on ComfyUI. <a href="' + REPO + '">GitHub</a><a href="' + REPO + '/releases">Releases</a>' },
   },
 })

@@ -48,7 +48,7 @@ h1 {
 .go {
   display: inline-block;
   padding: 10px 22px;
-  border-radius: 999px;
+  border-radius: 13px;
   background: var(--vp-button-brand-bg);
   color: var(--vp-button-brand-text);
   font-weight: 600;
@@ -56,7 +56,7 @@ h1 {
 }
 .go:hover {
   color: var(--vp-button-brand-text);
-  opacity: 0.88;
+  background: var(--vp-button-brand-hover-bg);
 }
 blockquote {
   white-space: pre-wrap;

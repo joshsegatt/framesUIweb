@@ -106,7 +106,7 @@ function grafo(y) {
 }
 
 /* ---------- telas do app ---------- */
-const TELAS = ['home', 'video', 'edited', 'editor', 'upscale'].map((n, i) => [n, t[`t${i}a`], t[`t${i}p`]])
+const TELAS = ['home', 'video', 'edited', 'editor', 'upscale', 'agent'].map((n, i) => [n, t[`t${i}a`], t[`t${i}p`]])
 const abas = $$('#abas button'), janela = $('#janela'), abaP = $('#abaP')
 function aba(i, foco) { abas.forEach((b, n) => { b.setAttribute('aria-selected', n === i); b.tabIndex = n === i ? 0 : -1 }); if (foco) abas[i].focus(); $('#painel').setAttribute('aria-labelledby', 'ab' + i); abaP.textContent = TELAS[i][2]; let im = $(`img[data-i="${i}"]`, janela); const vai = () => { $$('img', janela).forEach(e => e.classList.toggle('on', e === im)) }; if (im) return vai(); im = new Image(); im.dataset.i = i; im.width = 1440; im.height = 900; im.alt = TELAS[i][1]; im.src = `/media/novo/app-${L}-${TELAS[i][0]}.webp`; janela.append(im); im.decode().catch(() => {}).then(() => { if (abas[i].getAttribute('aria-selected') === 'true') { void im.offsetWidth; vai() } }) }
 $('img', janela).dataset.i = 0; abas.forEach((b, i) => { b.addEventListener('click', () => aba(i)); b.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); aba((i + d + abas.length) % abas.length, true) } }) })

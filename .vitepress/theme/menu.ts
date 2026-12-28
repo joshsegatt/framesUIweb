@@ -1,5 +1,4 @@
-// What the site offers, in one place: the docs tabs, the sidebar of each tab and the Product menu.
-// The landing page (public/main.js) carries the same Product menu in English and Portuguese.
+// The guide in one place: its parts (the tabs in the bar), and the sidebar of each part.
 import { icon } from './icons'
 
 export const GH = 'https://github.com/joshsegatt/FramesUI'
@@ -73,31 +72,3 @@ export function sidebar() {
   }
   return out
 }
-
-// the Product menu: every entry is a guide, and its screen of the app shows on the card while it is hovered
-export type Entry = { page: string; name: string; desc: string; shot: string; crop?: string }
-export const MENU: [string, Entry[]][] = [
-  ['Create', [
-    { page: 'agent', name: 'Cue, the agent', desc: 'Say what you want. Cue plans the steps, you approve, and it checks the result.', shot: 'en/agent', crop: '1.5 58% 40%' },
-    { page: 'carousel', name: 'Carousel', desc: 'An Instagram carousel from a topic, with the slides in one look and the text set for you.', shot: 'en/carousel', crop: '1.5 100% 30%' },
-    { page: 'first-image', name: 'Images', desc: 'Write what you want to see and generate. Each result keeps its text and model.', shot: 'en/result', crop: '1.75 29% 14%' },
-    { page: 'video', name: 'Video', desc: 'Text to video or image to video, with Wan 2.2 or, with sound, LTX 2.3.', shot: 'en/video', crop: '1.7 28% 12%' },
-    { page: 'styles', name: 'Studio styles', desc: 'Each style brings an example and adds the light, lens and finish.', shot: 'en/styles', crop: '1.9 40% 70%' },
-    { page: 'prompts', name: 'Write in your language', desc: 'Translated on your computer before generating, in a few seconds.', shot: 'reel/seda' },
-  ]],
-  ['Change', [
-    { page: 'edit', name: 'Edit', desc: 'Say what to change. Outside the change, the pixels stay the same.', shot: 'en/edited', crop: '2 32% 12%' },
-    { page: 'upscale', name: 'Upscale', desc: '2x or 4x larger, recreating the detail, side by side with the original.', shot: 'en/upscale', crop: '1.5 24% 10%' },
-    { page: 'remove-background', name: 'Remove background', desc: 'Cuts out the subject and saves a transparent PNG in about a second.', shot: 'en/cutout', crop: '2 32% 12%' },
-  ]],
-  ['Build', [
-    { page: 'node-editor', name: 'Node editor', desc: 'Build your own workflow. It stays light even with hundreds of nodes.', shot: 'en/editor', crop: '1.7 50% 35%' },
-    { page: 'templates', name: 'Templates', desc: 'More than 270 workflows, each marked fits, slow or does not fit on your card.', shot: 'en/templates', crop: '1.6 62% 42%' },
-    { page: 'comfyui-workflows', name: 'ComfyUI workflows', desc: 'Open the .json or the .png you already have, with the models already on your disk.', shot: 'en/simple-mode', crop: '1.5 18% 12%' },
-  ]],
-  ['Manage', [
-    { page: 'models', name: 'Models', desc: 'What each file on your disk is for, and what stops working before you remove it.', shot: 'en/models', crop: '1.7 15% 8%' },
-    { page: 'extensions', name: 'Extensions', desc: 'Community node packs, from a curated list and in a reviewed version.', shot: 'en/extensions', crop: '1.6 57% 22%' },
-    { page: 'your-card', name: 'Your card', desc: 'What fits, what will be slow, and what to do with 6 to 12 GB.', shot: 'en/home', crop: '1.25 35% 10%' },
-  ]],
-]

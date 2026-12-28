@@ -6,6 +6,8 @@ description: Ask Cue, the FramesUI agent, in your own words. Cue looks at your i
 
 The **Agent**, called **Cue**, turns a request in your own words into steps in FramesUI. Cue is also its mascot: a little glass TV that follows your mouse, blinks, thinks while the plan is written and is happy (or sorry) at the end; click it and it hops, or drop a photo into an empty chat and it eats it (the photo opens in the chat right away). For example: "make it night, then remove the background", or "a red fox in the snow, 4 options". It plans with a text model on your computer, shows you the plan, and runs it only when you click. When it's done, it looks at the result and tells you how it came out.
 
+![The Agent page, with Cue waiting for a request](/media/en/agent.jpg)
+
 ## How to do it
 
 1. Click **Agent** in the sidebar.
@@ -17,7 +19,11 @@ The **Agent**, called **Cue**, turns a request in your own words into steps in F
    - **from earlier result 2**: one of the images of your previous request ("upscale the second one").
 5. Change what you want before it runs: the text of each step can be edited (in your language too, when **Translate to English** is on in **Settings → General**: it is translated before running), and the **×** on a step takes it out. Then click **Run N steps** to start, or **Cancel**.
 
+![A plan of two steps, waiting for the click on Run 2 steps](/media/en/agent-plan.jpg)
+
 The steps go to the queue like any other generation. While a step runs, it shows the engine's preview and how many steps are left; each result then appears in the plan. Click a result to open it in the Image tab. **Stop** cancels the step that is running and skips the rest. If a step fails, **Try again** (or **Try again from step N**) runs it again, keeping what the steps before it made.
+
+![The two steps done, each with its result, and Cue saying how it came out](/media/en/agent-done.jpg)
 
 ## While it works
 
