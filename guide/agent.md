@@ -58,9 +58,9 @@ It writes the descriptions for the models in English, with more detail than you 
 Ask for a film and Cue leads it from the idea to the finished video: "make a film about a grandma who robs a bank". To be sure, click **Film** under the text box first: your next message becomes a film.
 
 1. **Questions.** Cue asks one or two things that change the story, with answers to click. Write your own answer, or click **Surprise me**.
-2. **Script.** Read the story, shot by shot. **Change the script** rewrites it with what you ask ("swap the bicycle for a white horse"). Then click **Make the cast**.
+2. **Script.** Read the story, shot by shot. Under a shot, **Must show** says what makes the scene possible, such as a diver with a mask or someone driving the car. If a shot does not need it, open the film in the Studio, choose the shot and click **Not needed**. **Change the script** rewrites it with what you ask ("swap the bicycle for a white horse") and keeps the changes you asked for before. When two of them disagree, the newest one wins. Then click **Make the cast**.
 3. **Characters and places.** Every shot copies these pictures, so redo any that is not right. Then click **Make the storyboard**.
-4. **Storyboard.** The first frame of each shot, already checked against the characters, the place and common sense: a diver has a mask, a moving car has a driver. A warning says what still looks wrong. Redo any frame, then choose who films it:
+4. **Storyboard.** The first frame of each shot, already checked against the characters, the place and common sense: a diver has a mask, a moving car has a driver. Cue tells you which shots still have a warning, and which ones nothing could check. Redo any frame, then choose who films it:
    - **This computer**: free, and nothing leaves it.
    - A paid model, with your own OpenRouter account ([Paid models](./paid-models)). You see the exact price and nothing is ordered until you accept it. The frame, the pictures of the cast and the text of the shot go to OpenRouter and to the company of the model.
 5. **Film the shots.** The film appears on the board when it is ready.
@@ -72,19 +72,21 @@ As soon as the script exists, the page splits: the chat on the left, the film on
 - **The camera follows Cue** to the piece it is making. Drag the board or use the mouse wheel to look around on your own; **Follow Cue** goes back to following, and **See everything** shows the whole board.
 - **Click a shot** to see, by the lines, which characters and which place it uses. Click it again to look closer.
 - **Change a piece in your words.** With a shot, a character or a place chosen, write what should change: "closer, seen from below", "take the man out", "in a red coat". Cue changes only that, makes again only what depends on it and puts the film together again. You can also name the shot without clicking it: "make shot 2 darker". If the request is not clear, Cue asks.
+- **Change the whole film in your words.** Say "all the shots darker", "the whole film at night" or "the whole film in black and white". Cue can change the look, the light, the camera, the lens, the time of day and the weather. Almost everything is made again, so Cue first says what changes and how many frames and videos leave the film, and waits for **Change the whole film**, even with **Run plans without asking**. The versions kept of each shot leave too; the files stay in the History.
 - **Every version is kept**, up to six for each shot. The arrows under the shot go back and forth between them, each with its video. The film then waits for you: click it to put it together again with the versions you chose.
 - Changing a character or a place makes its picture again and goes back to the storyboard, because every shot copies it.
 - The strip at the bottom is the film in time: click a part to go to that shot, or play the film.
+- **Before filming, play the storyboard.** In a Cinema film, the play button shows the frames with the time of each shot, so you can feel the rhythm and change it while it costs nothing. A shot that continues the one before has no frame yet: the last frame stays.
 
 With the keyboard, the arrows move between the pieces, **0** shows everything, **F** follows Cue and **Esc** lets go of the piece. The first button at the top of the chat hides the board and brings the film back into the chat.
 
 **Stop** keeps what is done, and **Continue** makes only what is missing, also after closing the app. **Open in the Studio** opens the same film on the desk of the [Studio](./director), where you can change everything: each shot, the camera, the light, the soundtrack.
 
-With **Run plans without asking** on, Cue skips the questions and the stops and goes straight to the film, always on this computer. It never pays for anything without your click.
+With **Run plans without asking** on, Cue skips the questions and the stops and goes straight to the film, always on this computer. It stops only when a frame still has a serious problem after four tries: the wrong person, someone extra or missing, another place, or something the shot needs that is not there. Redo the frame, or click **Film the shots** to go on as it is. An extra hand or different clothes do not stop it. When the film is ready, it says which shots have a warning. It never pays for anything without your click.
 
 Good to know:
 
-- A film has up to 30 seconds, vertical unless you ask for horizontal. Cue makes Cinema, Anime and Short drama films. An ad starts from a photo and a music video from a song: make those in the Studio.
+- A film has up to 30 seconds (a short drama, up to 60), vertical unless you ask for horizontal. Cue makes Cinema, Anime and Short drama films. An ad starts from a photo and a music video from a song: make those in the Studio.
 - It needs FLUX.2 Klein for the pictures and the video model of the Studio. The chat offers the download when one is missing.
 - An image open in the chat is not used in the film yet.
 

@@ -4,11 +4,13 @@ description: Where FramesUI keeps images, models and settings, how updates work,
 
 # Updates and your data
 
-Your images, videos, texts and models stay on your computer, unless you choose a [paid model](./paid-models). Here is where, and what the app does on its own.
+Your images, videos, texts and models stay on your computer, unless you turn on one of [three options](#what-can-leave-your-computer). Here is where, and what the app does on its own.
 
 ## Updates
 
-FramesUI looks for a new version when it opens and every few hours. It downloads in the background and shows **Restart and update** at the top. Click when it suits you.
+FramesUI looks for a new version when it opens and every few hours, and tells you at the top when one is out. Click that notice to open **Settings**, and there **Update** to download it, **What's new** to read about it, or **Skip this version**. Once downloaded, it installs when you close the app, or right away if you click **Restart and update**.
+
+To have it done for you, turn on **Update by itself** in **Settings → General → Updates**. If an update breaks something for you, **Go back** in the same place returns to the version before, and FramesUI stops updating by itself. Your results and settings stay.
 
 Coming from **Frames**? It is the same app with a new name. Your history, models and settings stay where they were, and so does the `Frames` folder.
 
@@ -22,7 +24,8 @@ Besides the History, every result goes to a folder of yours, organized:
 - **Save every result automatically** is on by default. Turn it off to keep only what you choose: then each result has a **Save** button. A saved result shows **Saved** next to its details (click it to see the file in its folder).
 - **One folder per month** can be turned off, to keep each type in a single folder.
 - Results from before go to the folder at once with **Save the N results from before**.
-- On the same disk as FramesUI, a saved result takes no extra space (it is a link to the same file). On another disk, it is a copy.
+- A saved result is a copy, so it takes space of its own. The copy has no prompt or nodes inside, so you can share it; the one in the History keeps them. Its name still starts with the first words of what you asked: rename it if you do not want that seen.
+- To take the prompt and the nodes along, turn on **Keep the prompt and the nodes inside the copies**. With it on, videos on the same disk as FramesUI take no extra space.
 - Deleting a result from the History does not delete it from your folder: that file is yours. When you delete several at once, you can choose to delete the copies too.
 - A [batch](./batch) saves its results to `Batches`, inside the same folder.
 - Carousels are exported to `Carousels`, inside the same folder, each one in a folder with its title.
@@ -53,9 +56,9 @@ Then you can delete the old folder.
 
 **History** has no limit, and the search finds results by text or by model. Next to it, two filters narrow the list by type (images, videos, GIFs, edits) and by date.
 
-**Delete** sends the file to the Recycle Bin. For about 15 seconds after that, **Undo** brings it back to the History, in the same place.
+**Delete** sends the file to the Recycle Bin, with the starting photo if nothing else uses it. For about 15 seconds after that, **Undo** brings it back to the History, in the same place.
 
-To delete several, click **Select** in the History or in Favorites:
+To delete several, click **Select** in the History:
 
 1. Click the images you want. **Shift**+click selects everything in between, and **Select all** takes everything the search found, or the whole History when there is no search.
 2. Click **Delete**. FramesUI tells you how many there are, how many are favorites and how many are used in a carousel or film.
@@ -79,13 +82,19 @@ Models and the engine are not included, because they can be downloaded again. Wo
 ## What uses the internet
 
 - The engine, the first time.
-- The models you choose to download.
+- The models you choose to download. When you paste a model link, FramesUI reads that page on Hugging Face or Civitai.
 - The check for new versions, on GitHub.
 - Some extension nodes, which download models from Hugging Face. The **Extensions** page says which ones.
-- [Paid models](./paid-models), only if you connect your own OpenRouter account: the text and the photos of that request go to OpenRouter and to the company of the model.
-- The [Agent's Wikipedia search](./agent#wikipedia), off until you turn it on: only the search words go out.
 
-Nothing else you write or make is sent anywhere. The engine only answers to your own computer.
+None of these sends what you write or make. The engine only answers to your own computer.
+
+## What can leave your computer
+
+Three options send something out. All three are off until you turn them on:
+
+- **[Paid models](./paid-models)**: the text you write and the pictures or video you add for a paid image or video go to OpenRouter and to the company of the model. The same happens to a [Studio shot you film with a paid model](./director#film-a-shot-with-a-paid-model).
+- **[Wikipedia](./agent#wikipedia)**, for the Agent: only the search words go out, to the English Wikipedia.
+- **[Outside agents](./agents)**, such as Claude Code or Cursor: the agent can search your History, read what you wrote there and see a preview of a result. If its model runs online, what it reads and sees goes to the company behind it.
 
 ## Uninstall
 
